@@ -34,10 +34,17 @@ void help() {
         "  resources --manifest FILE --platform TARGET --cpp FILE --header FILE [--pack FILE] [--depfile FILE]\n"
         "  resources --manifest FILE --platform TARGET --pack FILE\n"
         "  --manifest FILE       Read/write manifest (default iiSDKBuilder.json)\n"
-        "  --app DIRECTORY       App CMake source (required without a manifest)\n"
+        "  --mode MODE           application (default) or library\n"
+        "  --project DIRECTORY   Product or library CMake source\n"
+        "  --app DIRECTORY       Legacy alias for an application CMake source\n"
+        "  --installer-identifier ID  Stable desktop installer receipt identity\n"
+        "  --installer-version VERSION  Override project installer version\n"
+        "  --installer-vendor NAME  Installer vendor or publisher label\n"
+        "  --installer-tool FILE  Native installer packager executable\n"
         "  --sdk-root DIRECTORY  iiSDK sources, including iiSDKCore\n"
         "  --platform LIST       windows,macos,linux,android,ios,wasm,automotive,arduino,fpga or host\n"
         "  --build-root DIR      Output under build/ (default APP/build/iiSDKBuilder)\n"
+        "  --project-build-directory  Reuse the library project's build/ for one kit\n"
         "  --configuration NAME  CMake configuration (default Release)\n"
         "  --jobs N              Compiler jobs per kit (default 2)\n"
         "  --parallel-kits N     Concurrent kits (default 2)\n"
@@ -119,8 +126,9 @@ int run_cli(int argc,char** argv) {
         for (int i=2;i<argc;++i) {
             const std::string key=argv[i];
             if (key=="--help") { help();return 0; }
-            if(key=="--deploy"||key=="--run"){if(!options.emplace(key,"1").second)throw std::invalid_argument("Repeated option: "+key);continue;}
-            if (key!="--manifest" && key!="--app" && key!="--sdk-root" && key!="--platform" &&
+            if(key=="--deploy"||key=="--run"||key=="--project-build-directory"){if(!options.emplace(key,"1").second)throw std::invalid_argument("Repeated option: "+key);continue;}
+            if (key!="--manifest" && key!="--app" && key!="--project" && key!="--mode" &&
+                key!="--installer-identifier" && key!="--installer-version" && key!="--installer-vendor" && key!="--installer-tool" && key!="--sdk-root" && key!="--platform" &&
                 key!="--build-root" && key!="--configuration" && key!="--jobs" &&
                 key!="--parallel-kits" && key!="--timeout" && key!="--cmake") throw std::invalid_argument("Unknown option: "+key);
             if (++i==argc) throw std::invalid_argument("Missing value for "+key);
@@ -128,19 +136,32 @@ int run_cli(int argc,char** argv) {
         }
         const auto manifest=options.contains("--manifest")?path(options.at("--manifest")):fs::path{"iiSDKBuilder.json"};
         Request r;
-        if (action!="init" && (options.contains("--manifest") || (!options.contains("--app") && fs::exists(manifest)))) {
+        if (action!="init" && (options.contains("--manifest") || (!options.contains("--app") && !options.contains("--project") && fs::exists(manifest)))) {
             auto read=read_manifest(manifest);
             if (!read) throw std::runtime_error(read.error().message);
             r=std::move(*read);
         }
         if(options.contains("--deploy"))r.deploy=true;
         if(options.contains("--run"))r.run=true;
-        if (options.contains("--app")) {
-            r.app.source=fs::absolute(path(options.at("--app"))).lexically_normal();
+        if(options.contains("--project-build-directory"))r.project_build_directory=true;
+        if(options.contains("--mode")) {
+            auto mode=parse_build_mode(options.at("--mode"));
+            if(!mode) throw std::invalid_argument(mode.error().message);
+            r.mode=*mode;
+        }
+        if(options.contains("--app") && options.contains("--project")) throw std::invalid_argument("Specify only one of --app or --project");
+        if (options.contains("--app") || options.contains("--project")) {
+            r.app.source=fs::absolute(path(options.at(options.contains("--project")?"--project":"--app"))).lexically_normal();
+            // A normalized trailing separator has no filename; retain the actual project directory.
+            if (r.app.source.filename().empty()) r.app.source=r.app.source.parent_path();
             r.app.name=r.app.source.filename().string();
             // Directory names may contain spaces; the project label is independent.
             if (r.app.name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-")!=std::string::npos) r.app.name="App";
         }
+        if(options.contains("--installer-identifier")) r.installer_identifier=options.at("--installer-identifier");
+        if(options.contains("--installer-version")) r.installer_version=options.at("--installer-version");
+        if(options.contains("--installer-vendor")) r.installer_vendor=options.at("--installer-vendor");
+        if(options.contains("--installer-tool")) r.installer_tool=path(options.at("--installer-tool"));
         if (options.contains("--sdk-root")) r.sdk_root=fs::absolute(path(options.at("--sdk-root"))).lexically_normal();
         if (options.contains("--build-root")) r.build_root=fs::absolute(path(options.at("--build-root"))).lexically_normal();
         if (options.contains("--cmake")) r.cmake=path(options.at("--cmake"));

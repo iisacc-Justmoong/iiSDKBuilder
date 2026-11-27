@@ -108,14 +108,12 @@ identity protection, pipe ownership and cleanup semantics.
 
 ## Platform requirements
 
-| Target | Build environment | Default result scope |
-| --- | --- | --- |
-| Windows | Native Windows compiler/SDK, or an explicit compatible cross toolchain | Native PE executable/DLL, no CLR header |
-| macOS | macOS host, selected Xcode/Command Line Tools | Native Mach-O executable/dylib |
-| Linux | Native Linux compiler and a libc with Core process extensions (for example glibc 2.34+), or a complete target sysroot/toolchain | Native ELF executable/shared object |
-| Android | Android NDK CMake toolchain and ABI/API-specific target packages | Native ELF application/SDK code for the selected ABI |
-| iOS | macOS host and Xcode iOS SDK | Native Mach-O app code; deployment signing disabled by default |
-| WASM | Activated Emscripten and compatible C++23 libraries | WebAssembly module and optional web glue; separate engine execution |
+- Target: Windows; Build environment: Native Windows compiler/SDK, or an explicit compatible cross toolchain; Default result scope: Native PE executable/DLL, no CLR header
+- Target: macOS; Build environment: macOS host, selected Xcode/Command Line Tools; Default result scope: Native Mach-O executable/dylib
+- Target: Linux; Build environment: Native Linux compiler and a libc with Core process extensions (for example glibc 2.34+), or a complete target sysroot/toolchain; Default result scope: Native ELF executable/shared object
+- Target: Android; Build environment: Android NDK CMake toolchain and ABI/API-specific target packages; Default result scope: Native ELF application/SDK code for the selected ABI
+- Target: iOS; Build environment: macOS host and Xcode iOS SDK; Default result scope: Native Mach-O app code; deployment signing disabled by default
+- Target: WASM; Build environment: Activated Emscripten and compatible C++23 libraries; Default result scope: WebAssembly module and optional web glue; separate engine execution
 
 Android OS entry glue/NativeActivity/JNI, any required precompiled DEX, iOS
 signing and provisioning, Store uploads, browser hosting, and device deployment

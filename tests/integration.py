@@ -57,7 +57,7 @@ assert len(report["kits"][0]["verifiedArtifacts"]) == 1
 assert report["kits"][0]["verifiedArtifacts"][0]["executionModel"] == "native"
 assert report["kits"][0]["verifiedArtifacts"][0]["architectures"]
 assert all(step["status"] == "succeeded" for step in report["kits"][0]["steps"])
-assert len(report["kits"][0]["steps"]) == 9
+assert len(report["kits"][0]["steps"]) == 10
 assert report["kits"][0]["packaging"] == "succeeded"
 package = pathlib.Path(report["kits"][0]["packages"][0])
 assert any("iisdkcore" in path.name.lower() and path.is_file() for path in package.rglob("*")), \

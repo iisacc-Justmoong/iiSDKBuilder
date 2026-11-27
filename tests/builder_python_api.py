@@ -63,4 +63,12 @@ try:
     raise AssertionError("missing manifest accepted")
 except module.BuilderError:
     pass
+library=work/"library"
+(library/"src").mkdir(parents=True)
+(library/"CMakeLists.txt").write_text('cmake_minimum_required(VERSION 3.31)\nproject(Library LANGUAGES CXX)\n')
+manifest.write_text(json.dumps({'schema':1,'mode':'library','project':{'name':'Library','source':str(library)},
+    'buildRoot':str(work/'library-build'/'build'),'cmake':cmake,
+    'kits':[{'id':'host','platform':host}]}))
+library_plan=builder.plan(manifest)
+assert library_plan['mode']=='library' and [p['name'] for p in library_plan['kits'][0]['projects']]==['Library']
 print("Builder Python client passed")

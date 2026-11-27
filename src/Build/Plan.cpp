@@ -2,6 +2,7 @@
 #include <iiSDKBuilder/NativeAot.h>
 #include <iiSDKCore/Runtime/EventLoop.h>
 #include "Json.h"
+#include "CMakeCache.h"
 #include "Targets.h"
 #include <algorithm>
 #include <cctype>
@@ -189,17 +190,32 @@ std::vector<std::string> prefix_command(const Request& r,const Kit& kit,std::vec
     out.insert(out.end(),args.begin(),args.end());
     return out;
 }
-ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& p,bool sdk) {
+// Plan each independently configured child without mixing its CMake cache or logs
+// with the primary application or adding app directories to SDK search prefixes.
+ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& p,bool sdk,bool child=false,
+                         bool integrated=false,bool primary=false,const std::vector<std::string>& excluded={}) {
     const auto kitroot=r.build_root/"kits"/kp.kit.id/r.configuration;
     // Keep the previous shared-prefix CMake caches untouched. A cached
     // <Package>_DIR from that layout could otherwise silently reconnect SDKs.
-    ProjectPlan plan{p,kitroot/(sdk?"sdk":"app")/(sdk?p.name:"")/"isolated"/"build",{}};
+    const auto component=sdk?kitroot/"sdk"/p.name:(child?kitroot/"apps"/p.name:kitroot/"app");
+    ProjectPlan plan{p,component/"isolated"/"build",{},false,!sdk,child,integrated,primary};
+    const bool direct = r.project_build_directory && sdk && r.mode==BuildMode::library;
+    if (direct) { plan.binary_dir=p.source/"build"; plan.project_build_directory=true; }
     const auto& k=kp.kit;
     Variables vars=k.cache;
     for (const auto& [key,value]:p.cache) vars[key]=value;
-    vars.try_emplace("BUILD_TESTING","OFF");
-    vars.try_emplace("IISDKCORE_BUILD_EXAMPLES","OFF");
-    vars.try_emplace("IISDKBUILDER_PRUNE_UNUSED_SHARED","ON");
+    if(child && k.platform==Platform::macos) vars.try_emplace("CMAKE_MACOSX_BUNDLE","ON");
+    if(integrated) {
+        vars["IISDKBUILDER_APP_TREE_ENTRYPOINTS_ONLY"]="ON";
+        auto& names=vars["IISDKBUILDER_APP_TREE_EXCLUDE"];
+        names.clear();
+        for(const auto& name:excluded) {if(!names.empty())names+=';';names+=name;}
+    }
+    if (!direct) {
+        vars.try_emplace("BUILD_TESTING","OFF");
+        vars.try_emplace("IISDKCORE_BUILD_EXAMPLES","OFF");
+        vars.try_emplace("IISDKBUILDER_PRUNE_UNUSED_SHARED","ON");
+    }
     vars.erase("IISDKBUILDER_RUNTIME_MODULES");
     vars.erase("IISDKBUILDER_ALLOW_STATIC_MODULES");
     vars.erase("IISDKBUILDER_PACKAGE");
@@ -207,42 +223,48 @@ ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& 
                          "IISDKBUILDER_ANDROID_ASSETS","IISDKBUILDER_ANDROID_RES","IISDKBUILDER_ANDROID_DEX"}) vars.erase(key);
     const bool static_only=k.platform==Platform::arduino || k.platform==Platform::fpga ||
         (detail::extended_target(k) && k.target.foundation=="embedded");
-    vars.try_emplace("BUILD_SHARED_LIBS",static_only?"OFF":"ON");
+    if (!direct) vars.try_emplace("BUILD_SHARED_LIBS",static_only?"OFF":"ON");
     if(sdk && p.name=="iiSDKCore" && (k.platform==Platform::ios || k.platform==Platform::wasm) &&
        boolean_option(vars,"BUILD_SHARED_LIBS") && !boolean_option(vars,"IISDKCORE_STATIC_PLUGINS"))
         vars.try_emplace("IISDKCORE_DYNAMIC_MOBILE","ON");
     // NDK/Emscripten distributions may omit clang-scan-deps. Ordinary SDK
     // headers/sources need no C++ module scanning; module projects opt in.
-    vars.try_emplace("CMAKE_CXX_SCAN_FOR_MODULES","OFF");
+    if (!direct) vars.try_emplace("CMAKE_CXX_SCAN_FOR_MODULES","OFF");
     if(detail::extended_target(k)) {
         vars["CMAKE_CXX_STANDARD"]="23";vars["CMAKE_CXX_STANDARD_REQUIRED"]="ON";vars["CMAKE_CXX_EXTENSIONS"]="OFF";
         if(sdk&&p.name=="iiSDKCore"&&k.target.foundation=="embedded")vars["IISDKCORE_EMBEDDED_ONLY"]="ON";
     }
     vars["CMAKE_BUILD_TYPE"]=r.configuration;
     const auto project_prefix=sdk ? kp.prefix/p.name : kp.prefix;
-    vars["CMAKE_INSTALL_PREFIX"]=path_string(project_prefix);
+    if (!direct) vars["CMAKE_INSTALL_PREFIX"]=path_string(project_prefix);
     // Android's toolchain searches only re-rooted target paths. The isolated
     // SDK prefixes are already target builds and must not be re-rooted again.
-    if(!sdk && (k.platform==Platform::android || k.platform==Platform::wasm || k.platform==Platform::ios))
+    if(!direct && !sdk && (k.platform==Platform::android || k.platform==Platform::wasm || k.platform==Platform::ios))
         vars["CMAKE_STAGING_PREFIX"]=path_string(kp.prefix);
-    vars["CMAKE_INSTALL_LIBDIR"]="lib";
-    vars["CMAKE_FIND_USE_PACKAGE_REGISTRY"]="OFF";
-    vars["CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY"]="OFF";
+    if (!direct) {
+        vars["CMAKE_INSTALL_LIBDIR"]="lib";
+        vars["CMAKE_FIND_USE_PACKAGE_REGISTRY"]="OFF";
+        vars["CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY"]="OFF";
+    }
     // The app prefix was formerly shared by every SDK. Do not let CMake
     // implicitly add it as a system search prefix and find stale packages.
-    vars["CMAKE_FIND_NO_INSTALL_PREFIX"]="ON";
+    if (!direct) vars["CMAKE_FIND_NO_INSTALL_PREFIX"]="ON";
     std::string prefixes;
-    if (sdk) prefixes=path_string(project_prefix);
+    if (sdk && !direct) prefixes=path_string(project_prefix);
     else for (const auto& selected:kp.projects) {
+        if(selected.application) continue;
         if (!prefixes.empty()) prefixes+=';';
         prefixes+=path_string(kp.prefix/selected.project.name);
     }
-    for (const auto& prefix:k.prefixes) prefixes+=';'+path_string(normalized_path(prefix));
-    vars["CMAKE_PREFIX_PATH"]=prefixes;
-    auto& includes=vars["CMAKE_PROJECT_TOP_LEVEL_INCLUDES"];
-    if (!includes.empty()) includes+=';';
-    includes+=path_string(plan.binary_dir/"iisdkbuilder-verify.cmake");
-    if(k.platform==Platform::wasm) {
+    for (const auto& prefix:k.prefixes) { if (!prefixes.empty()) prefixes+=';'; prefixes+=path_string(normalized_path(prefix)); }
+    if (!direct || !k.prefixes.empty()) vars["CMAKE_PREFIX_PATH"]=prefixes;
+    if (!direct) {
+        auto& includes=vars["CMAKE_PROJECT_TOP_LEVEL_INCLUDES"];
+        if (!includes.empty()) includes+=';';
+        includes+=path_string(plan.binary_dir/"iisdkbuilder-verify.cmake");
+        if(integrated) includes+=';'+path_string(plan.binary_dir/"iisdkbuilder-app-tree.cmake");
+    }
+    if(k.platform==Platform::wasm && !direct) {
         auto& after=vars["CMAKE_PROJECT_INCLUDE"];
         if(!after.empty())after+=';';
         after+=path_string(plan.binary_dir/"iisdkbuilder-after-project.cmake");
@@ -263,12 +285,27 @@ ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& 
     std::vector<std::string> args{"-S",path_string(p.source),"-B",path_string(plan.binary_dir),"-G",k.generator};
     if (k.generator.starts_with("Visual Studio") && !k.architecture.empty()) { args.push_back("-A"); args.push_back(k.architecture); }
     for (const auto& [key,value]:vars) args.push_back("-D"+key+"="+value);
-    const auto logroot=kitroot/"logs"/(sdk?"sdk":"app")/(sdk?p.name:"");
+    const auto logroot=kitroot/"logs"/(sdk?"sdk":(child?"apps":"app"))/(sdk||child?p.name:"");
     plan.commands.push_back({Phase::configure,p.name,prefix_command(r,k,std::move(args)),logroot/"configure.log",r.timeout});
     args={"--build",path_string(plan.binary_dir),"--config",r.configuration,"--parallel",std::to_string(r.jobs)};
-    if (!p.targets.empty()) { args.push_back("--target"); args.insert(args.end(),p.targets.begin(),p.targets.end()); }
-    plan.commands.push_back({Phase::build,p.name,prefix_command(r,k,std::move(args)),logroot/"build.log",r.timeout});
-    if (sdk) plan.commands.push_back({Phase::install,p.name,prefix_command(r,k,
+    if(!integrated || primary) {
+        auto main_args=args;
+        if(!p.targets.empty()) {main_args.push_back("--target");main_args.insert(main_args.end(),p.targets.begin(),p.targets.end());}
+        plan.commands.push_back({Phase::build,p.name,prefix_command(r,k,std::move(main_args)),logroot/"build.log",r.timeout});
+    }
+    if(integrated) {
+        args.push_back("--target");args.push_back("iisdkbuilder-app-tree");
+        plan.commands.push_back({Phase::build,p.name,prefix_command(r,k,std::move(args)),logroot/"app-tree-build.log",r.timeout});
+    }
+    if(sdk && r.mode==BuildMode::library) {
+        // An install script must not escape the isolated staging prefix through
+        // an absolute CMake install destination.
+        const auto staging=fs::path(path_string(project_prefix)+".staging");
+        plan.commands.push_back({Phase::install,p.name,prefix_command(r,k,
+            {"-DCMAKE_INSTALL_PREFIX="+path_string(staging),"-DCMAKE_INSTALL_CONFIG_NAME="+r.configuration,
+             "-DCMAKE_ERROR_ON_ABSOLUTE_INSTALL_DESTINATION=ON","-P",path_string(plan.binary_dir/"cmake_install.cmake")}),
+             logroot/"install.log",r.timeout});
+    } else if (sdk) plan.commands.push_back({Phase::install,p.name,prefix_command(r,k,
         {"--install",path_string(plan.binary_dir),"--config",r.configuration,"--prefix",path_string(project_prefix)}),logroot/"install.log",r.timeout});
     return plan;
 }
@@ -306,28 +343,170 @@ std::vector<Kit> default_kits() {
     return kits;
 }
 std::string_view phase_name(Phase phase) {
-    switch (phase) { case Phase::configure:return "configure";case Phase::build:return "build";case Phase::install:return "install";case Phase::verify:return "verify";case Phase::deploy:return "deploy";case Phase::run:return "run";case Phase::synthesize:return "synthesize";case Phase::package:return "package"; }
+    switch (phase) { case Phase::configure:return "configure";case Phase::build:return "build";case Phase::install:return "install";case Phase::verify:return "verify";case Phase::deploy:return "deploy";case Phase::run:return "run";case Phase::synthesize:return "synthesize";case Phase::package:return "package";case Phase::installer:return "installer"; }
     return "unknown";
 }
+std::string_view build_mode_name(BuildMode mode) {
+    switch(mode) {case BuildMode::application:return "application";case BuildMode::library:return "library";}
+    return "unknown";
+}
+core::Result<BuildMode> parse_build_mode(std::string_view name) {
+    if(name=="application") return BuildMode::application;
+    if(name=="library") return BuildMode::library;
+    return core::fail(core::ErrorCode::invalid_argument,"Unknown build mode: "+std::string(name));
+}
 core::Result<Plan> make_plan(const Request& input) {
+    return make_plan(input,run_product_file);
+}
+core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& product_files) {
     try {
+        if(!product_files) invalid("Product source discovery executor is required");
         Plan plan{input,{}};
         auto& r=plan.request;
         if (r.kits.empty() || r.kits.size()>256) invalid("Between 1 and 256 target kits are required");
         if (!r.jobs || r.jobs>1024 || !r.parallel_kits || r.parallel_kits>64 || r.timeout.count()<=0) invalid("jobs, parallelKits and timeoutSeconds must be positive and bounded (1024 jobs, 64 kits)");
         if (!portable_name(r.configuration)) invalid("Invalid CMake configuration");
-        if (r.sdk_root.empty()) invalid("sdkRoot is required");
-        r.sdk_root=normalized_path(r.sdk_root);
-        if (r.app.source.empty()) invalid("App source is required");
+        if(build_mode_name(r.mode)=="unknown") invalid("Invalid build mode");
+        if(r.project_build_directory && (r.mode!=BuildMode::library || r.kits.size()!=1))
+            invalid("Project build directory requires library mode and exactly one kit");
+        if (r.mode==BuildMode::application && r.sdk_root.empty()) invalid("sdkRoot is required for application mode");
+        if(!r.sdk_root.empty()) r.sdk_root=normalized_path(r.sdk_root);
+        if (r.app.source.empty()) invalid("Project source is required");
         if (r.build_root.empty()) r.build_root=r.app.source/"build/iiSDKBuilder";
         r.build_root=normalized_path(r.build_root);
         if (std::ranges::none_of(r.build_root,[](const auto& part) { return part=="build"; })) invalid("Build root must be inside a directory named build");
         r.app.source=normalized_path(r.app.source);
+        if(r.project_build_directory && !within(r.build_root,normalized_path(r.app.source/"build")))
+            invalid("Project build directory reports must remain inside the project's build directory");
         for(auto& kit:r.kits)detail::validate_target(kit,r);
         validate(r.app,r.build_root,std::ranges::any_of(r.kits,[](const Kit& k){return !detail::adapter_target(k);}));
         if (r.build_root==r.app.source) invalid("Build root cannot be the app source");
-        auto resolved_cmake=executable(r.cmake);
+        if(!r.installer_identifier.empty() && !identifier(r.installer_identifier)) invalid("Invalid installer identifier");
+        no_nul(r.installer_vendor);
+        if(r.installer_vendor.size()>256) invalid("Installer vendor is too long");
+        no_nul(path_string(r.installer_tool));
+        if(!r.installer_version.empty() && (r.installer_version.size()>64 || r.installer_version.front()=='.' ||
+            r.installer_version.back()=='.' || r.installer_version.find("..")!=std::string::npos ||
+            !std::ranges::all_of(r.installer_version,[](unsigned char c){return std::isdigit(c)||c=='.';})))
+            invalid("Installer version must contain numeric components separated by dots");
+        const auto resolved_cmake=executable(r.cmake);
         if (!resolved_cmake.empty()) r.cmake=resolved_cmake;
+        // Validate every kit identically in both modes before scheduling work.
+        auto validate_kit=[&](const Kit& kit,std::set<std::string>& ids) {
+            if (!portable_name(kit.id) || !ids.insert(lower(kit.id)).second) invalid("Invalid or duplicate kit id: "+kit.id);
+            if (platform_name(kit.platform)=="unknown") invalid("Invalid target platform");
+            cache_valid(kit.cache);
+            (void)boolean_option(kit.cache,"IISDKBUILDER_PACKAGE",true);
+            (void)boolean_option(kit.cache,"IISDKBUILDER_PRUNE_UNUSED_SHARED",true);
+            (void)boolean_option(kit.cache,"IISDKBUILDER_ALLOW_STATIC_MODULES");
+            if(kit.cache.contains("IISDKBUILDER_STATIC_NATIVE_AOT"))
+                invalid("IISDKBUILDER_STATIC_NATIVE_AOT must be set in the application cache");
+            for (const auto& [key,value]:kit.environment) {
+                if (!identifier(key) || key.find_first_of(".-")!=std::string::npos || key=="CMAKE_PREFIX_PATH") invalid("Invalid or reserved child environment variable: "+key);
+                no_nul(value);
+            }
+            no_nul(kit.architecture);no_nul(kit.sysroot);no_nul(kit.generator);
+            if (!kit.sysroot.empty() && kit.platform!=Platform::ios && kit.platform!=Platform::macos) invalid("Use a toolchain file for non-Apple sysroots");
+            if (kit.platform==Platform::android) {
+                constexpr std::string_view abis[]{"arm64-v8a","armeabi-v7a","x86","x86_64"};
+                if (kit.android_api<21 || kit.android_api>100 || std::ranges::find(abis,kit.android_abi)==std::end(abis)) invalid("Invalid Android API/ABI");
+            }
+        };
+        if(r.mode==BuildMode::library) {
+            if(!fs::is_directory(r.app.source/"src")) invalid("Library mode requires a src/ directory");
+            if(!r.sdks.empty() || !r.app.depends.empty()) invalid("Library mode cannot compose other SDK projects");
+            if(r.deploy || r.run || !r.installer_identifier.empty() || !r.installer_version.empty() || !r.installer_vendor.empty() || !r.installer_tool.empty())
+                invalid("Library mode does not produce or deploy an application installer");
+            std::set<std::string> ids;
+            for(auto kit:r.kits) {
+                validate_kit(kit,ids);
+                if (r.project_build_directory) {
+                    const auto binary=r.app.source/"build";
+                    if (fs::exists(binary/"CMakeCache.txt")) {
+                        const auto source=detail::cmake_cache_entry(binary,"CMAKE_HOME_DIRECTORY");
+                        const auto generator=detail::cmake_cache_entry(binary,"CMAKE_GENERATOR");
+                        const auto configuration=detail::cmake_cache_entry(binary,"CMAKE_BUILD_TYPE");
+                        const auto system=detail::cmake_cached_system(binary);
+                        if (!source || normalized_path(detail::utf8_path(*source))!=r.app.source || !generator || !system)
+                            invalid("Existing project build has incompatible or unreadable CMake metadata");
+                        if (!kit.generator.empty() && kit.generator!=*generator)
+                            invalid("Existing project build uses a different CMake generator");
+                        kit.generator=*generator;
+                        if (configuration && !configuration->empty() && *configuration!=r.configuration
+                                && !kit.generator.starts_with("Visual Studio") && kit.generator!="Xcode"
+                                && kit.generator!="Ninja Multi-Config")
+                            invalid("Existing project build uses a different CMake configuration");
+                        if (*system!=detail::target_system(kit,false))
+                            invalid("Existing project build targets a different CMake system");
+                        if (!kit.toolchain.empty()) {
+                            const auto cached=detail::cmake_cache_entry(binary,"CMAKE_TOOLCHAIN_FILE");
+                            if (!cached || normalized_path(detail::utf8_path(*cached))!=normalized_path(kit.toolchain))
+                                invalid("Existing project build uses a different CMake toolchain");
+                        }
+                    } else if (fs::is_directory(binary) && !fs::is_empty(binary)) {
+                        invalid("Nonempty project build directory has no CMake cache");
+                    }
+                }
+                KitPlan kp{std::move(kit),{},{},{}};
+                kp.prefix=r.build_root/"kits"/kp.kit.id/r.configuration/"prefix";
+                kp.unavailable_reason=preliminary(kp.kit,resolved_cmake);
+                if(detail::adapter_target(kp.kit)) kp.unavailable_reason="Library mode requires a CMake target, not a board adapter";
+                if(!kp.kit.architecture.empty() && kp.kit.platform!=Platform::macos && kp.kit.platform!=Platform::ios &&
+                   !kp.kit.generator.starts_with("Visual Studio") && !detail::extended_target(kp.kit))
+                    invalid("architecture requires an Apple target or Visual Studio generator; use a target toolchain");
+                auto library=project_plan(r,kp,r.app,true);
+                library.library_project=true;
+                kp.projects.push_back(std::move(library));
+                plan.kits.push_back(std::move(kp));
+            }
+            return plan;
+        }
+        // An immediate standalone CMake project is the app boundary. Plain
+        // source, shared-code and empty folders are not executable projects.
+        std::vector<CMakeProject> children;
+        bool primary_in_tree=false;
+        const auto app_tree=r.app.source/"App";
+        const auto entries=product_files({ProductFileAction::list_application_projects,app_tree}).paths;
+        const auto entrypoints=product_files({ProductFileAction::list_application_entrypoints,app_tree}).paths;
+        if(!entries.empty()) {
+            if(!within(normalized_path(app_tree),r.app.source)) invalid("App directory must stay within the product source");
+            std::set<std::string> names;
+            for(const auto& entry:entries) {
+                if(entry.parent_path().lexically_normal()!=app_tree.lexically_normal())
+                    invalid("Child application must be an immediate App/ directory: "+path_string(entry));
+                const auto name=path_string(entry.filename());
+                if(name.starts_with('.')) continue;
+                CMakeProject child{name,entry,r.app.depends,r.app.cache,{}};
+                validate(child,r.build_root);
+                if(!within(child.source,normalized_path(app_tree))) invalid("Child app source escapes App/: "+name);
+                if(!names.insert(lower(name)).second) invalid("Duplicate application name: "+name);
+                if(lower(name)==lower(r.app.name)) {
+                    primary_in_tree=true;
+                    child.targets=r.app.targets;
+                }
+                children.push_back(std::move(child));
+            }
+            std::ranges::sort(children,{},&CMakeProject::name);
+        }
+        std::vector<std::string> excluded;
+        std::set<std::string> standalone;
+        for(const auto& child:children) {excluded.push_back(child.name);standalone.insert(lower(child.name));}
+        bool integrated=false, primary_is_entry=false;
+        for(const auto& entry:entrypoints) {
+            if(entry.parent_path().lexically_normal()!=app_tree.lexically_normal())
+                invalid("Application entry must be an immediate App/ directory: "+path_string(entry));
+            const auto name=path_string(entry.filename());
+            if(name.starts_with('.')) continue;
+            if(!portable_name(name)) invalid("Invalid application entry name: "+name);
+            if(!standalone.contains(lower(name))) {
+                integrated=true;
+                if(lower(name)==lower(r.app.name)) primary_is_entry=true;
+            }
+        }
+        if(integrated && !within(normalized_path(app_tree),r.app.source)) invalid("App directory must stay within the product source");
+        const bool integrated_primary=integrated && !primary_in_tree && !primary_is_entry;
+        if((!children.empty() || integrated) && std::ranges::any_of(r.kits,[](const Kit& kit){return detail::extended_target(kit);}))
+            invalid("Child applications are not yet supported by board adapters or embedded targets");
         std::vector<CMakeProject> projects{{"iiSDKCore",r.sdk_root/"iiSDKCore",{},{},{}}};
         bool explicit_core=false;
         for (const auto& sdk:r.sdks) {
@@ -347,6 +526,7 @@ core::Result<Plan> make_plan(const Request& input) {
         for (const auto& name:r.app.depends) if (!indexes.contains(lower(name))) invalid("Unknown application SDK dependency: "+name);
         // Static AOT is an explicit alternative to the default shared module ABI.
         const bool static_aot=boolean_option(r.app.cache,"IISDKBUILDER_STATIC_NATIVE_AOT");
+        if(static_aot && (!children.empty() || integrated)) invalid("Static native AOT does not yet support independent child applications");
         (void)boolean_option(r.app.cache,"IISDKBUILDER_PACKAGE",true);
         (void)boolean_option(r.app.cache,"IISDKBUILDER_ALLOW_STATIC_MODULES");
         if(!static_aot) for(const auto* key:{"IISDKBUILDER_BUILD_TIME_PYTHON","IISDKBUILDER_STATIC_PYTHON_COMPILER"}) {
@@ -433,24 +613,7 @@ core::Result<Plan> make_plan(const Request& input) {
         }
         std::set<std::string> ids;
         for (auto kit:r.kits) {
-            if (!portable_name(kit.id) || !ids.insert(lower(kit.id)).second) invalid("Invalid or duplicate kit id: "+kit.id);
-            if (platform_name(kit.platform)=="unknown") invalid("Invalid target platform");
-            cache_valid(kit.cache);
-            (void)boolean_option(kit.cache,"IISDKBUILDER_PACKAGE",true);
-            (void)boolean_option(kit.cache,"IISDKBUILDER_PRUNE_UNUSED_SHARED",true);
-            (void)boolean_option(kit.cache,"IISDKBUILDER_ALLOW_STATIC_MODULES");
-            if(kit.cache.contains("IISDKBUILDER_STATIC_NATIVE_AOT"))
-                invalid("IISDKBUILDER_STATIC_NATIVE_AOT must be set in the application cache");
-            for (const auto& [key,value]:kit.environment) {
-                if (!identifier(key) || key.find_first_of(".-")!=std::string::npos || key=="CMAKE_PREFIX_PATH") invalid("Invalid or reserved child environment variable: "+key);
-                no_nul(value);
-            }
-            no_nul(kit.architecture);no_nul(kit.sysroot);no_nul(kit.generator);
-            if (!kit.sysroot.empty() && kit.platform!=Platform::ios && kit.platform!=Platform::macos) invalid("Use a toolchain file for non-Apple sysroots");
-            if (kit.platform==Platform::android) {
-                constexpr std::string_view abis[]{"arm64-v8a","armeabi-v7a","x86","x86_64"};
-                if (kit.android_api<21 || kit.android_api>100 || std::ranges::find(abis,kit.android_abi)==std::end(abis)) invalid("Invalid Android API/ABI");
-            }
+            validate_kit(kit,ids);
             KitPlan kp{std::move(kit),{},{},{}};
             kp.prefix=r.build_root/"kits"/kp.kit.id/r.configuration/"prefix";
             kp.unavailable_reason=preliminary(kp.kit,resolved_cmake);
@@ -469,15 +632,19 @@ core::Result<Plan> make_plan(const Request& input) {
                 auto core=projects.front();core.cache["IISDKCORE_EMBEDDED_ONLY"]="ON";
                 auto policy=project_plan(r,host,core,true);policy.host_validation=true;
                 std::erase_if(policy.commands,[](const Command& c){return c.phase==Phase::install;});
-                kp.projects.push_back(std::move(policy));kp.projects.push_back(detail::adapter_plan(r,kp));
+                kp.projects.push_back(std::move(policy));
+                auto app=detail::adapter_plan(r,kp);app.application=true;kp.projects.push_back(std::move(app));
             }else {
                 for (const auto& project:projects)
                     kp.projects.push_back(project_plan(r,kp,project,true));
-                auto app=r.app;
-                app.cache.erase("IISDKBUILDER_STATIC_NATIVE_AOT");
-                app.cache.erase("IISDKBUILDER_BUILD_TIME_PYTHON");
-                app.cache.erase("IISDKBUILDER_STATIC_PYTHON_COMPILER");
-                kp.projects.push_back(project_plan(r,kp,app,false));
+                if(!primary_in_tree || integrated) {
+                    auto app=r.app;
+                    app.cache.erase("IISDKBUILDER_STATIC_NATIVE_AOT");
+                    app.cache.erase("IISDKBUILDER_BUILD_TIME_PYTHON");
+                    app.cache.erase("IISDKBUILDER_STATIC_PYTHON_COMPILER");
+                    kp.projects.push_back(project_plan(r,kp,app,false,false,integrated,integrated_primary,excluded));
+                }
+                for(const auto& child:children) kp.projects.push_back(project_plan(r,kp,child,false,true));
             }
             if(kp.unavailable_reason.empty()&&r.deploy&&kp.kit.target.deploy.empty()&&!(kp.kit.target.adapter=="arduino"&&!kp.kit.target.port.empty()))
                 kp.unavailable_reason="Deployment requested without an explicit board/programmer contract";

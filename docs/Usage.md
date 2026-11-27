@@ -1,6 +1,6 @@
 # Usage and manifest schema 1
 
-The CLI is `iisdk-builder`; the library target is
+The CLI is `iisdk-builder`; [build modes](BuildModes.md) select application or library builds. The library target is
 `iiSDKBuilder::iiSDKBuilder`, with public headers under `<iiSDKBuilder/...>`.
 The build host must be Windows, macOS, or Linux. The six target platforms are
 independent entries in a single matrix.
@@ -158,7 +158,7 @@ to `ON` in their cache and supply the scanner.
 
 ## Results, cancellation, and reuse
 
-Each kit runs independent SDK configure → build → install in selection order, then app
+Each application-mode kit runs independent SDK configure → build → install in selection order, then app
 configure → build. Kits run concurrently through iiSDKCore Runtime. `jobs`
 limits compiler jobs per kit, so an upper bound is `jobs × parallelKits` active
 compiler jobs. Commands use argument vectors and per-child environment settings.
@@ -187,7 +187,7 @@ stages. Independent kits continue. Missing kits remain `unavailable`, and their
 commands are `blocked`. The overall `succeeded` field is true only if every
 requested kit succeeds. Report writes use iiFileProvider Native atomic publication.
 
-The report includes `executionModel` for each kit and `verifiedArtifacts` for
+In application mode the report includes `executionModel` for each kit and `verifiedArtifacts` for
 images that pass mandatory post-link format/CPU checks. Each verified entry
 contains `file`, `format`, `executionModel` and `architectures`. PE, ELF and
 Mach-O images are required by their OS targets; a script launcher, JVM/DEX

@@ -50,6 +50,8 @@ if result.returncode:
     raise AssertionError(f'{result.stdout}\n{result.stderr}\n{logs}')
 report=json.loads(result.stdout);kit=report['kits'][0]
 assert report['succeeded'] and kit['packaging']=='succeeded' and kit['packageSigning']=='unsigned',kit
+assert kit['installerStatus']=='succeeded' and kit['installerSigning']=='unsigned'
+assert Path(kit['installers'][0]).name=='app-unsigned.ipa' and Path(kit['installers'][0]).is_file()
 bundle=Path(kit['packages'][0])/'IOSFixture.app'
 assert (bundle/'IOSFixture').is_file() and (bundle/'Frameworks/Used.framework/Used').is_file()
 assert not (bundle/'Frameworks/Unused.framework').exists()

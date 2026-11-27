@@ -11,15 +11,19 @@ source snapshot; build, test and installation evidence is recorded in the SDK
 patch-release report. Earlier versioned feature notes remain historical.
 
 
-iiSDKBuilder is a Qt-free C++23 library and command-line tool that builds an
-application and its iiSDK dependencies through CMake for Windows, macOS, Linux,
+iiSDKBuilder is a Qt-free C++23 library and command-line tool that builds libraries
+or applications and their selected iiSDK dependencies through CMake for Windows, macOS, Linux,
 Android, iOS, and WebAssembly in one invocation. The current host tool uses iiSDKCore 0.20 or newer
 for platform detection, parallel execution, and native
 processes. The host tool uses iiFileProvider Native for manifests, reports,
 and logs. Its resource compiler selects target assets, builds aligned/deduplicated
 Core packs and emits native C++ const data or external mapped packs. Target apps
 link only Core for those resources. See [resource compilation](docs/Resources.md)
-and the common [HelloResources example](examples/HelloResources/README.md).
+and the common [HelloResources example](examples/HelloResources/README.md). See [build modes](docs/BuildModes.md).
+
+For a single library kit, `--project-build-directory` reuses the project's
+existing `build/` while preserving its compatible CMake cache and installation
+prefix. See [the direct build contract](docs/PROJECT_BUILD_DIRECTORY.md).
 
 SDK entries in a build manifest are independent selections. An SDK entry with
 `depends` is rejected, while an application can name multiple selected SDKs for
@@ -37,7 +41,7 @@ libraries and native OS frameworks retain their normal role.
 
 WebAssembly is an explicit **web** target with `executionModel=webassembly`;
 it requires a WebAssembly engine and is not classified as an OS-native image.
-The other five targets use `executionModel=native`. Successful builds require
+The other five targets use `executionModel=native`. Successful application builds require
 post-link image/CPU inspection: PE without a CLR directory, Mach-O with the
 correct Apple deployment platform, or ELF with the requested CPU/Android ABI.
 Script/bytecode launchers cannot stand in for these native application artifacts.

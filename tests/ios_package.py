@@ -36,6 +36,10 @@ args=[tool,'-DINPUT='+str(app/'Fixture'),'-DDESTINATION='+str(dest),'-DSEARCH_DI
 run(args)
 output=dest/'Fixture.app';frameworks=output/'Frameworks'
 assert (output/'Fixture').is_file() and (frameworks/'Used.framework/Used').is_file()
+archive=dest/'app-unsigned.ipa'
+assert archive.is_file()
+contents=run([tool,'-E','tar','tf',archive])
+assert 'Payload/Fixture.app/Fixture' in contents and 'Payload/Fixture.app/Frameworks/Used.framework/Used' in contents
 assert (frameworks/'Base.framework/Base').is_file() and not (frameworks/'Unused.framework').exists()
 for binary in (output/'Fixture',frameworks/'Used.framework/Used',frameworks/'Base.framework/Base'):
     deps='\n'.join(run(['otool','-L',binary]).splitlines()[1:])

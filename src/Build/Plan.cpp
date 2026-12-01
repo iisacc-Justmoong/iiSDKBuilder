@@ -199,7 +199,7 @@ ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& 
     // <Package>_DIR from that layout could otherwise silently reconnect SDKs.
     const auto component=sdk?kitroot/"sdk"/p.name:(child?kitroot/"apps"/p.name:kitroot/"app");
     ProjectPlan plan{p,component/"isolated"/"build",{},false,!sdk,child,integrated,primary};
-    const bool direct = r.project_build_directory && sdk && r.mode==BuildMode::library;
+    const bool direct = r.project_build_directory && ((sdk && r.mode==BuildMode::library) || (!sdk && r.mode==BuildMode::application));
     if (direct) { plan.binary_dir=p.source/"build"; plan.project_build_directory=true; }
     const auto& k=kp.kit;
     Variables vars=k.cache;
@@ -269,7 +269,7 @@ ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& 
         if(!after.empty())after+=';';
         after+=path_string(plan.binary_dir/"iisdkbuilder-after-project.cmake");
     }
-    if (!sdk) vars["iiSDKCore_DIR"]=path_string(kp.prefix/"iiSDKCore/lib/cmake/iiSDKCore");
+    if (!sdk && !direct) vars["iiSDKCore_DIR"]=path_string(kp.prefix/"iiSDKCore/lib/cmake/iiSDKCore");
     if (!k.toolchain.empty()) vars["CMAKE_TOOLCHAIN_FILE"]=path_string(k.toolchain);
     if ((k.platform==Platform::macos || k.platform==Platform::ios) && !k.architecture.empty()) vars["CMAKE_OSX_ARCHITECTURES"]=k.architecture;
     if (!k.sysroot.empty()) vars["CMAKE_OSX_SYSROOT"]=k.sysroot;
@@ -367,8 +367,8 @@ core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& pro
         if (!r.jobs || r.jobs>1024 || !r.parallel_kits || r.parallel_kits>64 || r.timeout.count()<=0) invalid("jobs, parallelKits and timeoutSeconds must be positive and bounded (1024 jobs, 64 kits)");
         if (!portable_name(r.configuration)) invalid("Invalid CMake configuration");
         if(build_mode_name(r.mode)=="unknown") invalid("Invalid build mode");
-        if(r.project_build_directory && (r.mode!=BuildMode::library || r.kits.size()!=1))
-            invalid("Project build directory requires library mode and exactly one kit");
+        if(r.project_build_directory && r.kits.size()!=1)
+            invalid("Project build directory requires exactly one kit");
         if (r.mode==BuildMode::application && r.sdk_root.empty()) invalid("sdkRoot is required for application mode");
         if(!r.sdk_root.empty()) r.sdk_root=normalized_path(r.sdk_root);
         if (r.app.source.empty()) invalid("Project source is required");
@@ -412,6 +412,44 @@ core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& pro
                 if (kit.android_api<21 || kit.android_api>100 || std::ranges::find(abis,kit.android_abi)==std::end(abis)) invalid("Invalid Android API/ABI");
             }
         };
+        // A direct build shares the user's cache. Verify its identity before
+        // planning any commands and retain its actual generator if unspecified.
+        auto validate_direct_cache=[&](Kit &kit) {
+            const auto binary=r.app.source/"build";
+            if (fs::exists(binary/"CMakeCache.txt")) {
+                const auto source=detail::cmake_cache_entry(binary,"CMAKE_HOME_DIRECTORY");
+                const auto generator=detail::cmake_cache_entry(binary,"CMAKE_GENERATOR");
+                const auto configuration=detail::cmake_cache_entry(binary,"CMAKE_BUILD_TYPE");
+                const auto system=detail::cmake_cached_system(binary);
+                if (!source || normalized_path(detail::utf8_path(*source))!=r.app.source || !generator || !system)
+                    invalid("Existing project build has incompatible or unreadable CMake metadata");
+                if (!kit.generator.empty() && kit.generator!=*generator)
+                    invalid("Existing project build uses a different CMake generator");
+                kit.generator=*generator;
+                if (configuration && !configuration->empty() && *configuration!=r.configuration &&
+                    !kit.generator.starts_with("Visual Studio") && kit.generator!="Xcode" && kit.generator!="Ninja Multi-Config")
+                    invalid("Existing project build uses a different CMake configuration");
+                if (*system!=detail::target_system(kit,false))
+                    invalid("Existing project build targets a different CMake system");
+                if (!kit.architecture.empty() && (kit.platform==Platform::macos || kit.platform==Platform::ios)) {
+                    auto cached=detail::cmake_cache_entry(binary,"CMAKE_OSX_ARCHITECTURES");
+                    if (!cached || cached->empty()) cached=detail::cmake_cached_processor(binary);
+                    if (!cached || *cached!=kit.architecture)
+                        invalid("Existing project build targets a different architecture");
+                }
+                if (!kit.sysroot.empty() && (kit.platform==Platform::macos || kit.platform==Platform::ios)) {
+                    const auto cached=detail::cmake_cache_entry(binary,"CMAKE_OSX_SYSROOT");
+                    if (!cached || *cached!=kit.sysroot) invalid("Existing project build uses a different Apple SDK");
+                }
+                if (!kit.toolchain.empty()) {
+                    const auto cached=detail::cmake_cache_entry(binary,"CMAKE_TOOLCHAIN_FILE");
+                    if (!cached || normalized_path(detail::utf8_path(*cached))!=normalized_path(kit.toolchain))
+                        invalid("Existing project build uses a different CMake toolchain");
+                }
+            } else if (fs::is_directory(binary) && !fs::is_empty(binary)) {
+                invalid("Nonempty project build directory has no CMake cache");
+            }
+        };
         if(r.mode==BuildMode::library) {
             if(!fs::is_directory(r.app.source/"src")) invalid("Library mode requires a src/ directory");
             if(!r.sdks.empty() || !r.app.depends.empty()) invalid("Library mode cannot compose other SDK projects");
@@ -420,33 +458,7 @@ core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& pro
             std::set<std::string> ids;
             for(auto kit:r.kits) {
                 validate_kit(kit,ids);
-                if (r.project_build_directory) {
-                    const auto binary=r.app.source/"build";
-                    if (fs::exists(binary/"CMakeCache.txt")) {
-                        const auto source=detail::cmake_cache_entry(binary,"CMAKE_HOME_DIRECTORY");
-                        const auto generator=detail::cmake_cache_entry(binary,"CMAKE_GENERATOR");
-                        const auto configuration=detail::cmake_cache_entry(binary,"CMAKE_BUILD_TYPE");
-                        const auto system=detail::cmake_cached_system(binary);
-                        if (!source || normalized_path(detail::utf8_path(*source))!=r.app.source || !generator || !system)
-                            invalid("Existing project build has incompatible or unreadable CMake metadata");
-                        if (!kit.generator.empty() && kit.generator!=*generator)
-                            invalid("Existing project build uses a different CMake generator");
-                        kit.generator=*generator;
-                        if (configuration && !configuration->empty() && *configuration!=r.configuration
-                                && !kit.generator.starts_with("Visual Studio") && kit.generator!="Xcode"
-                                && kit.generator!="Ninja Multi-Config")
-                            invalid("Existing project build uses a different CMake configuration");
-                        if (*system!=detail::target_system(kit,false))
-                            invalid("Existing project build targets a different CMake system");
-                        if (!kit.toolchain.empty()) {
-                            const auto cached=detail::cmake_cache_entry(binary,"CMAKE_TOOLCHAIN_FILE");
-                            if (!cached || normalized_path(detail::utf8_path(*cached))!=normalized_path(kit.toolchain))
-                                invalid("Existing project build uses a different CMake toolchain");
-                        }
-                    } else if (fs::is_directory(binary) && !fs::is_empty(binary)) {
-                        invalid("Nonempty project build directory has no CMake cache");
-                    }
-                }
+                if (r.project_build_directory) validate_direct_cache(kit);
                 KitPlan kp{std::move(kit),{},{},{}};
                 kp.prefix=r.build_root/"kits"/kp.kit.id/r.configuration/"prefix";
                 kp.unavailable_reason=preliminary(kp.kit,resolved_cmake);
@@ -504,6 +516,33 @@ core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& pro
             }
         }
         if(integrated && !within(normalized_path(app_tree),r.app.source)) invalid("App directory must stay within the product source");
+        if (r.project_build_directory) {
+            if (!children.empty() || integrated || !r.sdks.empty() || !r.app.depends.empty())
+                invalid("Direct application builds cannot compose SDK sources or child applications");
+            if (boolean_option(r.app.cache,"IISDKBUILDER_STATIC_NATIVE_AOT"))
+                invalid("Static native AOT requires the isolated Core composition build");
+            (void)boolean_option(r.app.cache,"IISDKBUILDER_PACKAGE",true);
+            (void)boolean_option(r.app.cache,"IISDKBUILDER_ALLOW_STATIC_MODULES");
+            // Existing caches commonly enable CTest. Building and packaging
+            // every executable would ship test helpers as applications.
+            if (r.app.targets.empty()) r.app.targets.push_back(r.app.name);
+            const auto binary=r.app.source/"build";
+            const auto core=detail::cmake_cache_entry(binary,"iiSDKCore_DIR");
+            if (!core || core->empty() || !fs::is_regular_file(detail::utf8_path(*core)/"iiSDKCoreConfig.cmake"))
+                invalid("Direct application builds require an existing configured iiSDKCore package");
+            std::set<std::string> ids;
+            auto kit=r.kits.front();validate_kit(kit,ids);validate_direct_cache(kit);
+            if (detail::adapter_target(kit)) invalid("Direct application builds require a CMake target");
+            if (!kit.architecture.empty() && kit.platform!=Platform::macos && kit.platform!=Platform::ios &&
+                !kit.generator.starts_with("Visual Studio") && !detail::extended_target(kit))
+                invalid("architecture requires an Apple target or Visual Studio generator; use a target toolchain");
+            KitPlan kp{std::move(kit),{},{},{}};
+            kp.prefix=r.build_root/"kits"/kp.kit.id/r.configuration/"prefix";
+            kp.unavailable_reason=preliminary(kp.kit,resolved_cmake);
+            kp.projects.push_back(project_plan(r,kp,r.app,false));
+            plan.kits.push_back(std::move(kp));
+            return plan;
+        }
         const bool integrated_primary=integrated && !primary_in_tree && !primary_is_entry;
         if((!children.empty() || integrated) && std::ranges::any_of(r.kits,[](const Kit& kit){return detail::extended_target(kit);}))
             invalid("Child applications are not yet supported by board adapters or embedded targets");

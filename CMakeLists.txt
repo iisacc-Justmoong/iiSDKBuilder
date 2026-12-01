@@ -290,6 +290,16 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/project_build_directory.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
         "@WORK@/project-build-directory" "${CMAKE_COMMAND}")
     set_tests_properties(iiSDKBuilder.project_build_directory PROPERTIES TIMEOUT 300)
+    add_test(NAME iiSDKBuilder.project_build_directory_application COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/project_build_directory_application.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+        "@WORK@/project-build-directory-application" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.project_build_directory_application PROPERTIES TIMEOUT 300)
+    if(APPLE)
+        add_test(NAME iiSDKBuilder.macos_identical_runtime COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/macos_identical_runtime.py" "@WORK@/identical-runtime"
+            "${CMAKE_COMMAND}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake")
+        set_tests_properties(iiSDKBuilder.macos_identical_runtime PROPERTIES TIMEOUT 120)
+    endif()
     add_executable(iiSDKBuilderInstallerPlan tests/installer_plan.cpp src/Build/Installer.cpp)
     target_include_directories(iiSDKBuilderInstallerPlan PRIVATE src/Build)
     target_link_libraries(iiSDKBuilderInstallerPlan PRIVATE iiSDKBuilder::iiSDKBuilder)

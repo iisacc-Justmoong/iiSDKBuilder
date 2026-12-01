@@ -36,6 +36,7 @@ void help() {
         "  --manifest FILE       Read/write manifest (default iiSDKBuilder.json)\n"
         "  --mode MODE           application (default) or library\n"
         "  --project DIRECTORY   Product or library CMake source\n"
+        "  --target NAME         Explicit application or library CMake target\n"
         "  --app DIRECTORY       Legacy alias for an application CMake source\n"
         "  --installer-identifier ID  Stable desktop installer receipt identity\n"
         "  --installer-version VERSION  Override project installer version\n"
@@ -44,7 +45,7 @@ void help() {
         "  --sdk-root DIRECTORY  iiSDK sources, including iiSDKCore\n"
         "  --platform LIST       windows,macos,linux,android,ios,wasm,automotive,arduino,fpga or host\n"
         "  --build-root DIR      Output under build/ (default APP/build/iiSDKBuilder)\n"
-        "  --project-build-directory  Reuse the library project's build/ for one kit\n"
+        "  --project-build-directory  Reuse the configured project's build/ for one kit\n"
         "  --configuration NAME  CMake configuration (default Release)\n"
         "  --jobs N              Compiler jobs per kit (default 2)\n"
         "  --parallel-kits N     Concurrent kits (default 2)\n"
@@ -127,7 +128,7 @@ int run_cli(int argc,char** argv) {
             const std::string key=argv[i];
             if (key=="--help") { help();return 0; }
             if(key=="--deploy"||key=="--run"||key=="--project-build-directory"){if(!options.emplace(key,"1").second)throw std::invalid_argument("Repeated option: "+key);continue;}
-            if (key!="--manifest" && key!="--app" && key!="--project" && key!="--mode" &&
+            if (key!="--manifest" && key!="--app" && key!="--project" && key!="--target" && key!="--mode" &&
                 key!="--installer-identifier" && key!="--installer-version" && key!="--installer-vendor" && key!="--installer-tool" && key!="--sdk-root" && key!="--platform" &&
                 key!="--build-root" && key!="--configuration" && key!="--jobs" &&
                 key!="--parallel-kits" && key!="--timeout" && key!="--cmake") throw std::invalid_argument("Unknown option: "+key);
@@ -158,6 +159,7 @@ int run_cli(int argc,char** argv) {
             // Directory names may contain spaces; the project label is independent.
             if (r.app.name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-")!=std::string::npos) r.app.name="App";
         }
+        if (options.contains("--target")) r.app.targets={options.at("--target")};
         if(options.contains("--installer-identifier")) r.installer_identifier=options.at("--installer-identifier");
         if(options.contains("--installer-version")) r.installer_version=options.at("--installer-version");
         if(options.contains("--installer-vendor")) r.installer_vendor=options.at("--installer-vendor");

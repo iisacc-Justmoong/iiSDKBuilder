@@ -139,7 +139,7 @@ bool enabled_option(const Variables& values,std::string_view name) {
     throw std::runtime_error(std::string(name)+" must be ON or OFF");
 }
 std::vector<fs::path> artifacts(const ProjectPlan& app,const std::string& configuration,const Kit& kit,
-                                std::vector<fs::path>& executables,const fs::path& sdk_prefix,
+                                std::vector<fs::path>& executables,const std::vector<fs::path>& sdk_prefixes,
                                 std::vector<std::string>& static_sdk_links) {
     const auto replies=app.binary_dir/".cmake/api/v1/reply";
     fs::path index;
@@ -170,7 +170,7 @@ std::vector<fs::path> artifacts(const ProjectPlan& app,const std::string& config
         if (!name.empty() && name!=configuration) continue;
         for (const auto& reference:config.at("targets").array()) {
             const auto& target_name=reference.at("name").string();
-            const bool requested_primary=app.integrated_primary &&
+            const bool requested_primary=(app.integrated_primary || app.project_build_directory) &&
                 (app.project.targets.empty() || std::ranges::find(app.project.targets,target_name)!=app.project.targets.end());
             if(app.integrated_app_tree && !tree_targets.contains(target_name) && !requested_primary) continue;
             if(!app.integrated_app_tree && !app.project.targets.empty() &&
@@ -188,14 +188,16 @@ std::vector<fs::path> artifacts(const ProjectPlan& app,const std::string& config
                 for(const auto& fragment:target.at("link").at("commandFragments").array()) {
                     if(!fragment.has("fragment"))continue;
                     const auto& text=fragment.at("fragment").string();
-                    if(kit.platform==Platform::windows) {
-                        for(const auto& library:sdk_library_paths(text,sdk_prefix)) {
-                            const auto kind=detail::inspect_coff_library(library);
-                            if(!kind)throw std::runtime_error("Cannot classify Windows SDK library "+path_string(library)+": "+kind.error().message);
-                            if(*kind!=detail::CoffLibraryKind::import_library)static_sdk_links.push_back(text);
+                    for (const auto &sdk_prefix:sdk_prefixes) {
+                        if(kit.platform==Platform::windows) {
+                            for(const auto& library:sdk_library_paths(text,sdk_prefix)) {
+                                const auto kind=detail::inspect_coff_library(library);
+                                if(!kind)throw std::runtime_error("Cannot classify Windows SDK library "+path_string(library)+": "+kind.error().message);
+                                if(*kind!=detail::CoffLibraryKind::import_library)static_sdk_links.push_back(text);
+                            }
+                        } else if(text.find(path_string(sdk_prefix))!=std::string::npos && archive_fragment(text)) {
+                            static_sdk_links.push_back(text);
                         }
-                    } else if(text.find(path_string(sdk_prefix))!=std::string::npos && archive_fragment(text)) {
-                        static_sdk_links.push_back(text);
                     }
                 }
             }
@@ -224,7 +226,7 @@ std::vector<fs::path> artifacts(const ProjectPlan& app,const std::string& config
     }
     if(app.integrated_app_tree && found_tree_targets!=tree_targets)
         throw std::runtime_error("An application tree target has no built executable artifact");
-    if(app.integrated_primary && !app.project.targets.empty())
+    if((app.integrated_primary || app.project_build_directory) && !app.library_project && !app.project.targets.empty())
         for(const auto& name:app.project.targets) if(!found_primary_targets.contains(name))
             throw std::runtime_error("A primary application target has no built executable artifact: "+name);
     if (unique.empty() && !app.library_project) throw std::runtime_error("No existing app target artifacts in the CMake File API; specify artifact-producing app targets");
@@ -378,9 +380,10 @@ std::pair<std::string,std::string> installer_version(const Request& request,cons
     if(!request.installer_version.empty()) return {request.installer_version,"manifest"};
     std::ifstream marker(primary.binary_dir/"iisdkbuilder-system.txt");
     std::string version;
-    for(int line=0;line<4 && std::getline(marker,version);++line) {
-        if(line<3) version.clear();
-    }
+    if (primary.project_build_directory) version=detail::cmake_cache_entry(primary.binary_dir,"CMAKE_PROJECT_VERSION").value_or("");
+    else for(int line=0;line<4 && std::getline(marker,version);++line) {
+            if(line<3) version.clear();
+        }
     if(!version.empty() && version.back()=='\r') version.pop_back();
     if(version.empty()) return {"0","unversioned"};
     if(version.front()=='.' || version.back()=='.' || version.find("..")!=std::string::npos ||
@@ -578,7 +581,7 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
         try {
             const auto& library=kit.projects.back();
             std::vector<fs::path> ignored;
-            report.artifacts=artifacts(library,request.configuration,kit.kit,ignored,kit.prefix,report.static_sdk_links);
+            report.artifacts=artifacts(library,request.configuration,kit.kit,ignored,{kit.prefix},report.static_sdk_links);
             if(!library_install) throw std::runtime_error("Library installation was not staged");
             bool installed=false;
             if(fs::is_directory(library_install->staging))
@@ -612,8 +615,14 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
         auto executing = kit;
         for(const auto& project:kit.projects) if(project.application) {
             ApplicationOutput output{&project,{},{}};
+            std::vector<fs::path> sdk_prefixes{kit.prefix};
+            if (project.project_build_directory) {
+                sdk_prefixes.push_back(request.sdk_root);
+                const auto cached=detail::cmake_cached_sdk_prefixes(project.binary_dir);
+                sdk_prefixes.insert(sdk_prefixes.end(),cached.begin(),cached.end());
+            }
             output.artifacts=detail::adapter_target(kit.kit)?detail::adapter_artifacts(project,kit.kit):
-                artifacts(project,request.configuration,kit.kit,output.executables,kit.prefix,report.static_sdk_links);
+                artifacts(project,request.configuration,kit.kit,output.executables,sdk_prefixes,report.static_sdk_links);
             if(project.child_application && output.executables.empty())
                 throw std::runtime_error("Child application has no executable target: "+project.project.name);
             report.artifacts.insert(report.artifacts.end(),output.artifacts.begin(),output.artifacts.end());
@@ -645,11 +654,18 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
         auto target = kit.kit;
         if (target.architecture.empty() && target.platform != Platform::android && target.platform != Platform::wasm &&
             !detail::adapter_target(target)) {
-            std::ifstream marker(output.project->binary_dir / "iisdkbuilder-system.txt");
             std::string system, processor, apple;
-            std::getline(marker, system);
-            std::getline(marker, processor);
-            std::getline(marker, apple);
+            if (output.project->project_build_directory) {
+                processor=detail::cmake_cached_processor(output.project->binary_dir).value_or("");
+                apple=detail::cmake_cache_entry(output.project->binary_dir,"CMAKE_OSX_ARCHITECTURES").value_or("");
+                if (processor.empty() && apple.empty())
+                    throw std::runtime_error("CMake did not report the existing target architecture");
+            } else {
+                std::ifstream marker(output.project->binary_dir / "iisdkbuilder-system.txt");
+                std::getline(marker, system);
+                std::getline(marker, processor);
+                std::getline(marker, apple);
+            }
             for (auto *value : {&processor, &apple})
                 if (!value->empty() && value->back() == '\r')
                     value->pop_back();
@@ -708,6 +724,9 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                     add_dir(prefix/"lib");add_dir(prefix/"bin");
                 }
                 for(const auto& prefix:kit.kit.prefixes) {add_dir(prefix/"lib");add_dir(prefix/"bin");}
+                if (app.project_build_directory) for(const auto& prefix:detail::cmake_cached_sdk_prefixes(app.binary_dir)) {
+                    add_dir(prefix/"lib");add_dir(prefix/"bin");
+                }
                 std::string module_names;
                 if(const auto configured=app.project.cache.find("IISDKBUILDER_RUNTIME_MODULES");configured!=app.project.cache.end())
                     module_names=configured->second;

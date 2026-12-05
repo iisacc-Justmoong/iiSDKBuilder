@@ -76,7 +76,7 @@ int hls_command(int argc,char** argv) {
         else if(key=="--max-nodes")request.max_nodes=integer(value);
         else if(key=="--clock-period-ps")request.clock_period_ps=integer(value);
         else if(key=="--timeout")request.timeout=std::chrono::seconds(integer(value));
-        else if(key=="--interface"){if(value=="ready-valid")request.interface=HlsInterface::ready_valid;else if(value=="combinational")request.interface=HlsInterface::combinational;else throw std::invalid_argument("Unknown HLS interface");}
+        else if(key=="--interface"){if(value=="ready-valid")hls_interface(request)=HlsInterface::ready_valid;else if(value=="combinational")hls_interface(request)=HlsInterface::combinational;else throw std::invalid_argument("Unknown HLS interface");}
         else throw std::invalid_argument("Unknown HLS option: "+key);
     }
     if(request.source.empty()||request.entry.empty())throw std::invalid_argument("hls requires --source and --entry");

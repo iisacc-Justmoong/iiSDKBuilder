@@ -91,7 +91,7 @@
       "document_id": "urn:iisacc:document:6e91ccb73d7263be87ba71edb1f0761a8be6e53b6acc754b9013fcb4ff4ce87e",
       "source": "docs/HLS.md",
       "agent_json": "docs/HLS.agent.json",
-      "source_sha256": "f2bb218b4758f4902dc7f8458eec842d63aa33f73c52a578872fe29f2c4f3cf0",
+      "source_sha256": "7afd8fa0d10c7f10d35c3c82aea9e51e15844b94a6e16cd65cc8b7fdd14c46b6",
       "role": "guide"
     },
     {
@@ -154,7 +154,7 @@
       "document_id": "urn:iisacc:document:5c34bdd8dc338598ca561c42412ffb8e3226deed8c4607932aca8573c971c2c1",
       "source": "docs/WindowsLibraryClassification.md",
       "agent_json": "docs/WindowsLibraryClassification.agent.json",
-      "source_sha256": "356ef6f2c99b5e25f66e590a3d6e5de383ae7dca78b9cba057e3930a561bb601",
+      "source_sha256": "507a958fce754f0164575a552419bb76b4d4f7f1ff50e6df7987b069061c2219",
       "role": "guide"
     },
     {

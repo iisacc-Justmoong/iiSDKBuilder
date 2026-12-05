@@ -24,6 +24,21 @@ Bytes object() {
     value[20]='.';value[21]='t';value[22]='e';value[23]='x';value[24]='t';
     word(value,36,4,4);word(value,40,60,4);word(value,56,0x60000020,4);return value;
 }
+// Construct an ordinary COFF object with one name in its string table. The
+// caller owns the bytes; the name may span multiple bounded scanner reads.
+Bytes long_symbol(const std::string& name,bool import_section,bool terminate=true) {
+    const std::size_t symbols=64,strings=symbols+18;
+    Bytes value(strings+4+name.size()+1);
+    word(value,0,0x8664,2);word(value,2,1,2);word(value,8,symbols,4);word(value,12,1,4);
+    const std::string section=import_section?".idata$2":".text";
+    std::copy(section.begin(),section.end(),value.begin()+20);
+    word(value,36,4,4);word(value,40,60,4);word(value,56,0x40000040,4);
+    word(value,symbols+4,4,4);word(value,symbols+12,1,2);word(value,symbols+16,2,1);
+    word(value,strings,4+name.size()+1,4);
+    std::copy(name.begin(),name.end(),value.begin()+strings+4);
+    if(!terminate)value.back()='x';
+    return value;
+}
 Bytes archive(const std::vector<Bytes>& members) {
     const std::string magic="!<arch>\n";Bytes value(magic.begin(),magic.end());
     for(const auto& member:members) {
@@ -55,6 +70,15 @@ int main(int argc,char** argv) try {
     check(result && *result==CoffLibraryKind::static_library,"static COFF object");
     write(path,archive({object(),imported()}));result=inspect_coff_library(path);
     check(result && *result==CoffLibraryKind::mixed,"mixed library includes static code");
+    const auto very_long=std::string(9000,'x');
+    write(path,archive({long_symbol("__IMPORT_DESCRIPTOR_"+very_long,true)}));result=inspect_coff_library(path);
+    check(result && *result==CoffLibraryKind::import_library,"long descriptor symbol accepted");
+    write(path,archive({long_symbol(very_long,false)}));result=inspect_coff_library(path);
+    check(result && *result==CoffLibraryKind::static_library,"long static symbol accepted");
+    write(path,archive({long_symbol("__NULL_IMPORT_DESCRIPTOR"+very_long,true)}));
+    check(!inspect_coff_library(path),"a long descriptor prefix does not become an exact name");
+    write(path,archive({long_symbol(very_long,false,false)}));
+    check(!inspect_coff_library(path),"unterminated long symbol rejected");
     auto broken=imported();word(broken,12,9999,4);write(path,archive({broken}));
     check(!inspect_coff_library(path),"truncated import data rejected");
     auto truncated=archive({object()});truncated.resize(truncated.size()-2);write(path,truncated);

@@ -330,7 +330,8 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME iiSDKBuilder.app_tree_hook COMMAND "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_app_tree.py")
-    add_test(NAME iiSDKBuilder.auto_app_tree COMMAND "${Python3_EXECUTABLE}" -B
+    add_test(NAME iiSDKBuilder.auto_app_tree COMMAND "${CMAKE_COMMAND}" -E env
+        "IISDKBUILDER_TEST_CLI=$<TARGET_FILE:iiSDKBuilderCLI>" "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_builder_auto_tree.py")
     set_tests_properties(iiSDKBuilder.app_tree_hook iiSDKBuilder.auto_app_tree PROPERTIES TIMEOUT 300)
     if(APPLE)

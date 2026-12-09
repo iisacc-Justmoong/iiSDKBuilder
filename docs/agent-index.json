@@ -63,7 +63,7 @@
       "document_id": "urn:iisacc:document:fdf2cee11ab9f4fbb2f8e4999a83db7777d80f424572c016e2cf547b80a965f1",
       "source": "docs/DynamicAppPackaging.md",
       "agent_json": "docs/DynamicAppPackaging.agent.json",
-      "source_sha256": "c87b64e96ef3d899437299ed23d0054bfc8b24d205dee017da01268e53a9fd8d",
+      "source_sha256": "caa3fc7dc70361856675f3e61318b468f5ff8900b15ffd32cd8d1b361a8bf284",
       "role": "guide"
     },
     {
@@ -231,7 +231,7 @@
       "document_id": "urn:iisacc:document:318c77efdea699d86bb824e8e382af934e490ff327ad8d7a0ee73d36b132c515",
       "source": "docs/HostedBuild.md",
       "agent_json": "docs/HostedBuild.agent.json",
-      "source_sha256": "79dd7389ce5c542d52011d6b795139df2bc6ec5edeebe65828ab367856552387",
+      "source_sha256": "0174efd62d77e6e1f51b66a26ce4237bb93d2e18a6f7451c3c2b5334a7300c0e",
       "role": "guide"
     }
   ],

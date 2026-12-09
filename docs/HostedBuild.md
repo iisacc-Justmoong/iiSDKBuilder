@@ -64,6 +64,9 @@ Linux 기본 컴파일러는 시스템의 GCC이다. Ninja와 CMake 3.31 이상�
 체크아웃에서 자동 줄바꿈 변환을 비활성화해 Windows에서도 고정된 의존성 파일의 해시가 바뀌지 않게 한다. 각 저장소는 고유한 모듈 이름을 사용해야 하며 경로 탐색이나 중복 이름은 거부한다. 기존 체크아웃을 대체하지 않는다. 소스 경로가 필요한 iiSDKBuilder의 Core 의존성은 `@dep:iiSDKCore@`로 명시한다. HLS·임베디드 계약 검사는 명시된 Core 체크아웃을 기준으로 SDK 루트를 찾으며 독립 프로젝트 검사용 합성 입력은 `resources/independent-projects/`에 포함한다. 오래된 상대 경로에 설치본을 암묵적으로 연결하지 않는다.
 
 의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.
+iiSDKBuilder 자체의 테스트에는 현재 프로젝트에 있는 정적 Python 컴파일러의
+절대 경로를 명시적으로 전달한다. 호출자가 이미 컴파일러 경로를 지정한 경우에는
+그 값을 유지한다.
 
 ## Qt 6.8.3과 Apple 전용 대상
 
@@ -89,3 +92,7 @@ AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI
 ## 작성·변경 기록
 
 - 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리
+
+수정: Codex (GPT-6) · 2026-12-09 22:56 KST · 격리된 정적 Python 컴파일러 경로 기록
+
+- 변경: Codex | 2026-12-09T22:56:00+09:00 | 격리된 정적 Python 컴파일러 경로 기록.

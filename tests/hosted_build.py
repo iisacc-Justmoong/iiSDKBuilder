@@ -15,6 +15,17 @@ SPEC.loader.exec_module(DRIVER)
 
 
 class HostedBuildIsolation(unittest.TestCase):
+    def test_builder_compiler_is_an_explicit_test_dependency(self):
+        source = WORK / "isolated-builder"
+        with patch.dict(os.environ, {}, clear=True), patch.object(DRIVER, "windows", return_value=False):
+            environment = DRIVER.test_environment(WORK, [], source)
+        self.assertEqual(environment["IISDKBUILDER_STATIC_PYTHON_COMPILER"],
+                         str(source / "src/Python/CompileStaticPlugin.py"))
+        with patch.dict(os.environ, {"IISDKBUILDER_STATIC_PYTHON_COMPILER": "/caller/compiler"}, clear=True), \
+             patch.object(DRIVER, "windows", return_value=False):
+            environment = DRIVER.test_environment(WORK, [], source)
+        self.assertEqual(environment["IISDKBUILDER_STATIC_PYTHON_COMPILER"], "/caller/compiler")
+
     def test_rejects_unsafe_and_colliding_dependency_directories(self):
         for value in ("owner/..", "../module", "owner/module/name", "owner/Thing || other/thing"):
             with self.subTest(value=value), self.assertRaises(SystemExit):

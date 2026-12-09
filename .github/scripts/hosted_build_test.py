@@ -351,8 +351,12 @@ def dll_directories(build: Path) -> list[str]:
     return found
 
 
-def test_environment(build: Path, prefixes: list[Path]) -> dict[str, str]:
+def test_environment(build: Path, prefixes: list[Path], builder_source: Path | None = None) -> dict[str, str]:
     env = os.environ.copy()
+    # The isolated dependency checkout is not a sibling of the project; supply
+    # the source compiler explicitly while respecting an existing caller choice.
+    if builder_source:
+        env.setdefault("IISDKBUILDER_STATIC_PYTHON_COMPILER", str(builder_source / "src/Python/CompileStaticPlugin.py"))
     if windows():
         directories = dll_directories(build)
         directories.extend(str(prefix / "bin") for prefix in prefixes if (prefix / "bin").is_dir())
@@ -475,7 +479,7 @@ def execute_build(project: Path, input_root: Path, sdk_root: Path) -> None:
         str(junit),
     ]
     log("+ " + " ".join(command))
-    completed = subprocess.run(command, cwd=project, env=test_environment(build_dir, prefixes))
+    completed = subprocess.run(command, cwd=project, env=test_environment(build_dir, prefixes, project if builder else None))
     if completed.returncode != 0:
         failed = build_dir / "Testing" / "Temporary" / "LastTestsFailed.log"
         if failed.is_file():

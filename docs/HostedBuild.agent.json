@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/HostedBuild.md",
-    "sha256": "79dd7389ce5c542d52011d6b795139df2bc6ec5edeebe65828ab367856552387",
-    "bytes": 6723,
-    "line_count": 91,
+    "sha256": "0174efd62d77e6e1f51b66a26ce4237bb93d2e18a6f7451c3c2b5334a7300c0e",
+    "bytes": 7160,
+    "line_count": 98,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -307,24 +307,24 @@
       "raw": "\n"
     },
     {
-      "id": "b000035",
       "kind": "paragraph",
       "start_line": 66,
-      "end_line": 66,
-      "raw": "의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.\n"
+      "end_line": 69,
+      "raw": "의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.\niiSDKBuilder 자체의 테스트에는 현재 프로젝트에 있는 정적 Python 컴파일러의\n절대 경로를 명시적으로 전달한다. 호출자가 이미 컴파일러 경로를 지정한 경우에는\n그 값을 유지한다.\n",
+      "id": "b000035"
     },
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 67,
-      "end_line": 67,
+      "start_line": 70,
+      "end_line": 70,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "heading",
-      "start_line": 68,
-      "end_line": 68,
+      "start_line": 71,
+      "end_line": 71,
       "raw": "## Qt 6.8.3과 Apple 전용 대상\n",
       "level": 2,
       "title": "Qt 6.8.3과 Apple 전용 대상"
@@ -332,57 +332,57 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 72,
+      "end_line": 72,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 70,
-      "end_line": 70,
+      "start_line": 73,
+      "end_line": 73,
       "raw": "이 버전의 워크플로는 Qt 6.8.3과 Apple 전용 프레임워크를 설치하지 않는다. 샘플에서 `/Volumes/Storage/Qt/6.8.3`은 `find_package` 경로가 아니라 macOS 작업 트리 기록에 남아 있다. Windows 문서의 `C:/Qt/6.8.3/msvc2022_64`도 이 러너에는 없다. `Qt6_DIR`을 그 경로로 넘기지 않는다.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 74,
+      "end_line": 74,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 72,
-      "end_line": 72,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "Qt를 요구하는 대상은 그 저장소의 옵션으로 끈다. iiFileProvider는 `-DIIFILEPROVIDER_BUILD_QT_API=OFF`이다. 시스템 SQLite가 없는 러너에서는 `-DIIFILEPROVIDER_USE_BUNDLED_SQLITE=ON`으로 저장소에 고정된 SQLite 소스를 컴파일한다.\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 73,
-      "end_line": 73,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 74,
-      "end_line": 74,
+      "start_line": 77,
+      "end_line": 77,
       "raw": "AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI와 iiFileProvider Native에서 `APPLE` 또는 iOS 조건 안에 있다. 이 두 러너의 호스트 구성은 그 소스를 컴파일하지 않는다. Apple 툴체인 파일을 넘기거나 iOS 키트를 켜지 않는다.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 75,
-      "end_line": 75,
+      "start_line": 78,
+      "end_line": 78,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "heading",
-      "start_line": 76,
-      "end_line": 76,
+      "start_line": 79,
+      "end_line": 79,
       "raw": "## 이 저장소의 푸시\n",
       "level": 2,
       "title": "이 저장소의 푸시"
@@ -390,29 +390,29 @@
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 77,
-      "end_line": 77,
+      "start_line": 80,
+      "end_line": 80,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 81,
+      "end_line": 81,
       "raw": "입력을 비운 채 이 저장소를 구성하면 워크플로가 다음을 적용한다.\n"
     },
     {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 79,
-      "end_line": 79,
+      "start_line": 82,
+      "end_line": 82,
       "raw": "\n"
     },
     {
       "id": "b000049",
       "kind": "list",
-      "start_line": 80,
-      "end_line": 82,
+      "start_line": 83,
+      "end_line": 85,
       "raw": "- iiSDKCore `master`를 테스트 없이 설치하고, 소스를 `-DIISDKBUILDER_CORE_SOURCE_DIR=@dep:iiSDKCore@`로 넘긴다.\n- iiFileProvider `master`는 Qt API와 도구와 테스트를 끄고, 번들 SQLite로 Native를 설치한다.\n- Ubuntu에는 `clang`과 `clang-tools`를, Windows에는 `llvm`을 더한다. HLS 구성이 `clang++`을 찾기 때문이다.\n",
       "items": [
         {
@@ -435,49 +435,49 @@
     {
       "id": "b000050",
       "kind": "blank",
-      "start_line": 83,
-      "end_line": 83,
+      "start_line": 86,
+      "end_line": 86,
       "raw": "\n"
     },
     {
       "id": "b000051",
       "kind": "paragraph",
-      "start_line": 84,
-      "end_line": 84,
+      "start_line": 87,
+      "end_line": 87,
       "raw": "호출자가 `dependencies` 또는 `cmake_args`를 직접 넘기면 그 값이 위 기본값을 대체한다. apt와 Chocolatey 추가 패키지는 iiSDKBuilder를 빌드할 때 위 컴파일러 패키지에 더해진다.\n"
     },
     {
       "id": "b000052",
-      "kind": "blank",
-      "start_line": 85,
-      "end_line": 85,
-      "raw": "\n"
-    },
-    {
-      "kind": "thematic_break",
-      "start_line": 86,
-      "end_line": 86,
-      "raw": "---\n",
-      "id": "b000053"
-    },
-    {
-      "kind": "paragraph",
-      "start_line": 87,
-      "end_line": 87,
-      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리\n",
-      "id": "b000054"
-    },
-    {
-      "id": "b000055",
       "kind": "blank",
       "start_line": 88,
       "end_line": 88,
       "raw": "\n"
     },
     {
-      "kind": "heading",
+      "kind": "thematic_break",
       "start_line": 89,
       "end_line": 89,
+      "raw": "---\n",
+      "id": "b000053"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 90,
+      "end_line": 90,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리\n",
+      "id": "b000054"
+    },
+    {
+      "id": "b000055",
+      "kind": "blank",
+      "start_line": 91,
+      "end_line": 91,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 92,
+      "end_line": 92,
       "raw": "## 작성·변경 기록\n",
       "level": 2,
       "title": "작성·변경 기록",
@@ -486,14 +486,14 @@
     {
       "id": "b000057",
       "kind": "blank",
-      "start_line": 90,
-      "end_line": 90,
+      "start_line": 93,
+      "end_line": 93,
       "raw": "\n"
     },
     {
       "kind": "list",
-      "start_line": 91,
-      "end_line": 91,
+      "start_line": 94,
+      "end_line": 94,
       "raw": "- 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리\n",
       "items": [
         {
@@ -503,6 +503,41 @@
         }
       ],
       "id": "b000058"
+    },
+    {
+      "id": "b000059",
+      "kind": "blank",
+      "start_line": 95,
+      "end_line": 95,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 96,
+      "end_line": 96,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:56 KST · 격리된 정적 Python 컴파일러 경로 기록\n",
+      "id": "b000060"
+    },
+    {
+      "id": "b000061",
+      "kind": "blank",
+      "start_line": 97,
+      "end_line": 97,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 98,
+      "end_line": 98,
+      "raw": "- 변경: Codex | 2026-12-09T22:56:00+09:00 | 격리된 정적 Python 컴파일러 경로 기록.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:56:00+09:00 | 격리된 정적 Python 컴파일러 경로 기록.",
+          "checked": null
+        }
+      ],
+      "id": "b000062"
     }
   ],
   "outline": [
@@ -544,7 +579,7 @@
       "level": 2,
       "title": "Qt 6.8.3과 Apple 전용 대상",
       "anchor": "qt-683과-apple-전용-대상",
-      "start_line": 68
+      "start_line": 71
     },
     {
       "block_id": "b000045",
@@ -552,7 +587,7 @@
       "level": 2,
       "title": "이 저장소의 푸시",
       "anchor": "이-저장소의-푸시",
-      "start_line": 76
+      "start_line": 79
     },
     {
       "block_id": "b000056",
@@ -560,7 +595,7 @@
       "level": 2,
       "title": "작성·변경 기록",
       "anchor": "작성변경-기록",
-      "start_line": 89
+      "start_line": 92
     }
   ],
   "indexes": {
@@ -602,14 +637,14 @@
       },
       {
         "block_id": "b000039",
-        "line": 70,
+        "line": 73,
         "text": "이 버전의 워크플로는 Qt 6.8.3과 Apple 전용 프레임워크를 설치하지 않는다. 샘플에서 `/Volumes/Storage/Qt/6.8.3`은 `find_package` 경로가 아니라 macOS 작업 트리 기록에 남아 있다. Windows 문서의 `C:/Qt/6.8.3/msvc2022_64`도 이 러너에는 없다. `Qt6_DIR`을 그 경로로 넘기지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000043",
-        "line": 74,
+        "line": 77,
         "text": "AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI와 iiFileProvider Native에서 `APPLE` 또는 iOS 조건 안에 있다. 이 두 러너의 호스트 구성은 그 소스를 컴파일하지 않는다. Apple 툴체인 파일을 넘기거나 iOS 키트를 켜지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"

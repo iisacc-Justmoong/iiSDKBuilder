@@ -25,7 +25,7 @@ iisdk-builder hls --source examples/HLSHello/crc8.cpp --entry crc8 \
 
 `--interface ready-valid|combinational`, `--clock-period-ps`, `--max-unroll`, `--max-nodes`, 반복 가능한 `--include`, `--define`을 사용할 수 있다. 공개 API는 `HlsRequest`, `HlsReport`, `synthesize_hls()`이다. 하나의 작업은 독립된 출력 디렉터리를 소유해야 한다. 타임아웃과 취소는 Clang 프로세스 및 내부 분석에 적용한다.
 
-Windows RPC 헤더가 `interface` 매크로를 정의한 상태에서도 HLS 헤더를 포함할 수 있으며, 기존 매크로 정의는 포함 후 복원된다. 이 매크로가 활성화된 호출자는 `hls_interface(request)`와 `hls_interface(report)`로 같은 필드에 접근한다. 기존 `interface` 필드와 데이터 배치는 유지된다.
+Windows RPC 헤더가 `interface` 매크로를 정의한 상태에서도 HLS 헤더를 포함할 수 있으며, 기존 매크로 정의는 포함 후 복원된다. 이 매크로가 활성화된 호출자는 `hls_interface(request)`와 `hls_interface(report)`로 같은 필드에 접근한다. 기존 `interface` 필드와 데이터 배치는 유지된다. HLS 합성 회귀 검사도 이 접근자를 사용하여 플랫폼별 매크로 상태에서 같은 계약을 검증한다.
 
 산출물은 모듈 `.sv`, `hls.json`, `dataflow.json`, `frontend.ast.json`, `frontend.log`이다. 소프트웨어 실행 파일이나 VM 바이트코드를 회로 산출물로 대체하지 않는다. `hls.json`에는 입력 폭·배열 길이·반환 폭·펼침 수·노드 수와 인터페이스 지연을 기록한다. `requestedClockPeriodPs`는 요청 조건이며 실제 달성 주파수는 구현 도구의 타이밍 보고서에서 확인한다.
 
@@ -76,3 +76,7 @@ LLVM 도구 디렉터리에서 찾는다. `-DIISDK_HLS_CLANG=<절대 경로>`로
 의미하지 않으며, HLS 테스트의 조건을 건너뛰지 않는다.
 
 C++17 이후의 복합 대입은 우변을 먼저 평가한 뒤 좌변을 읽는다. `compound_constant`의 `x += ++x` 회귀 검사는 이 순서를 상수 데이터 흐름에서 확인하며, 동일한 구문을 포함한 커널을 실제 RTL과 C++ 기준 프로그램으로도 대조한다. 부분 초기화 배열의 명시 값과 나머지 원소의 0 채우기도 대조 대상이다.
+
+수정: Codex (GPT-6) · 2026-12-09 23:32 KST · HLS 검사에서 매크로 안전 접근자 사용 기록
+
+- 변경: Codex | 2026-12-09T23:32:00+09:00 | HLS 검사에서 매크로 안전 접근자 사용 기록.

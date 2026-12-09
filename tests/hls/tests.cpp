@@ -60,7 +60,7 @@ int main(int argc, char **argv) {
             auto escaped = synthesize_hls(keyword);
             check(bool(escaped), "escaped RTL module keyword");
             auto r = request(out, "early");
-            r.interface = HlsInterface::combinational;
+            hls_interface(r) = HlsInterface::combinational;
             r.output_directory = out / "combinational";
             auto result = synthesize_hls(r);
             check(bool(result) && result->latency_cycles == 0, "combinational interface");

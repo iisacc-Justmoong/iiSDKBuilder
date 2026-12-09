@@ -86,9 +86,12 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.autocrlf
+      GIT_CONFIG_VALUE_0: "false"
+      CCACHE_DIR: ${{ github.workspace }}/project/build/.ccache
       CCACHE_MAXSIZE: 500M
-      SCCACHE_DIR: ${{ github.workspace }}/.sccache
+      SCCACHE_DIR: ${{ github.workspace }}/project/build/.sccache
       SCCACHE_CACHE_SIZE: 500M
       INPUT_CMAKE_ARGS: ${{ inputs.cmake_args }}
       INPUT_BUILD_TYPE: ${{ inputs.build_type || 'Release' }}
@@ -118,8 +121,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ${{ github.workspace }}/.ccache
-            ${{ github.workspace }}/.sccache
+            ${{ github.workspace }}/project/build/.ccache
+            ${{ github.workspace }}/project/build/.sccache
           key: ${{ runner.os }}-compiler-cache-${{ hashFiles('project/**/CMakeLists.txt', 'project/cmake/**') }}
           restore-keys: |
             ${{ runner.os }}-compiler-cache-
@@ -129,9 +132,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -z "${HOME:-}" && -n "${USERPROFILE:-}" ]]; then
-            export HOME="${USERPROFILE}"
-          fi
           if command -v python3 >/dev/null 2>&1; then
             PY=python3
           else

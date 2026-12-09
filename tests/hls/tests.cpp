@@ -101,7 +101,7 @@ int main(int argc, char **argv) {
             check(!result && result.error().code == ii::core::ErrorCode::cancelled, "pre-cancelled synthesis");
         } else if (name == "manifest" || name == "pipeline") {
             Request r;
-            r.sdk_root = fs::path(IISDK_HLS_SOURCE).parent_path();
+            r.sdk_root = fs::path(IISDK_HLS_SDK_ROOT);
             r.app = {"kernel", fs::path(IISDK_HLS_SOURCE) / "examples/HLSHello", {}, {}, {}};
             r.build_root = out / "build";
             Kit k{.id = "hls", .platform = Platform::fpga};

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/HostedBuild.md",
-    "sha256": "6384d6f1f7a291b43a801f94be25934e5ce06eac001af1e6b0f851915b515cde",
-    "bytes": 7059,
-    "line_count": 93,
+    "sha256": "79dd7389ce5c542d52011d6b795139df2bc6ec5edeebe65828ab367856552387",
+    "bytes": 6723,
+    "line_count": 91,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -175,103 +175,98 @@
       "raw": "\n"
     },
     {
-      "id": "b000021",
-      "kind": "table",
+      "kind": "list",
       "start_line": 47,
-      "end_line": 54,
-      "raw": "| 입력 | 기본값 | 의미 |\n| --- | --- | --- |\n| `build_type` | `Release` | `CMAKE_BUILD_TYPE` |\n| `build_tests` | `true` | `BUILD_TESTING`을 켜고 `ctest --output-on-failure --no-tests=error`를 실행한다. `false`이면 구성과 빌드만 한다. |\n| `cmake_args` | 비어 있음 | 대상 프로젝트의 CMake 구성에 덧붙이는 인수 |\n| `apt_packages` | 비어 있음 | Ubuntu에서 추가로 설치할 apt 패키지. 공백으로 구분한다. |\n| `choco_packages` | 비어 있음 | Windows에서 추가로 설치할 Chocolatey 패키지. 공백으로 구분한다. |\n| `dependencies` | 비어 있음 | 대상보다 먼저 받아 빌드하고 설치할 iiSDK 저장소 |\n",
-      "columns": [
-        "입력",
-        "기본값",
-        "의미"
+      "end_line": 52,
+      "raw": "- `build_type`: 기본값은 `Release`이며 CMake 빌드 형식이다.\n- `build_tests`: 기본값은 `true`이며 대상의 CTest를 실행한다. `false`이면 빌드만 한다.\n- `cmake_args`: 대상 CMake 구성에 추가할 인수이다.\n- `apt_packages`: Ubuntu에 추가할 공백 구분 패키지이다.\n- `choco_packages`: Windows에 추가할 공백 구분 패키지이다.\n- `dependencies`: 대상보다 먼저 빌드할 iiSDK 저장소 목록이다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "`build_type`: 기본값은 `Release`이며 CMake 빌드 형식이다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`build_tests`: 기본값은 `true`이며 대상의 CTest를 실행한다. `false`이면 빌드만 한다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`cmake_args`: 대상 CMake 구성에 추가할 인수이다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`apt_packages`: Ubuntu에 추가할 공백 구분 패키지이다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`choco_packages`: Windows에 추가할 공백 구분 패키지이다.",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "`dependencies`: 대상보다 먼저 빌드할 iiSDK 저장소 목록이다.",
+          "checked": null
+        }
       ],
-      "rows": [
-        [
-          "`build_type`",
-          "`Release`",
-          "`CMAKE_BUILD_TYPE`"
-        ],
-        [
-          "`build_tests`",
-          "`true`",
-          "`BUILD_TESTING`을 켜고 `ctest --output-on-failure --no-tests=error`를 실행한다. `false`이면 구성과 빌드만 한다."
-        ],
-        [
-          "`cmake_args`",
-          "비어 있음",
-          "대상 프로젝트의 CMake 구성에 덧붙이는 인수"
-        ],
-        [
-          "`apt_packages`",
-          "비어 있음",
-          "Ubuntu에서 추가로 설치할 apt 패키지. 공백으로 구분한다."
-        ],
-        [
-          "`choco_packages`",
-          "비어 있음",
-          "Windows에서 추가로 설치할 Chocolatey 패키지. 공백으로 구분한다."
-        ],
-        [
-          "`dependencies`",
-          "비어 있음",
-          "대상보다 먼저 받아 빌드하고 설치할 iiSDK 저장소"
-        ]
-      ]
+      "id": "b000021"
     },
     {
       "id": "b000022",
+      "kind": "blank",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "\n"
+    },
+    {
+      "id": "b000023",
+      "kind": "paragraph",
+      "start_line": 54,
+      "end_line": 54,
+      "raw": "Linux 기본 컴파일러는 시스템의 GCC이다. Ninja와 CMake 3.31 이상을 함께 설치한다. Ubuntu Clang 18은 `__cpp_concepts`를 201907로 보고, libstdc++의 `<expected>`는 202002 이상을 요구하므로 그 Clang으로는 `std::expected`를 쓰는 iiSDKCore가 컴파일되지 않는다. Clang과 `clang-scan-deps`는 항상 설치한다. 호출자가 `-DCMAKE_CXX_COMPILER=clang++`를 넘기고 표준 라이브러리가 그 Clang을 받아들이면 그 컴파일러가 우선하며, 이때 CMake 모듈 스캔은 `clang-scan-deps`를 사용한다. Windows는 Visual Studio의 `vcvars64` 개발자 환경에서 MSVC와 Ninja를 사용한다. CMake 모듈 스캔은 MSVC의 의존성 스캐너를 사용하며 `clang-scan-deps`를 요구하지 않는다.\n"
+    },
+    {
+      "id": "b000024",
       "kind": "blank",
       "start_line": 55,
       "end_line": 55,
       "raw": "\n"
     },
     {
-      "id": "b000023",
       "kind": "paragraph",
       "start_line": 56,
       "end_line": 56,
-      "raw": "Linux 기본 컴파일러는 시스템의 GCC이다. Ninja와 CMake 3.31 이상을 함께 설치한다. Ubuntu Clang 18은 `__cpp_concepts`를 201907로 보고, libstdc++의 `<expected>`는 202002 이상을 요구하므로 그 Clang으로는 `std::expected`를 쓰는 iiSDKCore가 컴파일되지 않는다. Clang과 `clang-scan-deps`는 항상 설치한다. 호출자가 `-DCMAKE_CXX_COMPILER=clang++`를 넘기고 표준 라이브러리가 그 Clang을 받아들이면 그 컴파일러가 우선하며, 이때 CMake 모듈 스캔은 `clang-scan-deps`를 사용한다. Windows는 Visual Studio의 `vcvars64` 개발자 환경에서 MSVC와 Ninja를 사용한다. CMake 모듈 스캔은 MSVC의 의존성 스캐너를 사용하며 `clang-scan-deps`를 요구하지 않는다.\n"
+      "raw": "컴파일러 캐시는 Linux에서 ccache, Windows에서 sccache이다. 캐시 디렉터리는 대상 프로젝트의 `build/.ccache`와 `build/.sccache`이다.\n",
+      "id": "b000025"
     },
     {
-      "id": "b000024",
+      "id": "b000026",
       "kind": "blank",
       "start_line": 57,
       "end_line": 57,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000027",
       "kind": "paragraph",
       "start_line": 58,
       "end_line": 58,
-      "raw": "컴파일러 캐시는 Linux에서 ccache, Windows에서 sccache이다. 캐시 디렉터리는 러너 워크스페이스의 `.ccache`와 `.sccache`이다.\n"
+      "raw": "테스트가 실패하면 `project/build/Testing`의 CTest 로그를 아티팩트 `test-logs-<os>`로 올린다.\n"
     },
     {
-      "id": "b000026",
+      "id": "b000028",
       "kind": "blank",
       "start_line": 59,
       "end_line": 59,
       "raw": "\n"
     },
     {
-      "id": "b000027",
-      "kind": "paragraph",
-      "start_line": 60,
-      "end_line": 60,
-      "raw": "테스트가 실패하면 `project/build/Testing`의 CTest 로그를 아티팩트 `test-logs-<os>`로 올린다.\n"
-    },
-    {
-      "id": "b000028",
-      "kind": "blank",
-      "start_line": 61,
-      "end_line": 61,
-      "raw": "\n"
-    },
-    {
       "id": "b000029",
       "kind": "heading",
-      "start_line": 62,
-      "end_line": 62,
+      "start_line": 60,
+      "end_line": 60,
       "raw": "## 의존성이 찾아지는 방식\n",
       "level": 2,
       "title": "의존성이 찾아지는 방식"
@@ -279,191 +274,145 @@
     {
       "id": "b000030",
       "kind": "blank",
+      "start_line": 61,
+      "end_line": 61,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 62,
+      "end_line": 62,
+      "raw": "의존성 소스와 다운로드 도구는 각 실행이 소유하는 `resources/.hosted-input-*/` 아래에 둔다. 의존성 설치 접두어는 대상 프로젝트의 `build/.hosted-install-*/`에 두고 `CMAKE_PREFIX_PATH`에 순서대로 전달한다. 두 임시 디렉터리는 실행이 끝나거나 실패하면 정리한다. 기존 홈 디렉터리와 프로젝트의 형제 디렉터리는 덮어쓰거나 삭제하지 않는다.\n",
+      "id": "b000031"
+    },
+    {
+      "id": "b000032",
+      "kind": "blank",
       "start_line": 63,
       "end_line": 63,
       "raw": "\n"
     },
     {
-      "id": "b000031",
       "kind": "paragraph",
       "start_line": 64,
       "end_line": 64,
-      "raw": "의존성은 `$HOME/.local/SDK/<모듈>`에 설치된다. Windows에서 `HOME`이 비어 있으면 `USERPROFILE`을 `HOME`으로 둔다. 이미 설치한 접두어는 다음 구성의 `CMAKE_PREFIX_PATH`에 순서대로 들어간다. 소스는 대상 프로젝트의 형제 디렉터리 `../<모듈>`에 받는다.\n"
+      "raw": "체크아웃에서 자동 줄바꿈 변환을 비활성화해 Windows에서도 고정된 의존성 파일의 해시가 바뀌지 않게 한다. 각 저장소는 고유한 모듈 이름을 사용해야 하며 경로 탐색이나 중복 이름은 거부한다. 기존 체크아웃을 대체하지 않는다. 소스 경로가 필요한 iiSDKBuilder의 Core 의존성은 `@dep:iiSDKCore@`로 명시한다. HLS·임베디드 계약 검사는 명시된 Core 체크아웃을 기준으로 SDK 루트를 찾으며 독립 프로젝트 검사용 합성 입력은 `resources/independent-projects/`에 포함한다. 오래된 상대 경로에 설치본을 암묵적으로 연결하지 않는다.\n",
+      "id": "b000033"
     },
     {
-      "id": "b000032",
+      "id": "b000034",
       "kind": "blank",
       "start_line": 65,
       "end_line": 65,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000035",
       "kind": "paragraph",
       "start_line": 66,
       "end_line": 66,
-      "raw": "iiSDKCore, iiJson, iiGUI, iiNetwork, iiFileProvider와 이 저장소를 기준으로 확인한 내용은 다음과 같다.\n"
+      "raw": "의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.\n"
     },
     {
-      "id": "b000034",
+      "id": "b000036",
       "kind": "blank",
       "start_line": 67,
       "end_line": 67,
       "raw": "\n"
     },
     {
-      "id": "b000035",
-      "kind": "list",
-      "start_line": 68,
-      "end_line": 73,
-      "raw": "- 설치 접두어 `~/.local/SDK/<모듈>`은 iiGUI, iiFileProvider, iiNetwork, 이 저장소의 설치 명령과 같다.\n- `find_package`의 `HINTS \"$ENV{HOME}/.local/SDK/<모듈>\"`은 iiNetwork의 iiSDKCore·iiJson 검색과 이 저장소의 iiFileProvider 검색에서 사용된다.\n- iiGUI의 `find_package(iiSDKCore)`에는 HINTS가 없다. `CMAKE_PREFIX_PATH`가 없으면 설치본을 찾지 못한다.\n- Windows 문서의 일부 모듈은 자신의 설치 접두어만 `USERPROFILE`로 되돌린다. `$ENV{HOME}`을 읽는 HINTS는 `HOME`이 비어 있으면 그 경로를 보지 않는다. 워크플로가 `HOME`을 채우는 이유이다.\n- 이 저장소의 테스트는 `IISDKBUILDER_CORE_SOURCE_DIR`이 없을 때 `../iiSDKCore` 소스를 찾는다. 형제 체크아웃이 그 경로이다.\n- 샘플 CMakeLists에서는 `../../SDK/<모듈>` HINTS를 찾지 못했다. 워크플로는 그 형태를 쓰는 소비자를 위해 설치 접두어를 대상 소스 기준 `../../SDK/<모듈>`에도 연결한다.\n",
-      "items": [
-        {
-          "marker": "-",
-          "text": "설치 접두어 `~/.local/SDK/<모듈>`은 iiGUI, iiFileProvider, iiNetwork, 이 저장소의 설치 명령과 같다.",
-          "checked": null
-        },
-        {
-          "marker": "-",
-          "text": "`find_package`의 `HINTS \"$ENV{HOME}/.local/SDK/<모듈>\"`은 iiNetwork의 iiSDKCore·iiJson 검색과 이 저장소의 iiFileProvider 검색에서 사용된다.",
-          "checked": null
-        },
-        {
-          "marker": "-",
-          "text": "iiGUI의 `find_package(iiSDKCore)`에는 HINTS가 없다. `CMAKE_PREFIX_PATH`가 없으면 설치본을 찾지 못한다.",
-          "checked": null
-        },
-        {
-          "marker": "-",
-          "text": "Windows 문서의 일부 모듈은 자신의 설치 접두어만 `USERPROFILE`로 되돌린다. `$ENV{HOME}`을 읽는 HINTS는 `HOME`이 비어 있으면 그 경로를 보지 않는다. 워크플로가 `HOME`을 채우는 이유이다.",
-          "checked": null
-        },
-        {
-          "marker": "-",
-          "text": "이 저장소의 테스트는 `IISDKBUILDER_CORE_SOURCE_DIR`이 없을 때 `../iiSDKCore` 소스를 찾는다. 형제 체크아웃이 그 경로이다.",
-          "checked": null
-        },
-        {
-          "marker": "-",
-          "text": "샘플 CMakeLists에서는 `../../SDK/<모듈>` HINTS를 찾지 못했다. 워크플로는 그 형태를 쓰는 소비자를 위해 설치 접두어를 대상 소스 기준 `../../SDK/<모듈>`에도 연결한다.",
-          "checked": null
-        }
-      ]
-    },
-    {
-      "id": "b000036",
-      "kind": "blank",
-      "start_line": 74,
-      "end_line": 74,
-      "raw": "\n"
-    },
-    {
       "id": "b000037",
-      "kind": "paragraph",
-      "start_line": 75,
-      "end_line": 75,
-      "raw": "의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.\n"
-    },
-    {
-      "id": "b000038",
-      "kind": "blank",
-      "start_line": 76,
-      "end_line": 76,
-      "raw": "\n"
-    },
-    {
-      "id": "b000039",
       "kind": "heading",
-      "start_line": 77,
-      "end_line": 77,
+      "start_line": 68,
+      "end_line": 68,
       "raw": "## Qt 6.8.3과 Apple 전용 대상\n",
       "level": 2,
       "title": "Qt 6.8.3과 Apple 전용 대상"
     },
     {
+      "id": "b000038",
+      "kind": "blank",
+      "start_line": 69,
+      "end_line": 69,
+      "raw": "\n"
+    },
+    {
+      "id": "b000039",
+      "kind": "paragraph",
+      "start_line": 70,
+      "end_line": 70,
+      "raw": "이 버전의 워크플로는 Qt 6.8.3과 Apple 전용 프레임워크를 설치하지 않는다. 샘플에서 `/Volumes/Storage/Qt/6.8.3`은 `find_package` 경로가 아니라 macOS 작업 트리 기록에 남아 있다. Windows 문서의 `C:/Qt/6.8.3/msvc2022_64`도 이 러너에는 없다. `Qt6_DIR`을 그 경로로 넘기지 않는다.\n"
+    },
+    {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 78,
-      "end_line": 78,
+      "start_line": 71,
+      "end_line": 71,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "paragraph",
-      "start_line": 79,
-      "end_line": 79,
-      "raw": "이 버전의 워크플로는 Qt 6.8.3과 Apple 전용 프레임워크를 설치하지 않는다. 샘플에서 `/Volumes/Storage/Qt/6.8.3`은 `find_package` 경로가 아니라 macOS 작업 트리 기록에 남아 있다. Windows 문서의 `C:/Qt/6.8.3/msvc2022_64`도 이 러너에는 없다. `Qt6_DIR`을 그 경로로 넘기지 않는다.\n"
+      "start_line": 72,
+      "end_line": 72,
+      "raw": "Qt를 요구하는 대상은 그 저장소의 옵션으로 끈다. iiFileProvider는 `-DIIFILEPROVIDER_BUILD_QT_API=OFF`이다. 시스템 SQLite가 없는 러너에서는 `-DIIFILEPROVIDER_USE_BUNDLED_SQLITE=ON`으로 저장소에 고정된 SQLite 소스를 컴파일한다.\n"
     },
     {
       "id": "b000042",
       "kind": "blank",
-      "start_line": 80,
-      "end_line": 80,
+      "start_line": 73,
+      "end_line": 73,
       "raw": "\n"
     },
     {
       "id": "b000043",
       "kind": "paragraph",
-      "start_line": 81,
-      "end_line": 81,
-      "raw": "Qt를 요구하는 대상은 그 저장소의 옵션으로 끈다. iiFileProvider는 `-DIIFILEPROVIDER_BUILD_QT_API=OFF`이다. 시스템 SQLite가 없는 러너에서는 `-DIIFILEPROVIDER_USE_BUNDLED_SQLITE=ON`으로 저장소에 고정된 SQLite 소스를 컴파일한다.\n"
+      "start_line": 74,
+      "end_line": 74,
+      "raw": "AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI와 iiFileProvider Native에서 `APPLE` 또는 iOS 조건 안에 있다. 이 두 러너의 호스트 구성은 그 소스를 컴파일하지 않는다. Apple 툴체인 파일을 넘기거나 iOS 키트를 켜지 않는다.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 82,
-      "end_line": 82,
+      "start_line": 75,
+      "end_line": 75,
       "raw": "\n"
     },
     {
       "id": "b000045",
-      "kind": "paragraph",
-      "start_line": 83,
-      "end_line": 83,
-      "raw": "AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI와 iiFileProvider Native에서 `APPLE` 또는 iOS 조건 안에 있다. 이 두 러너의 호스트 구성은 그 소스를 컴파일하지 않는다. Apple 툴체인 파일을 넘기거나 iOS 키트를 켜지 않는다.\n"
-    },
-    {
-      "id": "b000046",
-      "kind": "blank",
-      "start_line": 84,
-      "end_line": 84,
-      "raw": "\n"
-    },
-    {
-      "id": "b000047",
       "kind": "heading",
-      "start_line": 85,
-      "end_line": 85,
+      "start_line": 76,
+      "end_line": 76,
       "raw": "## 이 저장소의 푸시\n",
       "level": 2,
       "title": "이 저장소의 푸시"
     },
     {
+      "id": "b000046",
+      "kind": "blank",
+      "start_line": 77,
+      "end_line": 77,
+      "raw": "\n"
+    },
+    {
+      "id": "b000047",
+      "kind": "paragraph",
+      "start_line": 78,
+      "end_line": 78,
+      "raw": "입력을 비운 채 이 저장소를 구성하면 워크플로가 다음을 적용한다.\n"
+    },
+    {
       "id": "b000048",
       "kind": "blank",
-      "start_line": 86,
-      "end_line": 86,
+      "start_line": 79,
+      "end_line": 79,
       "raw": "\n"
     },
     {
       "id": "b000049",
-      "kind": "paragraph",
-      "start_line": 87,
-      "end_line": 87,
-      "raw": "입력을 비운 채 이 저장소를 구성하면 워크플로가 다음을 적용한다.\n"
-    },
-    {
-      "id": "b000050",
-      "kind": "blank",
-      "start_line": 88,
-      "end_line": 88,
-      "raw": "\n"
-    },
-    {
-      "id": "b000051",
       "kind": "list",
-      "start_line": 89,
-      "end_line": 91,
+      "start_line": 80,
+      "end_line": 82,
       "raw": "- iiSDKCore `master`를 테스트 없이 설치하고, 소스를 `-DIISDKBUILDER_CORE_SOURCE_DIR=@dep:iiSDKCore@`로 넘긴다.\n- iiFileProvider `master`는 Qt API와 도구와 테스트를 끄고, 번들 SQLite로 Native를 설치한다.\n- Ubuntu에는 `clang`과 `clang-tools`를, Windows에는 `llvm`을 더한다. HLS 구성이 `clang++`을 찾기 때문이다.\n",
       "items": [
         {
@@ -484,18 +433,76 @@
       ]
     },
     {
-      "id": "b000052",
+      "id": "b000050",
       "kind": "blank",
-      "start_line": 92,
-      "end_line": 92,
+      "start_line": 83,
+      "end_line": 83,
       "raw": "\n"
     },
     {
-      "id": "b000053",
+      "id": "b000051",
       "kind": "paragraph",
-      "start_line": 93,
-      "end_line": 93,
+      "start_line": 84,
+      "end_line": 84,
       "raw": "호출자가 `dependencies` 또는 `cmake_args`를 직접 넘기면 그 값이 위 기본값을 대체한다. apt와 Chocolatey 추가 패키지는 iiSDKBuilder를 빌드할 때 위 컴파일러 패키지에 더해진다.\n"
+    },
+    {
+      "id": "b000052",
+      "kind": "blank",
+      "start_line": 85,
+      "end_line": 85,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 86,
+      "end_line": 86,
+      "raw": "---\n",
+      "id": "b000053"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 87,
+      "end_line": 87,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리\n",
+      "id": "b000054"
+    },
+    {
+      "id": "b000055",
+      "kind": "blank",
+      "start_line": 88,
+      "end_line": 88,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 89,
+      "end_line": 89,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000056"
+    },
+    {
+      "id": "b000057",
+      "kind": "blank",
+      "start_line": 90,
+      "end_line": 90,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 91,
+      "end_line": 91,
+      "raw": "- 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리",
+          "checked": null
+        }
+      ],
+      "id": "b000058"
     }
   ],
   "outline": [
@@ -529,23 +536,31 @@
       "level": 2,
       "title": "의존성이 찾아지는 방식",
       "anchor": "의존성이-찾아지는-방식",
-      "start_line": 62
+      "start_line": 60
     },
     {
-      "block_id": "b000039",
+      "block_id": "b000037",
       "parent_id": "b000001",
       "level": 2,
       "title": "Qt 6.8.3과 Apple 전용 대상",
       "anchor": "qt-683과-apple-전용-대상",
-      "start_line": 77
+      "start_line": 68
     },
     {
-      "block_id": "b000047",
+      "block_id": "b000045",
       "parent_id": "b000001",
       "level": 2,
       "title": "이 저장소의 푸시",
       "anchor": "이-저장소의-푸시",
-      "start_line": 85
+      "start_line": 76
+    },
+    {
+      "block_id": "b000056",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 89
     }
   ],
   "indexes": {
@@ -566,21 +581,35 @@
       },
       {
         "block_id": "b000023",
-        "line": 56,
+        "line": 54,
         "text": "Linux 기본 컴파일러는 시스템의 GCC이다. Ninja와 CMake 3.31 이상을 함께 설치한다. Ubuntu Clang 18은 `__cpp_concepts`를 201907로 보고, libstdc++의 `<expected>`는 202002 이상을 요구하므로 그 Clang으로는 `std::expected`를 쓰는 iiSDKCore가 컴파일되지 않는다. Clang과 `clang-scan-deps`는 항상 설치한다. 호출자가 `-DCMAKE_CXX_COMPILER=clang++`를 넘기고 표준 라이브러리가 그 Clang을 받아들이면 그 컴파일러가 우선하며, 이때 CMake 모듈 스캔은 `clang-scan-deps`를 사용한다. Windows는 Visual Studio의 `vcvars64` 개발자 환경에서 MSVC와 Ninja를 사용한다. CMake 모듈 스캔은 MSVC의 의존성 스캐너를 사용하며 `clang-scan-deps`를 요구하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000041",
-        "line": 79,
+        "block_id": "b000031",
+        "line": 62,
+        "text": "의존성 소스와 다운로드 도구는 각 실행이 소유하는 `resources/.hosted-input-*/` 아래에 둔다. 의존성 설치 접두어는 대상 프로젝트의 `build/.hosted-install-*/`에 두고 `CMAKE_PREFIX_PATH`에 순서대로 전달한다. 두 임시 디렉터리는 실행이 끝나거나 실패하면 정리한다. 기존 홈 디렉터리와 프로젝트의 형제 디렉터리는 덮어쓰거나 삭제하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000033",
+        "line": 64,
+        "text": "체크아웃에서 자동 줄바꿈 변환을 비활성화해 Windows에서도 고정된 의존성 파일의 해시가 바뀌지 않게 한다. 각 저장소는 고유한 모듈 이름을 사용해야 하며 경로 탐색이나 중복 이름은 거부한다. 기존 체크아웃을 대체하지 않는다. 소스 경로가 필요한 iiSDKBuilder의 Core 의존성은 `@dep:iiSDKCore@`로 명시한다. HLS·임베디드 계약 검사는 명시된 Core 체크아웃을 기준으로 SDK 루트를 찾으며 독립 프로젝트 검사용 합성 입력은 `resources/independent-projects/`에 포함한다. 오래된 상대 경로에 설치본을 암묵적으로 연결하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000039",
+        "line": 70,
         "text": "이 버전의 워크플로는 Qt 6.8.3과 Apple 전용 프레임워크를 설치하지 않는다. 샘플에서 `/Volumes/Storage/Qt/6.8.3`은 `find_package` 경로가 아니라 macOS 작업 트리 기록에 남아 있다. Windows 문서의 `C:/Qt/6.8.3/msvc2022_64`도 이 러너에는 없다. `Qt6_DIR`을 그 경로로 넘기지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000045",
-        "line": 83,
+        "block_id": "b000043",
+        "line": 74,
         "text": "AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI와 iiFileProvider Native에서 `APPLE` 또는 iOS 조건 안에 있다. 이 두 러너의 호스트 구성은 그 소스를 컴파일하지 않는다. Apple 툴체인 파일을 넘기거나 iOS 키트를 켜지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
@@ -588,51 +617,10 @@
     ],
     "commands": [],
     "links": [],
-    "tables": [
-      {
-        "block_id": "b000021",
-        "columns": [
-          "입력",
-          "기본값",
-          "의미"
-        ],
-        "rows": [
-          [
-            "`build_type`",
-            "`Release`",
-            "`CMAKE_BUILD_TYPE`"
-          ],
-          [
-            "`build_tests`",
-            "`true`",
-            "`BUILD_TESTING`을 켜고 `ctest --output-on-failure --no-tests=error`를 실행한다. `false`이면 구성과 빌드만 한다."
-          ],
-          [
-            "`cmake_args`",
-            "비어 있음",
-            "대상 프로젝트의 CMake 구성에 덧붙이는 인수"
-          ],
-          [
-            "`apt_packages`",
-            "비어 있음",
-            "Ubuntu에서 추가로 설치할 apt 패키지. 공백으로 구분한다."
-          ],
-          [
-            "`choco_packages`",
-            "비어 있음",
-            "Windows에서 추가로 설치할 Chocolatey 패키지. 공백으로 구분한다."
-          ],
-          [
-            "`dependencies`",
-            "비어 있음",
-            "대상보다 먼저 받아 빌드하고 설치할 iiSDK 저장소"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

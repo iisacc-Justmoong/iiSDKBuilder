@@ -245,9 +245,9 @@ HlsTarget read_hls(const Json &j, const fs::path &base) {
     if (j.has("interface")) {
         auto name = text(j, "interface");
         if (name == "ready-valid")
-            r.interface = HlsInterface::ready_valid;
+            hls_interface(r) = HlsInterface::ready_valid;
         else if (name == "combinational")
-            r.interface = HlsInterface::combinational;
+            hls_interface(r) = HlsInterface::combinational;
         else
             bad("Unknown HLS interface");
     }
@@ -280,7 +280,7 @@ Json hls_json(const HlsTarget &h) {
         {"compiler", r.compiler.has_parent_path() ? absolute_text(r.compiler) : path_string(r.compiler)},
         {"implementation", h.implementation},
         {"clockPort", h.clock_port},
-        {"interface", r.interface == HlsInterface::ready_valid ? "ready-valid" : "combinational"},
+        {"interface", hls_interface(r) == HlsInterface::ready_valid ? "ready-valid" : "combinational"},
         {"clockPeriodPs", r.clock_period_ps},
         {"maxUnroll", r.max_unroll},
         {"maxNodes", r.max_nodes},

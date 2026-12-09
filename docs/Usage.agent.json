@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/Usage.md",
-    "sha256": "d0fa5804299cb92cc1bce6171542d5363eaa8dbbc9de5d65a25e0c172d1e4e77",
-    "bytes": 13438,
+    "sha256": "d9049d5881ba23c0264fd368f1d96710d9cb5d504023bf4d94ea4d7c2672e8be",
+    "bytes": 13542,
     "line_count": 277,
     "encoding": "utf-8",
     "language": "ko"
@@ -43,7 +43,7 @@
       "kind": "paragraph",
       "start_line": 3,
       "end_line": 6,
-      "raw": "The CLI is `iisdk-builder`; the library target is\n`iiSDKBuilder::iiSDKBuilder`, with public headers under `<iiSDKBuilder/...>`.\nThe build host must be Windows, macOS, or Linux. The six target platforms are\nindependent entries in a single matrix.\n"
+      "raw": "The CLI is `iisdk-builder`; [build modes](BuildModes.md) select application or library builds. The library target is\n`iiSDKBuilder::iiSDKBuilder`, with public headers under `<iiSDKBuilder/...>`.\nThe build host must be Windows, macOS, or Linux. The six target platforms are\nindependent entries in a single matrix.\n"
     },
     {
       "id": "b000004",
@@ -388,7 +388,7 @@
       "kind": "paragraph",
       "start_line": 161,
       "end_line": 165,
-      "raw": "Each kit runs independent SDK configure → build → install in selection order, then app\nconfigure → build. Kits run concurrently through iiSDKCore Runtime. `jobs`\nlimits compiler jobs per kit, so an upper bound is `jobs × parallelKits` active\ncompiler jobs. Commands use argument vectors and per-child environment settings.\nNo command shell or process-global environment mutation is used by the builder.\n"
+      "raw": "Each application-mode kit runs independent SDK configure → build → install in selection order, then app\nconfigure → build. Kits run concurrently through iiSDKCore Runtime. `jobs`\nlimits compiler jobs per kit, so an upper bound is `jobs × parallelKits` active\ncompiler jobs. Commands use argument vectors and per-child environment settings.\nNo command shell or process-global environment mutation is used by the builder.\n"
     },
     {
       "id": "b000050",
@@ -447,7 +447,7 @@
       "kind": "paragraph",
       "start_line": 190,
       "end_line": 197,
-      "raw": "The report includes `executionModel` for each kit and `verifiedArtifacts` for\nimages that pass mandatory post-link format/CPU checks. Each verified entry\ncontains `file`, `format`, `executionModel` and `architectures`. PE, ELF and\nMach-O images are required by their OS targets; a script launcher, JVM/DEX\nbytecode or CLR managed PE cannot satisfy this contract. Apple deployment\ncommands distinguish macOS, iOS devices and iOS simulators. CMake success alone\ndoes not bypass this check. CMake's primary target filename excludes PDB/debug\ndata and import archives from executable-image inspection.\n"
+      "raw": "In application mode the report includes `executionModel` for each kit and `verifiedArtifacts` for\nimages that pass mandatory post-link format/CPU checks. Each verified entry\ncontains `file`, `format`, `executionModel` and `architectures`. PE, ELF and\nMach-O images are required by their OS targets; a script launcher, JVM/DEX\nbytecode or CLR managed PE cannot satisfy this contract. Apple deployment\ncommands distinguish macOS, iOS devices and iOS simulators. CMake success alone\ndoes not bypass this check. CMake's primary target filename excludes PDB/debug\ndata and import archives from executable-image inspection.\n"
     },
     {
       "id": "b000058",
@@ -888,12 +888,19 @@
         "target": "DynamicAppPackaging.md",
         "kind": "relative",
         "line": 230
+      },
+      {
+        "block_id": "b000003",
+        "label": "build modes",
+        "target": "BuildModes.md",
+        "kind": "relative",
+        "line": 3
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "workspace-docs+manual-update",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

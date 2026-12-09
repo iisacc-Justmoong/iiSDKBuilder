@@ -44,33 +44,24 @@ jobs:
 
 ## 입력
 
-| 입력 | 기본값 | 의미 |
-| --- | --- | --- |
-| `build_type` | `Release` | `CMAKE_BUILD_TYPE` |
-| `build_tests` | `true` | `BUILD_TESTING`을 켜고 `ctest --output-on-failure --no-tests=error`를 실행한다. `false`이면 구성과 빌드만 한다. |
-| `cmake_args` | 비어 있음 | 대상 프로젝트의 CMake 구성에 덧붙이는 인수 |
-| `apt_packages` | 비어 있음 | Ubuntu에서 추가로 설치할 apt 패키지. 공백으로 구분한다. |
-| `choco_packages` | 비어 있음 | Windows에서 추가로 설치할 Chocolatey 패키지. 공백으로 구분한다. |
-| `dependencies` | 비어 있음 | 대상보다 먼저 받아 빌드하고 설치할 iiSDK 저장소 |
+- `build_type`: 기본값은 `Release`이며 CMake 빌드 형식이다.
+- `build_tests`: 기본값은 `true`이며 대상의 CTest를 실행한다. `false`이면 빌드만 한다.
+- `cmake_args`: 대상 CMake 구성에 추가할 인수이다.
+- `apt_packages`: Ubuntu에 추가할 공백 구분 패키지이다.
+- `choco_packages`: Windows에 추가할 공백 구분 패키지이다.
+- `dependencies`: 대상보다 먼저 빌드할 iiSDK 저장소 목록이다.
 
 Linux 기본 컴파일러는 시스템의 GCC이다. Ninja와 CMake 3.31 이상을 함께 설치한다. Ubuntu Clang 18은 `__cpp_concepts`를 201907로 보고, libstdc++의 `<expected>`는 202002 이상을 요구하므로 그 Clang으로는 `std::expected`를 쓰는 iiSDKCore가 컴파일되지 않는다. Clang과 `clang-scan-deps`는 항상 설치한다. 호출자가 `-DCMAKE_CXX_COMPILER=clang++`를 넘기고 표준 라이브러리가 그 Clang을 받아들이면 그 컴파일러가 우선하며, 이때 CMake 모듈 스캔은 `clang-scan-deps`를 사용한다. Windows는 Visual Studio의 `vcvars64` 개발자 환경에서 MSVC와 Ninja를 사용한다. CMake 모듈 스캔은 MSVC의 의존성 스캐너를 사용하며 `clang-scan-deps`를 요구하지 않는다.
 
-컴파일러 캐시는 Linux에서 ccache, Windows에서 sccache이다. 캐시 디렉터리는 러너 워크스페이스의 `.ccache`와 `.sccache`이다.
+컴파일러 캐시는 Linux에서 ccache, Windows에서 sccache이다. 캐시 디렉터리는 대상 프로젝트의 `build/.ccache`와 `build/.sccache`이다.
 
 테스트가 실패하면 `project/build/Testing`의 CTest 로그를 아티팩트 `test-logs-<os>`로 올린다.
 
 ## 의존성이 찾아지는 방식
 
-의존성은 `$HOME/.local/SDK/<모듈>`에 설치된다. Windows에서 `HOME`이 비어 있으면 `USERPROFILE`을 `HOME`으로 둔다. 이미 설치한 접두어는 다음 구성의 `CMAKE_PREFIX_PATH`에 순서대로 들어간다. 소스는 대상 프로젝트의 형제 디렉터리 `../<모듈>`에 받는다.
+의존성 소스와 다운로드 도구는 각 실행이 소유하는 `resources/.hosted-input-*/` 아래에 둔다. 의존성 설치 접두어는 대상 프로젝트의 `build/.hosted-install-*/`에 두고 `CMAKE_PREFIX_PATH`에 순서대로 전달한다. 두 임시 디렉터리는 실행이 끝나거나 실패하면 정리한다. 기존 홈 디렉터리와 프로젝트의 형제 디렉터리는 덮어쓰거나 삭제하지 않는다.
 
-iiSDKCore, iiJson, iiGUI, iiNetwork, iiFileProvider와 이 저장소를 기준으로 확인한 내용은 다음과 같다.
-
-- 설치 접두어 `~/.local/SDK/<모듈>`은 iiGUI, iiFileProvider, iiNetwork, 이 저장소의 설치 명령과 같다.
-- `find_package`의 `HINTS "$ENV{HOME}/.local/SDK/<모듈>"`은 iiNetwork의 iiSDKCore·iiJson 검색과 이 저장소의 iiFileProvider 검색에서 사용된다.
-- iiGUI의 `find_package(iiSDKCore)`에는 HINTS가 없다. `CMAKE_PREFIX_PATH`가 없으면 설치본을 찾지 못한다.
-- Windows 문서의 일부 모듈은 자신의 설치 접두어만 `USERPROFILE`로 되돌린다. `$ENV{HOME}`을 읽는 HINTS는 `HOME`이 비어 있으면 그 경로를 보지 않는다. 워크플로가 `HOME`을 채우는 이유이다.
-- 이 저장소의 테스트는 `IISDKBUILDER_CORE_SOURCE_DIR`이 없을 때 `../iiSDKCore` 소스를 찾는다. 형제 체크아웃이 그 경로이다.
-- 샘플 CMakeLists에서는 `../../SDK/<모듈>` HINTS를 찾지 못했다. 워크플로는 그 형태를 쓰는 소비자를 위해 설치 접두어를 대상 소스 기준 `../../SDK/<모듈>`에도 연결한다.
+체크아웃에서 자동 줄바꿈 변환을 비활성화해 Windows에서도 고정된 의존성 파일의 해시가 바뀌지 않게 한다. 각 저장소는 고유한 모듈 이름을 사용해야 하며 경로 탐색이나 중복 이름은 거부한다. 기존 체크아웃을 대체하지 않는다. 소스 경로가 필요한 iiSDKBuilder의 Core 의존성은 `@dep:iiSDKCore@`로 명시한다. HLS·임베디드 계약 검사는 명시된 Core 체크아웃을 기준으로 SDK 루트를 찾으며 독립 프로젝트 검사용 합성 입력은 `resources/independent-projects/`에 포함한다. 오래된 상대 경로에 설치본을 암묵적으로 연결하지 않는다.
 
 의존성 줄에 `-DBUILD_TESTING`이 없으면 의존성 테스트는 끈다. 대상 저장소의 테스트만 한 번 실행한다.
 
@@ -91,3 +82,10 @@ AppKit, Metal, UIKit, Foundation, ImageIO, QuickLookThumbnailing 링크는 iiGUI
 - Ubuntu에는 `clang`과 `clang-tools`를, Windows에는 `llvm`을 더한다. HLS 구성이 `clang++`을 찾기 때문이다.
 
 호출자가 `dependencies` 또는 `cmake_args`를 직접 넘기면 그 값이 위 기본값을 대체한다. apt와 Chocolatey 추가 패키지는 iiSDKBuilder를 빌드할 때 위 컴파일러 패키지에 더해진다.
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리

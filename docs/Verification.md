@@ -24,14 +24,12 @@ runtime dependencies contain Core/libc++/libSystem, not the build tool/provider.
 The app still runs with its source assets removed. That relocated consumer's
 one CTest entry passed. The tool's FileProvider dependency remains host-side.
 
-| Target | Image | Core/app Builder steps | Execution |
-|---|---|---:|---|
-| macOS ARM64 | Native Mach-O executable | 5/5 passed | Native resource checks passed |
-| Windows x64 | Native PE executable | 5/5 passed | Explicitly deferred by user |
-| Linux ARM64 / Debian 13 sysroot | Native ELF executable | 5/5 passed | Explicitly deferred by user |
-| Android ARM64 / API 34 | Native ELF shared library | 5/5 passed | Not run on a device |
-| iOS ARM64 | Native Mach-O bundle executable | 5/5 passed | Not signed/run on a device |
-| WASM32 pthread configuration | Compiled .wasm + Emscripten glue | 5/5 passed | Actual module under Node passed; browser not run |
+- Target: macOS ARM64; Image: Native Mach-O executable; Core/app Builder steps: 5/5 passed; Execution: Native resource checks passed
+- Target: Windows x64; Image: Native PE executable; Core/app Builder steps: 5/5 passed; Execution: Explicitly deferred by user
+- Target: Linux ARM64 / Debian 13 sysroot; Image: Native ELF executable; Core/app Builder steps: 5/5 passed; Execution: Explicitly deferred by user
+- Target: Android ARM64 / API 34; Image: Native ELF shared library; Core/app Builder steps: 5/5 passed; Execution: Not run on a device
+- Target: iOS ARM64; Image: Native Mach-O bundle executable; Core/app Builder steps: 5/5 passed; Execution: Not signed/run on a device
+- Target: WASM32 pthread configuration; Image: Compiled .wasm + Emscripten glue; Core/app Builder steps: 5/5 passed; Execution: Actual module under Node passed; browser not run
 
 Every kit uses the same main.cpp and manifest. The build-host compiler selects
 the kit's platform file and the target compiler builds the generated const data.
@@ -126,14 +124,12 @@ the full 12-case build and was not repeated in the shared configuration.
 
 The real default six-platform request using `examples/Hello` produced:
 
-| Kit | Result | Direct evidence |
-| --- | --- | --- |
-| Windows | unavailable | No Windows cross compiler/sysroot toolchain configured on this host |
-| macOS | succeeded | Core and app built; Mach-O arm64; app returned 0 and printed `Hello from iiSDKCore: 42` |
-| Linux | unavailable | No Linux cross compiler/sysroot toolchain configured on this host |
-| Android | succeeded | Core built/installed; app linked as an ARM aarch64 ELF shared object |
-| iOS | succeeded | Core built/installed; app bundle contains a Mach-O arm64 executable; no code signature |
-| WASM | succeeded | Core built/installed; JS and valid WASM binary generated; Node execution returned 0 and printed `Hello from iiSDKCore: 42` |
+- Kit: Windows; Result: unavailable; Direct evidence: No Windows cross compiler/sysroot toolchain configured on this host
+- Kit: macOS; Result: succeeded; Direct evidence: Core and app built; Mach-O arm64; app returned 0 and printed `Hello from iiSDKCore: 42`
+- Kit: Linux; Result: unavailable; Direct evidence: No Linux cross compiler/sysroot toolchain configured on this host
+- Kit: Android; Result: succeeded; Direct evidence: Core built/installed; app linked as an ARM aarch64 ELF shared object
+- Kit: iOS; Result: succeeded; Direct evidence: Core built/installed; app bundle contains a Mach-O arm64 executable; no code signature
+- Kit: WASM; Result: succeeded; Direct evidence: Core built/installed; JS and valid WASM binary generated; Node execution returned 0 and printed `Hello from iiSDKCore: 42`
 
 The six-platform matrix returned **1** with `succeeded=false`, preserving both
 unavailable kits. The four successful kits are compilation evidence; only the

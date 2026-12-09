@@ -223,6 +223,17 @@ foreach(_image IN LISTS _images)
     # The copied image must be signed again with the app's distribution identity.
     execute_process(COMMAND codesign --remove-signature "${_image}" OUTPUT_QUIET ERROR_QUIET)
 endforeach()
+# Produce the platform's unsigned distribution archive without launching or
+# installing the app. Device signing and provisioning remain separate steps.
+set(_ipa_root "${_staging}/.ipa-work")
+file(MAKE_DIRECTORY "${_ipa_root}/Payload")
+file(COPY "${_output_app}" DESTINATION "${_ipa_root}/Payload")
+execute_process(COMMAND "${CMAKE_COMMAND}" -E tar cf "${_staging}/app-unsigned.ipa" --format=zip Payload
+    WORKING_DIRECTORY "${_ipa_root}" RESULT_VARIABLE _archive_result ERROR_VARIABLE _archive_error)
+if(NOT _archive_result EQUAL 0 OR NOT EXISTS "${_staging}/app-unsigned.ipa")
+    message(FATAL_ERROR "Cannot create unsigned iOS archive: ${_archive_error}")
+endif()
+file(REMOVE_RECURSE "${_ipa_root}")
 if(EXISTS "${DESTINATION}")
     file(RENAME "${DESTINATION}" "${_previous}" RESULT _result)
     if(NOT _result STREQUAL "0")

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/documentation-structure.md",
-    "sha256": "84023e5378579ee89f068d5305c37dad2e455f2721d79344c0e328cb64d10fd8",
-    "bytes": 1659,
-    "line_count": 21,
+    "sha256": "f720d4d5f17b6677b5eef727cc777ff91161c68ed87a09a2e7fc99d3dce55c14",
+    "bytes": 2021,
+    "line_count": 26,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -71,7 +71,7 @@
       "kind": "list",
       "start_line": 8,
       "end_line": 14,
-      "raw": "- 루트 `README.md`: 사람용 영문 개요이다.\n- 루트 `AGENT.md`: 프로젝트별 에이전트 지침과 문서 탐색 진입점이다.\n- `docs/README.md`: 인간용 문서 색인이다.\n- `agent-index.json`: 문서 ID, 원문 경로, JSON 투영 경로와 원문 해시의 색인이다.\n- 일반 문서 `name.md`와 `name.agent.json`은 같은 내용을 서로 다른 형식으로 제공한다.\n- 루트 진입 문서의 JSON은 `entrypoints/`에, 문서 디렉터리 밖의 문서·지침·증거의 JSON은 `mirrors/`에 둔다.\n- `agent-document.schema.json`은 iiJson의 이식 가능한 Schema 정의로 된 형식 묶음이다.\n",
+      "raw": "- 루트 `README.md`: 사람용 영문 개요이다.\n- 루트 `AGENT.md`: 프로젝트별 에이전트 지침과 문서 탐색 진입점이다.\n- `docs/README.md`: 인간용 문서 색인이다.\n- `agent-index.json`: 문서 ID, 원문 경로, JSON 투영 경로와 원문 해시의 색인이다.\n- 일반 문서 `name.md`와 `name.agent.json`은 같은 내용을 서로 다른 형식으로 제공한다.\n- 루트 진입 문서의 JSON은 `Entrypoints/`에, 문서 디렉터리 밖의 문서·지침·증거의 JSON은 `Mirrors/`에 둔다.\n- `agent-document.schema.json`은 iiJson의 이식 가능한 Schema 정의로 된 형식 묶음이다.\n",
       "items": [
         {
           "marker": "-",
@@ -100,7 +100,7 @@
         },
         {
           "marker": "-",
-          "text": "루트 진입 문서의 JSON은 `entrypoints/`에, 문서 디렉터리 밖의 문서·지침·증거의 JSON은 `mirrors/`에 둔다.",
+          "text": "루트 진입 문서의 JSON은 `Entrypoints/`에, 문서 디렉터리 밖의 문서·지침·증거의 JSON은 `Mirrors/`에 둔다.",
           "checked": null
         },
         {
@@ -151,6 +151,20 @@
       "start_line": 20,
       "end_line": 21,
       "raw": "원본 Markdown을 수정한 뒤 agent JSON과 색인을 함께 재생성하고 검증한다. 외부 원본과 라이선스는 보존한다. 기존 경로가 필요한 이동 문서는 안내 파일로 연결하며 실제 내용은 하위 문서에 둔다.\n<!-- workspace-docs:blueprint:end -->\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 22,
+      "end_line": 22,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 23,
+      "end_line": 26,
+      "raw": "Workspace의 문서 동기화 도구를 사용할 수 없는 경우에는 원문 블록과 줄 범위,\n해시와 색인을 검증한 수동 투영을 허용한다. 이 경우 출처의 `generator`를\n`manual-lossless-projection`으로 표시하고, 기존 투영 또는 색인을 수동으로\n갱신했을 때는 `workspace-docs+manual-update`로 표시한다.\n"
     }
   ],
   "outline": [
@@ -185,7 +199,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "workspace-docs+manual-update",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -26,6 +26,22 @@ int main(int argc,char** argv) try {
     request.kits={{.id="host",.platform=*host}};
     const auto plan=make_plan(request);
     check(bool(plan),"independent SDK plan");
+    bool discovered=false;
+    ProductFileExecutor files=[&](const ProductFileRequest& operation) {
+        if(operation.action==ProductFileAction::list_application_projects) discovered=true;
+        return run_product_file(operation);
+    };
+    check(bool(make_plan(request,files)) && discovered,"application discovery uses the injected filesystem boundary");
+    check(!make_plan(request,ProductFileExecutor{}),"an empty discovery executor is rejected");
+    ProductFileExecutor escaping=[&](const ProductFileRequest& operation) {
+        if(operation.action==ProductFileAction::list_application_projects) {
+            ProductFileResult result;
+            result.paths.push_back(source/"tests/fixtures/addon");
+            return result;
+        }
+        return run_product_file(operation);
+    };
+    check(!make_plan(request,escaping),"injected discovery cannot add a project outside the direct App children");
     const auto& projects=plan->kits.front().projects;
     const auto addon=std::ranges::find_if(projects,[](const auto& p){return p.project.name=="Addon";});
     check(addon!=projects.end(),"selected SDK is present");

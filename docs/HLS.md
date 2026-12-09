@@ -25,6 +25,8 @@ iisdk-builder hls --source examples/HLSHello/crc8.cpp --entry crc8 \
 
 `--interface ready-valid|combinational`, `--clock-period-ps`, `--max-unroll`, `--max-nodes`, 반복 가능한 `--include`, `--define`을 사용할 수 있다. 공개 API는 `HlsRequest`, `HlsReport`, `synthesize_hls()`이다. 하나의 작업은 독립된 출력 디렉터리를 소유해야 한다. 타임아웃과 취소는 Clang 프로세스 및 내부 분석에 적용한다.
 
+Windows RPC 헤더가 `interface` 매크로를 정의한 상태에서도 HLS 헤더를 포함할 수 있으며, 기존 매크로 정의는 포함 후 복원된다. 이 매크로가 활성화된 호출자는 `hls_interface(request)`와 `hls_interface(report)`로 같은 필드에 접근한다. 기존 `interface` 필드와 데이터 배치는 유지된다.
+
 산출물은 모듈 `.sv`, `hls.json`, `dataflow.json`, `frontend.ast.json`, `frontend.log`이다. 소프트웨어 실행 파일이나 VM 바이트코드를 회로 산출물로 대체하지 않는다. `hls.json`에는 입력 폭·배열 길이·반환 폭·펼침 수·노드 수와 인터페이스 지연을 기록한다. `requestedClockPeriodPs`는 요청 조건이며 실제 달성 주파수는 구현 도구의 타이밍 보고서에서 확인한다.
 
 ## FPGA 빌드 연결

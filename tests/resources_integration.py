@@ -42,7 +42,12 @@ manifest.write_text(json.dumps({
 }), encoding="utf-8")
 report = json.loads(run("builder", [tool, "build", "--manifest", manifest]))
 kit = report["kits"][0]
-assert report["succeeded"] and len(kit["steps"]) == 5
+assert report["succeeded"]
+assert [(step["project"], step["phase"]) for step in kit["steps"]] == [
+    ("iiSDKCore", "configure"), ("iiSDKCore", "build"), ("iiSDKCore", "install"),
+    ("HelloResources", "configure"), ("HelloResources", "build"),
+    ("HelloResources", "package"), ("HelloResources", "installer"),
+]
 assert all(s["status"] == "succeeded" for s in kit["steps"])
 assert kit["verifiedArtifacts"][0]["executionModel"] == "native"
 executable = Path(kit["verifiedArtifacts"][0]["file"])

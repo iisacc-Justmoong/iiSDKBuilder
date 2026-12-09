@@ -11,15 +11,19 @@ source snapshot; build, test and installation evidence is recorded in the SDK
 patch-release report. Earlier versioned feature notes remain historical.
 
 
-iiSDKBuilder is a Qt-free C++23 library and command-line tool that builds an
-application and its iiSDK dependencies through CMake for Windows, macOS, Linux,
+iiSDKBuilder is a Qt-free C++23 library and command-line tool that builds libraries
+or applications and their selected iiSDK dependencies through CMake for Windows, macOS, Linux,
 Android, iOS, and WebAssembly in one invocation. The current host tool uses iiSDKCore 0.20 or newer
 for platform detection, parallel execution, and native
 processes. The host tool uses iiFileProvider Native for manifests, reports,
 and logs. Its resource compiler selects target assets, builds aligned/deduplicated
 Core packs and emits native C++ const data or external mapped packs. Target apps
 link only Core for those resources. See [resource compilation](docs/Resources.md)
-and the common [HelloResources example](examples/HelloResources/README.md).
+and the common [HelloResources example](examples/HelloResources/README.md). See [build modes](docs/BuildModes.md).
+
+For a single library kit, `--project-build-directory` reuses the project's
+existing `build/` while preserving its compatible CMake cache and installation
+prefix. See [the direct build contract](docs/PROJECT_BUILD_DIRECTORY.md).
 
 SDK entries in a build manifest are independent selections. An SDK entry with
 `depends` is rejected, while an application can name multiple selected SDKs for
@@ -37,7 +41,7 @@ libraries and native OS frameworks retain their normal role.
 
 WebAssembly is an explicit **web** target with `executionModel=webassembly`;
 it requires a WebAssembly engine and is not classified as an OS-native image.
-The other five targets use `executionModel=native`. Successful builds require
+The other five targets use `executionModel=native`. Successful application builds require
 post-link image/CPU inspection: PE without a CLR directory, Mach-O with the
 correct Apple deployment platform, or ELF with the requested CPU/Android ABI.
 Script/bytecode launchers cannot stand in for these native application artifacts.
@@ -127,10 +131,10 @@ applications do not need that client or Python to run.
 
 ## License
 
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: Apache-2.0
 
 The original code and documentation in this repository are licensed under the
-[MIT License](LICENSE). Third-party code, libraries, fonts, tools, and model
+[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model
 weights retain their respective licenses.
 
 ## Source header layout
@@ -182,3 +186,10 @@ iiSDKCore is tier 0 and omits `dependencies`. Qt 6.8.3 and Apple frameworks are 
 - Human documentation: [documentation index](docs/README.md).
 - Structured agent documentation: [agent index](docs/agent-index.json).
 <!-- workspace-docs:readme:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리

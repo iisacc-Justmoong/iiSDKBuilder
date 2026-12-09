@@ -2,7 +2,7 @@
 """Configure, build, and test one iiSDK C++ repository on a GitHub-hosted runner.
 
 The workflow invokes this file on both ubuntu-latest and windows-latest. Dependency
-repositories are cloned, built, and installed under $HOME/.local/SDK/<module>
+repositories are cloned inside run-owned resources and installed under build/
 before the caller project is configured.
 """
 
@@ -13,7 +13,7 @@ import platform
 import re
 import shlex
 import shutil
-import site
+import tempfile
 import subprocess
 import sys
 import tarfile
@@ -51,15 +51,6 @@ def log(message: str) -> None:
     print(message, flush=True)
 
 
-def remove_tree(path: Path) -> None:
-    def onerror(func, file, _exc):
-        os.chmod(file, 0o700)
-        func(file)
-
-    if path.exists():
-        shutil.rmtree(path, onerror=onerror)
-
-
 def run(command: list[str], *, cwd: Path | None = None, env: dict[str, str] | None = None) -> None:
     log("+ " + " ".join(command))
     subprocess.run(command, cwd=cwd, env=env, check=True)
@@ -71,14 +62,6 @@ def capture(command: list[str]) -> str:
 
 def windows() -> bool:
     return os.environ.get("RUNNER_OS", platform.system()) == "Windows"
-
-
-def home_directory() -> Path:
-    home = os.environ.get("HOME") or os.environ.get("USERPROFILE")
-    if not home:
-        raise SystemExit("HOME and USERPROFILE are unset")
-    os.environ["HOME"] = home
-    return Path(home)
 
 
 def prepend_path(directory: Path) -> None:
@@ -93,7 +76,8 @@ def cmake_version(text: str) -> tuple[int, int, int]:
     return tuple(int(part) for part in match.groups())
 
 
-def install_cmake() -> None:
+def install_cmake(tools: Path) -> None:
+    """Use the runner CMake or install a private copy in this run's resources."""
     current = shutil.which("cmake")
     if current:
         try:
@@ -102,20 +86,16 @@ def install_cmake() -> None:
                 return
         except (OSError, subprocess.CalledProcessError):
             pass
-    pip = subprocess.run([sys.executable, "-m", "pip", "install", "--user", "cmake>=3.31,<4"])
-    scripts = Path(site.getuserbase()) / ("Scripts" if os.name == "nt" else "bin")
-    prepend_path(scripts)
-    if pip.returncode != 0 or shutil.which("cmake") is None or cmake_version(capture(["cmake", "--version"])) < (3, 31, 0):
-        install_cmake_binary()
+    install_cmake_binary(tools)
     version = capture(["cmake", "--version"])
     if cmake_version(version) < (3, 31, 0):
         raise SystemExit(version)
     log(version.splitlines()[0])
 
 
-def install_cmake_binary() -> None:
+def install_cmake_binary(resource_root: Path) -> None:
     version = "3.31.10"
-    tools = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "cmake-kit"
+    tools = resource_root / "cmake-kit"
     tools.mkdir(parents=True, exist_ok=True)
     if windows():
         name = f"cmake-{version}-windows-x86_64"
@@ -135,7 +115,7 @@ def install_cmake_binary() -> None:
         prepend_path(tools / name / "bin")
 
 
-def expose_clang_scan_deps() -> None:
+def expose_clang_scan_deps(resource_root: Path) -> None:
     """Put an unversioned clang-scan-deps on PATH.
 
     Ubuntu installs clang-scan-deps-18 or /usr/lib/llvm-*/bin/clang-scan-deps.
@@ -147,7 +127,7 @@ def expose_clang_scan_deps() -> None:
     candidates.extend(sorted(Path("/usr/bin").glob("clang-scan-deps-*")))
     if not candidates:
         return
-    bindir = Path(site.getuserbase()) / "bin"
+    bindir = resource_root / "bin"
     bindir.mkdir(parents=True, exist_ok=True)
     link = bindir / "clang-scan-deps"
     if not link.exists():
@@ -155,7 +135,7 @@ def expose_clang_scan_deps() -> None:
     prepend_path(bindir)
 
 
-def install_linux_packages(packages: list[str]) -> None:
+def install_linux_packages(packages: list[str], resource_root: Path) -> None:
     # GCC is the default compiler. Clang and clang-scan-deps stay installed so a
     # caller can select Clang for C++ module scanning.
     needed = ["ninja-build", "ccache", "ca-certificates", "git", "python3", "g++", "clang", "clang-tools", *packages]
@@ -173,7 +153,7 @@ def install_linux_packages(packages: list[str]) -> None:
             probe = subprocess.run(["sudo", "apt-get", "install", "-y", package], env=env)
             if probe.returncode == 0 and shutil.which("clang-scan-deps"):
                 break
-    expose_clang_scan_deps()
+    expose_clang_scan_deps(resource_root)
 
 
 def install_windows_packages(packages: list[str]) -> None:
@@ -243,8 +223,12 @@ def parse_dependencies(text: str, default_owner: str = "iisacc-Justmoong") -> li
         else:
             owner, repo = default_owner, owner_repo
         repo = repo.removesuffix(".git")
-        if not owner or not repo or "/" in repo:
+        if (not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})", owner)
+                or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", repo)
+                or repo in {".", ".."}):
             raise SystemExit(f"Invalid dependency: {spec}")
+        if any(item.name.casefold() == repo.casefold() for item in dependencies):
+            raise SystemExit(f"Duplicate dependency directory: {repo}")
         arguments = shlex.split(argument_text, posix=True) if argument_text.strip() else []
         dependencies.append(Dependency(owner=owner, repo=repo, ref=ref, cmake_args=arguments))
     return dependencies
@@ -256,22 +240,6 @@ def is_builder_project(project: Path) -> bool:
         return False
     head = cmake.read_text(encoding="utf-8", errors="replace")[:4000]
     return bool(re.search(r"project\s*\(\s*iiSDKBuilder\b", head))
-
-
-def link_directory(link: Path, target: Path) -> None:
-    if link.exists():
-        return
-    link.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        link.symlink_to(target, target_is_directory=True)
-        return
-    except OSError as error:
-        log(f"symlink failed ({error}); trying a junction")
-    if windows():
-        completed = subprocess.run(["cmd", "/c", "mklink", "/J", str(link), str(target)])
-        if completed.returncode == 0:
-            return
-    log(f"Could not mirror {target} at {link}")
 
 
 def compiler_launchers() -> list[str]:
@@ -336,9 +304,12 @@ def build_and_install(source: Path, build: Path, prefix: Path, prefixes: list[Pa
 
 
 def fetch_dependency(dependency: Dependency, checkout: Path) -> None:
-    remove_tree(checkout)
+    if checkout.exists() or checkout.is_symlink():
+        raise SystemExit(f"Refusing to replace existing dependency checkout: {checkout}")
     command = [
         "git",
+        "-c",
+        "core.autocrlf=false",
         "clone",
         "--depth",
         "1",
@@ -420,9 +391,21 @@ def main() -> None:
     project = Path(os.environ["PROJECT_DIR"]).resolve()
     if not (project / "CMakeLists.txt").is_file():
         raise SystemExit(f"No CMakeLists.txt in {project}")
-    home = home_directory()
-    sdk_root = home / ".local" / "SDK"
-    sdk_root.mkdir(parents=True, exist_ok=True)
+    resources = project / "resources"
+    build = project / "build"
+    for directory in (resources, build):
+        if directory.is_symlink() or not directory.resolve().is_relative_to(project):
+            raise SystemExit(f"Hosted workspace must stay inside the project: {directory}")
+        directory.mkdir(parents=True, exist_ok=True)
+    # Each invocation owns only its unique directories; existing project and user
+    # data are never used as disposable checkout or installation locations.
+    with tempfile.TemporaryDirectory(prefix=".hosted-input-", dir=resources) as input_dir, \
+         tempfile.TemporaryDirectory(prefix=".hosted-install-", dir=build) as install_dir:
+        execute_build(project, Path(input_dir), Path(install_dir))
+
+
+def execute_build(project: Path, input_root: Path, sdk_root: Path) -> None:
+    """Build with run-owned dependency sources and install prefixes."""
     builder = is_builder_project(project)
     dependencies_text = os.environ.get("INPUT_DEPENDENCIES", "")
     cmake_text = os.environ.get("INPUT_CMAKE_ARGS", "")
@@ -441,12 +424,12 @@ def main() -> None:
         install_windows_packages(choco)
         activate_msvc()
     else:
-        install_linux_packages(apt)
+        install_linux_packages(apt, input_root)
         if not shutil.which("g++"):
             raise SystemExit("g++ is required for the Linux hosted toolchain")
         if not shutil.which("clang++") or not shutil.which("clang-scan-deps"):
             raise SystemExit("clang++ and clang-scan-deps are required so callers can select Clang module scanning")
-    install_cmake()
+    install_cmake(input_root)
     if not shutil.which("ninja"):
         raise SystemExit("Ninja was not installed")
     log("ninja " + capture(["ninja", "--version"]).strip())
@@ -456,19 +439,17 @@ def main() -> None:
     dependencies = parse_dependencies(dependencies_text)
     prefixes: list[Path] = []
     sources: dict[str, Path] = {}
-    checkout_root = project.parent
+    checkout_root = input_root / "dependencies"
+    checkout_root.mkdir()
     for dependency in dependencies:
         log(f"Dependency {dependency.owner}/{dependency.repo}@{dependency.ref or 'default'}")
         checkout = checkout_root / dependency.name
         fetch_dependency(dependency, checkout)
         sources[dependency.name] = checkout
         prefix = sdk_root / dependency.name
-        remove_tree(prefix)
         build = checkout / "build"
         build_and_install(checkout, build, prefix, prefixes, list(dependency.cmake_args))
         prefixes.append(prefix)
-        mirror = (project / ".." / ".." / "SDK" / dependency.name).resolve()
-        link_directory(mirror, prefix)
 
     build_type = os.environ.get("INPUT_BUILD_TYPE") or "Release"
     os.environ["INPUT_BUILD_TYPE"] = build_type

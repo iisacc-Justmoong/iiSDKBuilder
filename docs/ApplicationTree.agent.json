@@ -1,0 +1,248 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:e8ff32f0c40c73995f6a523b385f393c07af69a18f4919633efedc23702af64a",
+  "project": {
+    "id": "urn:iisacc:project:SDK%2FiiSDKBuilder",
+    "name": "iiSDKBuilder",
+    "root": "SDK/iiSDKBuilder",
+    "kind": "sdk"
+  },
+  "source": {
+    "path": "docs/ApplicationTree.md",
+    "sha256": "7ae9bdf878a714311943118e82fe962cb60e6db822f5f222e30d411cba928e5f",
+    "bytes": 4903,
+    "line_count": 58,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "제품 디렉터리와 하위 앱 빌드 계약",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# 제품 디렉터리와 하위 앱 빌드 계약\n",
+      "level": 1,
+      "title": "제품 디렉터리와 하위 앱 빌드 계약"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 7,
+      "raw": "데스크톱 제품의 배포 단위는 제품 이름의 디렉터리이다. macOS에서는\n주 앱과 독립 하위 앱의 `.app` 번들을 그 디렉터리의 바로 아래에 둔다.\n예를 들어 `Society/Society.app`과 `Society/Uninstaller.app`이다.\nWindows와 Linux에서는 각 실행 파일과 그 전용 라이브러리를 제품 디렉터리\n아래의 앱별 하위 디렉터리에 둔다.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 16,
+      "raw": "macOS의 `<제품명>.app`이 `CFBundleIconFile`로 유효한 `.icns`를 제공하면 제품 디렉터리의\nFinder 아이콘도 같은 이미지로 표시한다. 제품 디렉터리는 여러 앱을 펼쳐 볼 수\n있는 일반 디렉터리로 유지한다. 설치 패키지에도 아이콘 리소스와 디렉터리의\nFinder 정보가 함께 들어가야 한다. 이 경우 `/Applications`를 설치 루트로 지정하고\n제품 디렉터리를 페이로드에 포함해 `/Applications/<제품명>` 경로를 유지한다.\n주 앱 아이콘이 없으면 기본 디렉터리 모양을 유지한다. 빌드는 기존 시스템 설치본이나\n사용자가 지정한 아이콘을 변경하지 않는다. `iiSDKBuilder.macos_folder_icon`은 실제\n설치 없이 패키지를 펼쳐 아이콘 정보와 실패 시 기존 산출물 보존을 검사한다.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 17,
+      "end_line": 17,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 18,
+      "end_line": 22,
+      "raw": "제품의 `App/` 직계 디렉터리 중 독립 실행이 가능한 `CMakeLists.txt`가 있는\n디렉터리는 각각 별도 앱 프로젝트이다. 빌더는 이름순으로 찾아 같은 키트와\n선택한 SDK prefix로 구성하고 빌드한다. 제품 이름과 같은 직계 앱이 있으면\n그것이 주 앱이다. 그런 앱이 없으면 기존 제품의 최상위 CMake 프로젝트에서\n주 앱을 빌드한다. 주 앱의 `targets` 선택은 독립 하위 앱에 전파하지 않는다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 23,
+      "end_line": 23,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 24,
+      "end_line": 31,
+      "raw": "독립 CMake 프로젝트가 없는 `App/<이름>/main.cpp`도 앱 진입점으로 발견한다.\n제품 CMake에 해당 소스를 사용하는 실행 대상이 있으면 재사용하고, 없으면\n그 진입점을 사용하는 실행 대상을 생성한다. 이때 제품의 기존 대상 선택은\n다른 앱의 빌드를 막지 않는다. 생성 대상은 `main.cpp`만 포함하므로 추가\n소스, 라이브러리, 플랫폼 설정이 필요한 앱은 제품 CMake에 실행 대상을\n선언하거나 독립 CMake 프로젝트를 제공해야 한다. 두 형식은 함께 사용할 수\n있다. `main.cpp`와 독립 CMake 프로젝트가 모두 없는 빈 디렉터리와 공용 코드\n디렉터리는 앱으로 취급하지 않는다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 33,
+      "end_line": 35,
+      "raw": "macOS의 독립 하위 앱에는 기본적으로 `CMAKE_MACOSX_BUNDLE=ON`을 전달하며,\n프로젝트가 명시적으로 다른 대상을 선택할 수 있다. 제품 CMake에서 발견한\n앱은 해당 플랫폼의 `.app` 대상으로 구성한다. 개별 대상에 번들 버전이 없으면 제품 CMake의 `PROJECT_VERSION`을 사용하고 명시된 앱 버전은 유지한다.\n"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 36,
+      "end_line": 36,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "paragraph",
+      "start_line": 37,
+      "end_line": 44,
+      "raw": "각 앱은 빌드 산출물과 연결된 런타임 의존성을 별도로 검사한다. 데스크톱\n제품 전체는 임시 디렉터리에 완성한 후 하나의 트랜잭션으로 교체한다.\n앱 하나라도 빌드 또는 패키징에 실패하거나 이름이 충돌하면 기존 제품\n패키지를 보존한다. 교체 중 강제 종료되면 기존 제품이 `.previous`에 남을 수\n있으며, 중단된 이전 트랜잭션은 자동 삭제하지 않는다.\n보고서의 `packages`는 완성된 제품 디렉터리를, `installers`는 그 디렉터리를\n설치하는 파일을 가리킨다. 빌드는 실제 시스템 설치나 기존 설치본의 이동을\n수행하지 않는다. 설치 파일과 라이브러리 모드는 [빌드 모드](BuildModes.md)를 따른다.\n"
+    },
+    {
+      "id": "b000014",
+      "kind": "blank",
+      "start_line": 45,
+      "end_line": 45,
+      "raw": "\n"
+    },
+    {
+      "id": "b000015",
+      "kind": "paragraph",
+      "start_line": 46,
+      "end_line": 52,
+      "raw": "Android, iOS, WebAssembly는 각 앱을 독립 산출물로 패키징한다. 각 플랫폼의\n매니페스트와 서명 계약은 그대로 적용된다. 명시한 앱·키트 cache는 하위 앱에도\n적용되므로 Android 매니페스트를 전역 경로로 지정하면 각 앱이 그 경로를 공유한다.\nAndroid에서 소스 진입점만으로 새 앱 대상을 자동 생성하는 것은 지원하지 않는다.\n하위 앱과 공유 Core를 조합하는\n정적 AOT 및 보드 어댑터는 아직 지원하지 않으며 조용히 앱을 누락하지 않고\n계획 단계에서 실패한다. 실제 앱 실행과 운영체제 배포는 별도의 검증이다.\n"
+    },
+    {
+      "id": "b000016",
+      "kind": "blank",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "\n"
+    },
+    {
+      "id": "b000017",
+      "kind": "paragraph",
+      "start_line": 54,
+      "end_line": 58,
+      "raw": "C++ 호출자는 `Builder`에 프로세스 실행기와 제품 파일 작업 실행기를 명시적으로\n주입할 수 있다. 제품 파일 작업은 동작과 경로가 지정된 요청으로 전달되며,\n동시 키트에서 사용하므로 주입한 실행기는 스레드 안전해야 한다. 기본 생성 경로는\n네이티브 파일 작업 실행기를 사용한다. CLI와 Python 클라이언트는 같은 manifest를\n사용하며 하위 앱 발견을 위해 추가 목록을 요구하지 않는다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "제품 디렉터리와 하위 앱 빌드 계약",
+      "anchor": "제품-디렉터리와-하위-앱-빌드-계약",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 22,
+        "text": "주 앱을 빌드한다. 주 앱의 `targets` 선택은 독립 하위 앱에 전파하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 27,
+        "text": "다른 앱의 빌드를 막지 않는다. 생성 대상은 `main.cpp`만 포함하므로 추가",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 29,
+        "text": "선언하거나 독립 CMake 프로젝트를 제공해야 한다. 두 형식은 함께 사용할 수",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 31,
+        "text": "디렉터리는 앱으로 취급하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000013",
+        "line": 41,
+        "text": "있으며, 중단된 이전 트랜잭션은 자동 삭제하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000013",
+        "line": 44,
+        "text": "수행하지 않는다. 설치 파일과 라이브러리 모드는 [빌드 모드](BuildModes.md)를 따른다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 49,
+        "text": "Android에서 소스 진입점만으로 새 앱 대상을 자동 생성하는 것은 지원하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 52,
+        "text": "계획 단계에서 실패한다. 실제 앱 실행과 운영체제 배포는 별도의 검증이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 56,
+        "text": "동시 키트에서 사용하므로 주입한 실행기는 스레드 안전해야 한다. 기본 생성 경로는",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 58,
+        "text": "사용하며 하위 앱 발견을 위해 추가 목록을 요구하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [
+      {
+        "block_id": "b000013",
+        "label": "빌드 모드",
+        "target": "BuildModes.md",
+        "kind": "relative",
+        "line": 44
+      }
+    ],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "manual-lossless-projection",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

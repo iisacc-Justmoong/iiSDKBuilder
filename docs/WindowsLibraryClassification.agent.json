@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/WindowsLibraryClassification.md",
-    "sha256": "356ef6f2c99b5e25f66e590a3d6e5de383ae7dca78b9cba057e3930a561bb601",
-    "bytes": 1693,
-    "line_count": 22,
+    "sha256": "507a958fce754f0164575a552419bb76b4d4f7f1ff50e6df7987b069061c2219",
+    "bytes": 2157,
+    "line_count": 28,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -67,24 +67,38 @@
       "raw": "\n"
     },
     {
-      "id": "b000007",
       "kind": "paragraph",
       "start_line": 17,
-      "end_line": 18,
-      "raw": "테스트는 합성 아카이브의 경계·손상·혼합 사례와 Windows 대상 툴체인이 생성한\n실제 정적·DLL 가져오기 아카이브를 비교한다. 검사 대상 앱은 실행하지 않는다.\n"
+      "end_line": 21,
+      "raw": "COFF 문자열 테이블의 심볼 이름은 임의의 512바이트 한도로 잘라 거부하지 않는다.\n선언된 테이블 경계 안에서 제한된 크기의 묶음으로 종료 문자를 찾고, 종료되지\n않은 이름은 손상으로 거부한다. 분류에는 필요한 접두부만 보관한다. 아카이브\n읽기는 최대 두 개의 64 KiB 창을 재사용하여 작은 헤더와 심볼마다 별도 디스크\n읽기를 요청하지 않는다.\n",
+      "id": "b000007"
     },
     {
       "id": "b000008",
       "kind": "blank",
-      "start_line": 19,
-      "end_line": 19,
+      "start_line": 22,
+      "end_line": 22,
       "raw": "\n"
     },
     {
       "id": "b000009",
       "kind": "paragraph",
-      "start_line": 20,
-      "end_line": 22,
+      "start_line": 23,
+      "end_line": 24,
+      "raw": "테스트는 합성 아카이브의 경계·손상·혼합 사례와 Windows 대상 툴체인이 생성한\n실제 정적·DLL 가져오기 아카이브를 비교한다. 검사 대상 앱은 실행하지 않는다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 25,
+      "end_line": 25,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 26,
+      "end_line": 28,
       "raw": "하나의 CMake 링크 명령 조각에 여러 SDK 라이브러리 경로가 포함되더라도\n각 파일을 따로 판별한다. 첫 번째 가져오기 라이브러리만 검사하고 뒤의 정적\n라이브러리를 놓쳐서는 안 된다.\n"
     }
   ],
@@ -108,8 +122,29 @@
         "context": "paragraph"
       },
       {
+        "block_id": "b000005",
+        "line": 12,
+        "text": "서명, 버전, 기계형, 데이터 길이, 가져오기 심볼과 DLL 이름을 검증한다. 보통의",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000007",
-        "line": 18,
+        "line": 17,
+        "text": "COFF 문자열 테이블의 심볼 이름은 임의의 512바이트 한도로 잘라 거부하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000007",
+        "line": 21,
+        "text": "읽기를 요청하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 24,
         "text": "실제 정적·DLL 가져오기 아카이브를 비교한다. 검사 대상 앱은 실행하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"

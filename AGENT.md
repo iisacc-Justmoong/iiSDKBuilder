@@ -8,7 +8,7 @@ C++23과 표준·iiSDK의 공개 인터페이스를 사용한다. SDK 소스와 
 
 이 저장소의 iiSDKBuilder 모듈은 Apache License 2.0이다. 자사 소스, 문서, 도구, 테스트가 포함된다. 저작권 표시는 `Copyright (c) 2026 iisacc`이고 고지는 루트 `NOTICE`에 있다. 사람용 한국어 설명은 [docs/License.md](docs/License.md)이다.
 
-iiSDK 모듈은 Apache License 2.0이다. iisacc 제품은 GNU Affero General Public License version 3 또는 그 이후 버전(AGPL-3.0-or-later)이다.
+제품과 다른 SDK 모듈의 라이선스는 각 배포 조건을 따른다.
 
 제3자와 벤더 코드는 원래 라이선스를 유지한다. 문서 재편 중에도 그 라이선스와 외부 원본은 보존한다.
 
@@ -29,3 +29,10 @@ Workspace에서 이 프로젝트의 문서를 갱신하는 명령은 다음과 �
 python3 ../../Engineering/WorkspaceDocumentation/App/workspace_docs.py --workspace ../.. sync --project SDK/iiSDKBuilder
 ```
 <!-- workspace-docs:agent:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 23:30 KST · 모듈 라이선스 범위와 문서 연결 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T23:30:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.

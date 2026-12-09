@@ -14,18 +14,49 @@ namespace ii::builder::detail {
 namespace {
 [[noreturn]] void bad(const std::string& why) { throw std::runtime_error(why); }
 struct Reader final {
+    // Two bounded windows avoid a seek/read for every section and symbol.
+    // They belong to this reader and never outlive its caller-owned stream.
+    static constexpr std::size_t window_size=64*1024;
+    struct Window final { std::uint64_t start=0;std::vector<unsigned char> bytes; };
     std::ifstream input;
     std::uint64_t size;
+    std::array<Window,2> windows;
+    std::size_t next_window=0;
     explicit Reader(const std::filesystem::path& path):input(path,std::ios::binary),size(0) {
         if(!input)bad("Cannot open COFF library");
         input.seekg(0,std::ios::end);const auto end=input.tellg();
         if(end<0)bad("Cannot determine COFF library size");size=static_cast<std::uint64_t>(end);
     }
     std::vector<unsigned char> get(std::uint64_t at,std::size_t count) {
-        if(at>size || count>size-at || at>static_cast<std::uint64_t>(std::numeric_limits<std::streamoff>::max()))
+        if(at>size || count>size-at || at>static_cast<std::uint64_t>(std::numeric_limits<std::streamoff>::max()) ||
+           count>static_cast<std::size_t>(std::numeric_limits<std::streamsize>::max()))
             bad("Truncated COFF archive");
-        std::vector<unsigned char> bytes(count);input.clear();input.seekg(static_cast<std::streamoff>(at));
-        if(count && !input.read(reinterpret_cast<char*>(bytes.data()),static_cast<std::streamsize>(count)))bad("Cannot read COFF archive");
+        std::vector<unsigned char> bytes(count);
+        if(count>window_size) {
+            input.clear();input.seekg(static_cast<std::streamoff>(at));
+            if(!input.read(reinterpret_cast<char*>(bytes.data()),static_cast<std::streamsize>(count)))bad("Cannot read COFF archive");
+            return bytes;
+        }
+        std::size_t copied=0;
+        while(copied<count) {
+            const auto current=at+copied;
+            Window* window=nullptr;
+            for(auto& candidate:windows)
+                if(!candidate.bytes.empty() && current>=candidate.start && current-candidate.start<candidate.bytes.size()) {
+                    window=&candidate;break;
+                }
+            if(!window) {
+                window=&windows[next_window];next_window=(next_window+1)%windows.size();
+                window->start=current-current%window_size;
+                window->bytes.resize(static_cast<std::size_t>(std::min<std::uint64_t>(window_size,size-window->start)));
+                input.clear();input.seekg(static_cast<std::streamoff>(window->start));
+                if(!input.read(reinterpret_cast<char*>(window->bytes.data()),static_cast<std::streamsize>(window->bytes.size())))
+                    bad("Cannot read COFF archive");
+            }
+            const auto offset=static_cast<std::size_t>(current-window->start);
+            const auto part=std::min(count-copied,window->bytes.size()-offset);
+            std::copy_n(window->bytes.data()+offset,part,bytes.data()+copied);copied+=part;
+        }
         return bytes;
     }
 };
@@ -41,6 +72,23 @@ std::string trim(std::string value) {
 }
 std::string field(const std::vector<unsigned char>& value,std::size_t start,std::size_t count) {
     return trim(std::string(reinterpret_cast<const char*>(value.data()+start),count));
+}
+// Validate the entire NUL-terminated name within its declared table, but
+// retain only enough of it to identify the two import-descriptor forms.
+std::string symbol_name(Reader& reader,std::uint64_t at,std::uint64_t available) {
+    constexpr std::size_t useful_prefix=64,chunk_size=4096;
+    std::string prefix;
+    while(available) {
+        const auto count=static_cast<std::size_t>(std::min<std::uint64_t>(chunk_size,available));
+        const auto bytes=reader.get(at,count);
+        const auto end=std::find(bytes.begin(),bytes.end(),0);
+        const auto present=static_cast<std::size_t>(end-bytes.begin());
+        const auto retain=std::min(present,useful_prefix-prefix.size());
+        prefix.append(bytes.begin(),bytes.begin()+retain);
+        if(end!=bytes.end())return prefix;
+        at+=count;available-=count;
+    }
+    bad("Unterminated COFF symbol name");
 }
 struct ObjectKind final { bool static_code=false, short_import=false, descriptor=false; };
 ObjectKind object(Reader& r,std::uint64_t start,std::uint64_t size) {
@@ -93,9 +141,7 @@ ObjectKind object(Reader& r,std::uint64_t start,std::uint64_t size) {
             if(number(symbol,0,4)==0) {
                 const auto offset=number(symbol,4,4);
                 if(offset>=4 && offset<string_size) {
-                    const auto n=static_cast<std::size_t>(std::min<std::uint64_t>(512,string_size-offset));
-                    auto bytes=r.get(start+strings+offset,n);auto end=std::find(bytes.begin(),bytes.end(),0);
-                    if(end==bytes.end())bad("Unterminated COFF symbol name");name.assign(bytes.begin(),end);
+                    name=symbol_name(r,start+strings+offset,string_size-offset);
                 }
             } else name=field(symbol,0,8);
             const auto section=number(symbol,12,2),storage=number(symbol,16,1),aux=number(symbol,17,1);

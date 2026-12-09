@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/DynamicAppPackaging.md",
-    "sha256": "b5cb0abd31d7675966fdc4657dff7cae420c9e767e237ece6a9443dadd9e1601",
-    "bytes": 4092,
-    "line_count": 49,
+    "sha256": "c87b64e96ef3d899437299ed23d0054bfc8b24d205dee017da01268e53a9fd8d",
+    "bytes": 4598,
+    "line_count": 52,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -57,7 +57,7 @@
       "kind": "paragraph",
       "start_line": 16,
       "end_line": 26,
-      "raw": "macOS의 앱 번들은 `Contents/Frameworks`를 필요한 런타임 라이브러리로\n다시 구성하고, 그 밖의 앱 번들 리소스는 보존한다. 일반 실행 파일은 패키지의 `lib`,\nWindows 실행 파일은 실행 파일 옆에 의존성을 둔다. Linux는 `lib`을 사용한다.\nmacOS는 패키지 안의 경로를 가리키도록 Mach-O 연결 정보를 바꾸고 재서명한다.\nLinux의 경로 수정에는 `patchelf`가 필요하다. 런타임에 이름으로 불러오는\n플러그인은 링크 정보만으로 추론할 수 없다. 앱 manifest의 `cache`에\n`IISDKBUILDER_RUNTIME_MODULES`를 지정하면 선택된 SDK prefix의 `lib`·`bin`과\n기존 macOS 앱의 `Contents/Frameworks`에서 세미콜론으로 구분된 정확한\n파일명만 찾아 함께 패키징한다. 키트별\ncache로 플랫폼에 맞는 이름을 덮어쓸 수 있다. 중복되거나 누락된 이름은\n오류이며 앱은 자신의 패키지 내부 경로로 플러그인을 열어야 한다.\n"
+      "raw": "macOS의 일반 앱 번들은 `Contents/Frameworks`를 필요한 런타임 라이브러리로\n다시 구성하고, 그 밖의 앱 번들 리소스는 보존한다. 이미 프레임워크가 배치된 앱은 서명과 모든 Mach-O 의존성이 번들 또는 운영체제 안에 있는지 확인한 뒤 내용물을 보존하고 애드혹 재서명한다. 이 검사는 개별 심벌의 ABI 호환성을 보증하지 않는다. 일반 실행 파일은 패키지의 `lib`,\nWindows 실행 파일은 실행 파일 옆에 의존성을 둔다. Linux는 `lib`을 사용한다.\nmacOS는 패키지 안의 경로를 가리키도록 Mach-O 연결 정보를 바꾸고 재서명한다.\nLinux의 경로 수정에는 `patchelf`가 필요하다. 런타임에 이름으로 불러오는\n플러그인은 링크 정보만으로 추론할 수 없다. 앱 manifest의 `cache`에\n`IISDKBUILDER_RUNTIME_MODULES`를 지정하면 선택된 SDK prefix의 `lib`·`bin`과\n기존 macOS 앱의 `Contents/Frameworks`에서 세미콜론으로 구분된 정확한\n파일명만 찾아 함께 패키징한다. 키트별\ncache로 플랫폼에 맞는 이름을 덮어쓸 수 있다. 중복되거나 누락된 이름은\n오류이며 앱은 자신의 패키지 내부 경로로 플러그인을 열어야 한다.\n"
     },
     {
       "id": "b000006",
@@ -100,6 +100,20 @@
       "start_line": 48,
       "end_line": 49,
       "raw": "패키징 검사는 실행 파일을 실행하지 않는다. 배포용 인증서, 권한 및 공증은\n빌드 결과의 애드혹 서명과 별도의 앱 배포 절차이다.\n"
+    },
+    {
+      "id": "b000012",
+      "kind": "blank",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "\n"
+    },
+    {
+      "id": "b000013",
+      "kind": "paragraph",
+      "start_line": 51,
+      "end_line": 52,
+      "raw": "데스크톱에서는 독립 앱의 패키지를 하나의 제품 디렉터리로 함께 공개한다.\n앱 자동 발견과 제품 트리의 경계는 [제품 디렉터리와 하위 앱 빌드 계약](ApplicationTree.md)을 따른다.\n"
     }
   ],
   "outline": [
@@ -158,12 +172,19 @@
         "target": "MobileWebPackaging.md",
         "kind": "relative",
         "line": 41
+      },
+      {
+        "block_id": "b000013",
+        "label": "제품 디렉터리와 하위 앱 빌드 계약",
+        "target": "ApplicationTree.md",
+        "kind": "relative",
+        "line": 52
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "workspace-docs+manual-update",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

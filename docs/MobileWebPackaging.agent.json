@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/MobileWebPackaging.md",
-    "sha256": "fa5450194b57b92d5283f82fab1090d4e353534c586c93fbbc0ac84956cebe2a",
-    "bytes": 3399,
+    "sha256": "9f647fbd5dffbaddab8d7598928c3b6a9bbbbb7849529399db2f0d508546da97",
+    "bytes": 3497,
     "line_count": 42,
     "encoding": "utf-8",
     "language": "ko"
@@ -71,7 +71,7 @@
       "kind": "paragraph",
       "start_line": 20,
       "end_line": 32,
-      "raw": "iOS는 일반 dylib를 앱에 임의로 넣지 않고 `.framework` 번들의 연결과 내장을\n사용한다. 프레임워크의 플랫폼과 앱 아키텍처를 검증하며 기기 배포에는 개발자\n서명과 프로비저닝이 필요하다. WebAssembly는\nEmscripten 메인 모듈과 사이드 모듈 및 로더 자산의 실제 관계를 확인한다.\nEmscripten은 링크 명령에 명시된 사이드 모듈을 심볼 사용 여부와 무관하게\n메인 모듈의 로드 목록에 기록할 수 있으므로, 웹 앱의 CMake 링크 목록에는\n실제로 필요한 모듈만 명시해야 한다. 빌더는 이 목록을 임의로 고쳐 쓰지 않는다.\n링커에 드러나지 않는 런타임 플러그인은 앱 또는 키트 cache의\n`IISDKBUILDER_RUNTIME_MODULES`에 파일명 목록으로 명시한다. Android는 `lib*.so`,\niOS는 `Name.framework`, 웹은 로더가 기대하는 상대 모듈 이름을 사용한다.\n각 대상에서 지원되지 않는 산출물이나 해석되지 않은 의존성을 성공으로\n보고해서는 안 된다. 패키지 보고서의 `packageSigning`은 모바일에서\n`unsigned`이며 실행·기기 설치가 완료되었다는 뜻이 아니다.\n"
+      "raw": "iOS는 일반 dylib를 앱에 임의로 넣지 않고 `.framework` 번들의 연결과 내장을\n사용한다. 프레임워크의 플랫폼과 앱 아키텍처를 검증하며 기기 배포에는 개발자\n서명과 프로비저닝이 필요하다. 빌더는 미서명 IPA도 생성하며, 시뮬레이터용 IPA는 기기 배포용이 아니다. WebAssembly는\nEmscripten 메인 모듈과 사이드 모듈 및 로더 자산의 실제 관계를 확인한다.\nEmscripten은 링크 명령에 명시된 사이드 모듈을 심볼 사용 여부와 무관하게\n메인 모듈의 로드 목록에 기록할 수 있으므로, 웹 앱의 CMake 링크 목록에는\n실제로 필요한 모듈만 명시해야 한다. 빌더는 이 목록을 임의로 고쳐 쓰지 않는다.\n링커에 드러나지 않는 런타임 플러그인은 앱 또는 키트 cache의\n`IISDKBUILDER_RUNTIME_MODULES`에 파일명 목록으로 명시한다. Android는 `lib*.so`,\niOS는 `Name.framework`, 웹은 로더가 기대하는 상대 모듈 이름을 사용한다.\n각 대상에서 지원되지 않는 산출물이나 해석되지 않은 의존성을 성공으로\n보고해서는 안 된다. 패키지 보고서의 `packageSigning`은 모바일에서\n`unsigned`이며 실행·기기 설치가 완료되었다는 뜻이 아니다.\n"
     },
     {
       "id": "b000008",
@@ -155,7 +155,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "workspace-docs+manual-update",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

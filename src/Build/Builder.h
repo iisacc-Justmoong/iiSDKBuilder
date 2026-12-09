@@ -18,6 +18,12 @@ namespace ii::builder {
 enum class Platform { windows, macos, linux_os, android, ios, wasm, automotive, arduino, fpga };
 enum class ExecutionModel { native, webassembly, hardware, native_simulation };
 enum class BinaryFormat { pe, elf, mach_o, webassembly, bitstream, rtl };
+// Selects an independent src/ library build or a product application build.
+enum class BuildMode { application, library };
+// Convert a build mode to its stable manifest and report spelling.
+IISDKBUILDER_EXPORT std::string_view build_mode_name(BuildMode mode);
+// Reject unknown build mode spellings instead of guessing a build strategy.
+IISDKBUILDER_EXPORT core::Result<BuildMode> parse_build_mode(std::string_view name);
 IISDKBUILDER_EXPORT std::string_view platform_name(Platform platform);
 IISDKBUILDER_EXPORT ExecutionModel execution_model(Platform platform);
 IISDKBUILDER_EXPORT std::string_view execution_model_name(ExecutionModel model);
@@ -33,6 +39,30 @@ struct CMakeProject final {
     Variables cache;
     std::vector<std::string> targets; // Empty builds the default target.
 };
+
+// Identifies one explicit product discovery or filesystem publication operation.
+enum class ProductFileAction {
+    status, list_application_projects, list_application_entrypoints,
+    make_directories, make_directory, write_marker, rename, remove, remove_tree,
+    set_macos_folder_icon
+};
+// Carries complete paths; `other` is the rename destination or primary app bundle.
+struct ProductFileRequest final {
+    ProductFileAction action;
+    std::filesystem::path path;
+    std::filesystem::path other{};
+};
+// Returns the queried status, discovered paths, or whether a directory was
+// created or its requested macOS folder icon was applied.
+struct ProductFileResult final {
+    std::filesystem::file_status status{};
+    bool created = false;
+    std::vector<std::filesystem::path> paths{};
+};
+// Implementations apply only the requested operation and report failures by exception.
+using ProductFileExecutor = std::function<ProductFileResult(const ProductFileRequest &)>;
+// Native filesystem adapter; callers may inject another thread-safe implementation.
+IISDKBUILDER_EXPORT ProductFileResult run_product_file(const ProductFileRequest &request);
 
 struct TargetCommand final {
     std::vector<std::string> arguments;
@@ -106,9 +136,18 @@ struct Request final {
     unsigned parallel_kits = 2;
     std::chrono::seconds timeout{1800}; // Per child command.
     bool deploy = false, run = false;
+    // Reuse <library source>/build for exactly one kit; preserve unspecified cache values.
+    bool project_build_directory = false;
+    // Application remains the default for manifests written before build modes.
+    BuildMode mode = BuildMode::application;
+    // Installer metadata is optional; the product CMake version is preferred
+    // when version is empty, and the generated receipt identity is reported.
+    std::string installer_identifier, installer_version, installer_vendor;
+    // Optional packaging executable; an empty path selects the native default.
+    std::filesystem::path installer_tool;
 };
 
-enum class Phase { configure, build, install, verify, deploy, run, synthesize, package };
+enum class Phase { configure, build, install, verify, deploy, run, synthesize, package, installer };
 IISDKBUILDER_EXPORT std::string_view phase_name(Phase phase);
 struct Command final {
     Phase phase = Phase::configure;
@@ -126,6 +165,18 @@ struct ProjectPlan final {
     std::filesystem::path binary_dir;
     std::vector<Command> commands;
     bool host_validation = false;
+    // Application projects consume the selected SDKs; SDK projects supply them.
+    bool application = false;
+    // A child application has its own source and build directories under App/.
+    bool child_application = false;
+    // Product CMake owns an App tree whose entry targets are discovered together.
+    bool integrated_app_tree = false;
+    // The root project also owns a primary target outside the App entry tree.
+    bool integrated_primary = false;
+    // A top-level library is installed into its private kit prefix.
+    bool library_project = false;
+    // Direct library builds verify CMake's existing system metadata without injecting hooks.
+    bool project_build_directory = false;
 };
 struct KitPlan final {
     Kit kit;
@@ -140,6 +191,8 @@ struct Plan final {
 
 // Planning validates independent SDK selections without writing files.
 IISDKBUILDER_EXPORT core::Result<Plan> make_plan(const Request &request);
+// Planning with an injected product source discovery boundary.
+IISDKBUILDER_EXPORT core::Result<Plan> make_plan(const Request &request, const ProductFileExecutor &product_files);
 IISDKBUILDER_EXPORT core::Result<Request> read_manifest(const std::filesystem::path &file);
 IISDKBUILDER_EXPORT core::Result<void> write_manifest(const Request &request, const std::filesystem::path &file);
 IISDKBUILDER_EXPORT std::string plan_json(const Plan &plan);
@@ -177,11 +230,18 @@ struct KitReport final {
     std::string package_signing = "not_applicable";
     std::string linkage = "shared_requested";
     std::vector<std::string> static_sdk_links{};
+    // Library-mode installation inside the build tree, not a system install.
+    std::filesystem::path installed_prefix{};
+    // Native installer files and their independent completion/signing state.
+    std::vector<std::filesystem::path> installers{};
+    std::string installer_status = "not_applicable", installer_signing = "not_applicable";
+    std::string installer_identifier{}, installer_identifier_source{}, installer_version{}, installer_version_source{};
 };
 struct Report final {
     bool succeeded = false; // True only if every requested kit succeeded.
     std::filesystem::path file;
     std::vector<KitReport> kits;
+    BuildMode mode = BuildMode::application;
 };
 IISDKBUILDER_EXPORT std::string report_json(const Report &report);
 
@@ -189,11 +249,16 @@ IISDKBUILDER_EXPORT std::string report_json(const Report &report);
 // The injected executor is called concurrently and must be thread safe.
 class IISDKBUILDER_EXPORT Builder final {
   public:
+    // Compose the default native product filesystem adapter with a process executor.
     explicit Builder(Executor executor = run_process);
+    // Inject both boundaries; each callable must be safe for concurrent kits.
+    Builder(Executor executor, ProductFileExecutor product_files);
+    // Execute one requested build matrix and return its complete report.
     [[nodiscard]] core::Result<Report> build(const Request &request, std::stop_token stop = {}) const;
 
   private:
     Executor executor_;
+    ProductFileExecutor product_files_;
 };
 
 } // namespace ii::builder

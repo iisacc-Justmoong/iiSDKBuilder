@@ -63,11 +63,27 @@ core::Result<Request> read_manifest(const fs::path& file) {
     auto root=detail::read_json(file);
     if (!root) return std::unexpected(root.error());
     try {
-        fields(*root,{"schema","app","sdkRoot","sdks","kits","buildRoot","cmake","configuration","jobs","parallelKits","timeoutSeconds","deploy","run"});
+        fields(*root,{"schema","mode","project","app","installer","sdkRoot","sdks","kits","buildRoot","projectBuildDirectory","cmake","configuration","jobs","parallelKits","timeoutSeconds","deploy","run"});
         if (root->at("schema").integer()!=1) throw std::runtime_error("Unsupported iiSDKBuilder manifest schema (expected 1)");
         const auto base=fs::absolute(file).parent_path().lexically_normal();
         Request r;
-        r.app=project(root->at("app"),base);
+        if(root->has("app")==root->has("project"))
+            throw std::runtime_error("Specify exactly one of app or project");
+        r.app=project(root->at(root->has("project")?"project":"app"),base);
+        auto mode=parse_build_mode(text(*root,"mode","application"));
+        if(!mode) throw std::runtime_error(mode.error().message);
+        r.mode=*mode;
+        if(root->has("installer")) {
+            const auto& installer=root->at("installer");
+            fields(installer,{"identifier","version","vendor","tool"});
+            r.installer_identifier=text(installer,"identifier");
+            r.installer_version=text(installer,"version");
+            r.installer_vendor=text(installer,"vendor");
+            if(installer.has("tool")) {
+                auto tool=detail::utf8_path(installer.at("tool").string());
+                r.installer_tool=tool.has_parent_path()?(tool.is_absolute()?tool:base/tool).lexically_normal():tool;
+            }
+        }
         r.sdk_root=path(*root,"sdkRoot",base);
         r.build_root=path(*root,"buildRoot",base);
         if (root->has("cmake")) {
@@ -78,7 +94,7 @@ core::Result<Request> read_manifest(const fs::path& file) {
         r.jobs=number(*root,"jobs",2);
         r.parallel_kits=number(*root,"parallelKits",2);
         r.timeout=std::chrono::seconds{number(*root,"timeoutSeconds",1800)};
-        for(auto item:{std::pair{"deploy",&r.deploy},std::pair{"run",&r.run}})if(root->has(item.first)){
+        for(auto item:{std::pair{"deploy",&r.deploy},std::pair{"run",&r.run},std::pair{"projectBuildDirectory",&r.project_build_directory}})if(root->has(item.first)){
             const auto* value=std::get_if<bool>(&root->at(item.first).value);
             if(!value)throw std::runtime_error(std::string(item.first)+" must be boolean");*item.second=*value;
         }
@@ -128,12 +144,19 @@ core::Result<void> write_manifest(const Request& r,const fs::path& file) {
             {"androidAbi",k.android_abi},{"cache",json_variables(k.cache)},
             {"environment",json_variables(k.environment)},{"prefixes",std::move(prefixes)},{"target",detail::target_json(k.target)}});
     }
-    return detail::write_text(file,detail::dump_json(Json::Object{{"schema",1},{"app",json_project(r.app)},
+    auto document=Json::Object{{"schema",1},{"mode",build_mode_name(r.mode)},
+        {r.mode==BuildMode::library?"project":"app",json_project(r.app)},
         {"sdkRoot",absolute_text(r.sdk_root)},{"sdks",std::move(sdks)},{"kits",std::move(kits)},
         {"buildRoot",absolute_text(r.build_root)},
         {"cmake",r.cmake.has_parent_path()?absolute_text(r.cmake):detail::path_string(r.cmake)},
         {"configuration",r.configuration},{"jobs",r.jobs},{"parallelKits",r.parallel_kits},
-        {"timeoutSeconds",static_cast<double>(r.timeout.count())},{"deploy",r.deploy},{"run",r.run}}));
+        {"timeoutSeconds",static_cast<double>(r.timeout.count())},{"deploy",r.deploy},{"run",r.run}};
+    if(r.project_build_directory) document.emplace("projectBuildDirectory",true);
+    if(!r.installer_identifier.empty() || !r.installer_version.empty() || !r.installer_vendor.empty() || !r.installer_tool.empty())
+        document.emplace("installer",Json::Object{{"identifier",r.installer_identifier},{"version",r.installer_version},
+            {"vendor",r.installer_vendor},
+            {"tool",r.installer_tool.has_parent_path()?absolute_text(r.installer_tool):detail::path_string(r.installer_tool)}});
+    return detail::write_text(file,detail::dump_json(std::move(document)));
 }
 
 std::string plan_json(const Plan& plan) {
@@ -146,7 +169,10 @@ std::string plan_json(const Plan& plan) {
                 {"phase",phase_name(command.phase)},{"arguments",json_strings(command.arguments)},
                 {"log",detail::path_string(command.log)}});
             projects.emplace_back(Json::Object{{"name",p.project.name},{"source",detail::path_string(p.project.source)},
-                {"hostValidation",p.host_validation},{"binaryDir",detail::path_string(p.binary_dir)},{"commands",std::move(commands)}});
+                {"hostValidation",p.host_validation},{"application",p.application},{"childApplication",p.child_application},
+                {"integratedAppTree",p.integrated_app_tree},{"integratedPrimary",p.integrated_primary},
+                {"library",p.library_project},
+                {"binaryDir",detail::path_string(p.binary_dir)},{"commands",std::move(commands)}});
         }
         kits.emplace_back(Json::Object{{"id",k.kit.id},{"platform",platform_name(k.kit.platform)},
             {"executionModel",execution_model_name(execution_model(k.kit))},{"profile",k.kit.target.profile},{"target",detail::target_json(k.kit.target)},
@@ -154,7 +180,8 @@ std::string plan_json(const Plan& plan) {
             {"toolchain",detail::path_string(k.kit.toolchain)},{"prefix",detail::path_string(k.prefix)},
             {"projects",std::move(projects)}});
     }
-    return detail::dump_json(Json::Object{{"schema",1},{"buildRoot",detail::path_string(plan.request.build_root)},
+    return detail::dump_json(Json::Object{{"schema",1},{"mode",build_mode_name(plan.request.mode)},{"buildRoot",detail::path_string(plan.request.build_root)},
+        {"projectBuildDirectory",plan.request.project_build_directory},
         {"configuration",plan.request.configuration},{"kits",std::move(kits)}});
 }
 } // namespace ii::builder

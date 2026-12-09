@@ -576,7 +576,9 @@
                 "schema": {
                   "kind": "enumeration",
                   "values": [
-                    "workspace-docs"
+                    "workspace-docs",
+                    "manual-lossless-projection",
+                    "workspace-docs+manual-update"
                   ]
                 }
               },
@@ -896,7 +898,9 @@
                 "schema": {
                   "kind": "enumeration",
                   "values": [
-                    "workspace-docs"
+                    "workspace-docs",
+                    "manual-lossless-projection",
+                    "workspace-docs+manual-update"
                   ]
                 }
               },

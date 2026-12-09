@@ -35,7 +35,7 @@ std::string hls_report_json(const HlsReport &r) {
                      {"cppStandard", 23},
                      {"dataModel", "LP64"},
                      {"signedArithmetic", "wrap"},
-                     {"interface", r.interface == HlsInterface::ready_valid ? "ready-valid" : "combinational"},
+                     {"interface", hls_interface(r) == HlsInterface::ready_valid ? "ready-valid" : "combinational"},
                      {"requestedClockPeriodPs", r.clock_period_ps},
                      {"entry", r.entry},
                      {"module", r.module},
@@ -65,7 +65,7 @@ core::Result<HlsReport> synthesize_hls(const HlsRequest &input, std::stop_token 
             r.max_unroll > 4096 || !r.max_nodes || r.max_nodes > 131072)
             return core::fail(core::ErrorCode::invalid_argument,
                               "Invalid HLS source, entry, module, timeout, clock or analysis budget");
-        if (r.interface != HlsInterface::ready_valid && r.interface != HlsInterface::combinational)
+        if (hls_interface(r) != HlsInterface::ready_valid && hls_interface(r) != HlsInterface::combinational)
             return core::fail(core::ErrorCode::invalid_argument, "Invalid HLS interface");
         for (const auto &path : {r.source, r.output_directory, r.compiler})
             if (!safe_text(detail::path_string(path)))
@@ -145,7 +145,7 @@ core::Result<HlsReport> synthesize_hls(const HlsRequest &input, std::stop_token 
         if (stop.stop_requested())
             return core::fail(core::ErrorCode::cancelled, "HLS synthesis cancelled");
         HlsReport report;
-        report.interface = r.interface;
+        hls_interface(report) = hls_interface(r);
         report.clock_period_ps = r.clock_period_ps;
         report.entry = r.entry;
         report.module = r.module;
@@ -156,8 +156,8 @@ core::Result<HlsReport> synthesize_hls(const HlsRequest &input, std::stop_token 
         report.diagnostics = diagnostic;
         report.nodes = unsigned(circuit.nodes.size());
         report.unrolled_iterations = circuit.iterations;
-        report.latency_cycles = r.interface == HlsInterface::ready_valid ? 1 : 0;
-        report.initiation_interval = r.interface == HlsInterface::ready_valid ? 1 : 0;
+        report.latency_cycles = hls_interface(r) == HlsInterface::ready_valid ? 1 : 0;
+        report.initiation_interval = hls_interface(r) == HlsInterface::ready_valid ? 1 : 0;
         const auto rtl = detail::hls::emit_rtl(circuit, r);
         if (stop.stop_requested())
             return core::fail(core::ErrorCode::cancelled, "HLS synthesis cancelled");

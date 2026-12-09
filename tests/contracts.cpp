@@ -70,6 +70,20 @@ void manifest_test(Request r, const fs::path& output) {
     good(restored, "read manifest");
     require(restored->app.cache == r.app.cache, "cache roundtrip");
     require(restored->kits.front().environment == r.kits.front().environment, "environment roundtrip");
+    auto library=r;
+    library.mode=BuildMode::library;
+    library.installer_identifier="com.example.fixture";
+    library.installer_version="1.2.3";
+    library.installer_vendor="Example";
+    library.installer_tool="packager";
+    good(write_manifest(library,file),"write mode and installer metadata");
+    auto library_manifest=read_manifest(file);
+    good(library_manifest,"read mode and installer metadata");
+    require(library_manifest->mode==BuildMode::library &&
+            library_manifest->installer_identifier==library.installer_identifier &&
+            library_manifest->installer_version==library.installer_version &&
+            library_manifest->installer_vendor==library.installer_vendor &&
+            library_manifest->installer_tool==library.installer_tool,"mode and installer options roundtrip");
     std::ofstream(file) << R"({"schema":1,"app":{"source":"relative"},"sdkRoot":"../core","typo":true})";
     require(!read_manifest(file), "unknown keys rejected");
     std::ofstream(file) << R"({"schema":1,"app":{"name":"test","source":"relative"},"sdkRoot":"../sdk","jobs":1.5})";
@@ -257,6 +271,17 @@ void cancellation_test(Request r) {
 }
 void file_api_test(Request r) {
     auto fake=[&](const Command& c,std::stop_token) -> ii::core::Result<ProcessOutcome> {
+        if(c.phase==Phase::installer) {
+            // The injected tool supplies a nonempty installer without running it.
+            const auto host=host_platform();
+            fs::path output;
+            if(*host==Platform::macos) output=fs::path(c.arguments.back());
+            else {
+                const auto directory=std::ranges::find(c.arguments,"-B");
+                output=fs::path(*(directory+1))/(c.project+(*host==Platform::windows?".msi":".sh"));
+            }
+            std::ofstream(output) << "fixture installer";
+        }
         if (c.phase==Phase::package) {
             for (const auto& arg:c.arguments) if(arg.starts_with("-DDESTINATION=")) {
                 auto destination=fs::path(arg.substr(std::string("-DDESTINATION=").size()));
@@ -290,6 +315,41 @@ void file_api_test(Request r) {
     require(report->succeeded && report->kits[0].artifacts.size()==1,"File API references and Xcode placeholder resolved");
     require(report->kits[0].verified_artifacts.size()==1 &&
         report->kits[0].verified_artifacts[0].execution==ExecutionModel::native,"successful native artifact inspected");
+    // Inject a publication failure after the previous product has been moved.
+    // The original must be restored, and only this run's staging may be removed.
+    const auto product=report->kits[0].packages.front();
+    std::ofstream(product/"preserve") << "original";
+    bool injected=false;
+    ProductFileExecutor failing_files=[&](const ProductFileRequest& request) -> ProductFileResult {
+        if(request.action==ProductFileAction::rename && request.path==fs::path(path_string(product)+".staging") &&
+           request.other==product) {
+            injected=true;
+            throw std::runtime_error("injected final rename failure");
+        }
+        return run_product_file(request);
+    };
+    auto rolled_back=Builder{fake,failing_files}.build(r);
+    good(rolled_back,"injected publication failure report");
+    require(injected && !rolled_back->succeeded && fs::is_regular_file(product/"preserve"),
+            "publication failure restores the previous complete product");
+    require(!fs::exists(fs::path(path_string(product)+".staging")) &&
+            !fs::exists(fs::path(path_string(product)+".previous")),
+            "successful rollback removes only the current staging directory");
+    const auto installer_dir=report->kits[0].installers.front().parent_path();
+    std::ofstream(installer_dir/"preserve") << "previous installer";
+    bool installer_rename_failed=false;
+    ProductFileExecutor fail_installer_publish=[&](const ProductFileRequest& operation) -> ProductFileResult {
+        if(operation.action==ProductFileAction::rename &&
+           operation.path==fs::path(path_string(installer_dir)+".staging") && operation.other==installer_dir) {
+            installer_rename_failed=true;
+            throw std::runtime_error("injected installer publication failure");
+        }
+        return run_product_file(operation);
+    };
+    auto pair_rollback=Builder{fake,fail_installer_publish}.build(r);
+    good(pair_rollback,"paired publication failure report");
+    require(installer_rename_failed && !pair_rollback->succeeded && fs::is_regular_file(product/"preserve") &&
+            fs::is_regular_file(installer_dir/"preserve"),"both old outputs survive installer publication failure");
     auto script=Builder{[&](const Command& c,std::stop_token stop) -> ii::core::Result<ProcessOutcome> {
         auto result=fake(c,stop);
         if (c.project=="Hello" && c.phase==Phase::build) {
@@ -386,6 +446,7 @@ void mobile_packaging_test(Request r) {
                 const auto destination=fs::path(arg.substr(std::string("-DDESTINATION=").size()));
                 fs::create_directories(destination);
                 std::ofstream(destination/".iisdkbuilder-package") << "fixture";
+                std::ofstream(destination/"app-unsigned.ipa") << "fixture archive";
             }
         }
         if(command.phase!=Phase::configure)return ProcessOutcome{0};

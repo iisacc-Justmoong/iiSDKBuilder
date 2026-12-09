@@ -5,34 +5,40 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-| Document | Agent JSON |
-| --- | --- |
-| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |
-| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |
-| [`docs/Architecture.md`](Architecture.md) | [JSON](Architecture.agent.json) |
-| [`docs/BuildLayout.md`](BuildLayout.md) | [JSON](BuildLayout.agent.json) |
-| [`docs/CPythonAot.md`](CPythonAot.md) | [JSON](CPythonAot.agent.json) |
-| [`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md) | [JSON](DynamicAppPackaging.agent.json) |
-| [`docs/DynamicLinking.md`](DynamicLinking.md) | [JSON](DynamicLinking.agent.json) |
-| [`docs/EmbeddedTargets.md`](EmbeddedTargets.md) | [JSON](EmbeddedTargets.agent.json) |
-| [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md) | [JSON](FILE_PROVIDER.agent.json) |
-| [`docs/HLS.md`](HLS.md) | [JSON](HLS.agent.json) |
-| [`docs/License.md`](License.md) | [JSON](License.agent.json) |
-| [`docs/MobileWebPackaging.md`](MobileWebPackaging.md) | [JSON](MobileWebPackaging.agent.json) |
-| [`docs/Resources.md`](Resources.md) | [JSON](Resources.agent.json) |
-| [`docs/StaticNativeAot.md`](StaticNativeAot.md) | [JSON](StaticNativeAot.agent.json) |
-| [`docs/Usage.md`](Usage.md) | [JSON](Usage.agent.json) |
-| [`docs/Verification.md`](Verification.md) | [JSON](Verification.agent.json) |
-| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |
-| [`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md) | [JSON](WindowsLibraryClassification.agent.json) |
-| [`docs/congregation-native.md`](congregation-native.md) | [JSON](congregation-native.agent.json) |
-| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |
-| [`docs/independent-sdk-plan.md`](independent-sdk-plan.md) | [JSON](independent-sdk-plan.agent.json) |
-| [`docs/native-kit.md`](native-kit.md) | [JSON](native-kit.agent.json) |
-| [`example/README.md`](../example/README.md) | [JSON](mirrors/example/README.agent.json) |
-| [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md) | [JSON](mirrors/examples/EmbeddedHello/README.agent.json) |
-| [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md) | [JSON](mirrors/examples/FPGAHello/README.agent.json) |
-| [`examples/HLSHello/README.md`](../examples/HLSHello/README.md) | [JSON](mirrors/examples/HLSHello/README.agent.json) |
-| [`examples/Hello/README.md`](../examples/Hello/README.md) | [JSON](mirrors/examples/Hello/README.agent.json) |
-| [`examples/HelloResources/README.md`](../examples/HelloResources/README.md) | [JSON](mirrors/examples/HelloResources/README.agent.json) |
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)
+- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)
+- Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)
+- Document: [`docs/CPythonAot.md`](CPythonAot.md); Agent JSON: [JSON](CPythonAot.agent.json)
+- Document: [`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md); Agent JSON: [JSON](DynamicAppPackaging.agent.json)
+- Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)
+- Document: [`docs/EmbeddedTargets.md`](EmbeddedTargets.md); Agent JSON: [JSON](EmbeddedTargets.agent.json)
+- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)
+- Document: [`docs/HLS.md`](HLS.md); Agent JSON: [JSON](HLS.agent.json)
+- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)
+- Document: [`docs/MobileWebPackaging.md`](MobileWebPackaging.md); Agent JSON: [JSON](MobileWebPackaging.agent.json)
+- Document: [`docs/PROJECT_BUILD_DIRECTORY.md`](PROJECT_BUILD_DIRECTORY.md); Agent JSON: [JSON](PROJECT_BUILD_DIRECTORY.agent.json)
+- Document: [`docs/Resources.md`](Resources.md); Agent JSON: [JSON](Resources.agent.json)
+- Document: [`docs/StaticNativeAot.md`](StaticNativeAot.md); Agent JSON: [JSON](StaticNativeAot.agent.json)
+- Document: [`docs/Usage.md`](Usage.md); Agent JSON: [JSON](Usage.agent.json)
+- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)
+- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)
+- Document: [`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md); Agent JSON: [JSON](WindowsLibraryClassification.agent.json)
+- Document: [`docs/congregation-native.md`](congregation-native.md); Agent JSON: [JSON](congregation-native.agent.json)
+- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
+- Document: [`docs/independent-sdk-plan.md`](independent-sdk-plan.md); Agent JSON: [JSON](independent-sdk-plan.agent.json)
+- Document: [`docs/native-kit.md`](native-kit.md); Agent JSON: [JSON](native-kit.agent.json)
+- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](mirrors/example/README.agent.json)
+- Document: [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md); Agent JSON: [JSON](mirrors/examples/EmbeddedHello/README.agent.json)
+- Document: [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md); Agent JSON: [JSON](mirrors/examples/FPGAHello/README.agent.json)
+- Document: [`examples/HLSHello/README.md`](../examples/HLSHello/README.md); Agent JSON: [JSON](mirrors/examples/HLSHello/README.agent.json)
+- Document: [`examples/Hello/README.md`](../examples/Hello/README.md); Agent JSON: [JSON](mirrors/examples/Hello/README.agent.json)
+- Document: [`examples/HelloResources/README.md`](../examples/HelloResources/README.md); Agent JSON: [JSON](mirrors/examples/HelloResources/README.agent.json)
 <!-- workspace-docs:document-map:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 23:30 KST · 모듈 라이선스 범위와 문서 연결 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T23:30:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.

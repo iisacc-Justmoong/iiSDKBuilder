@@ -62,3 +62,11 @@ foreach(_file IN LISTS _files)
         message(FATAL_ERROR "First-party SPDX MIT claim remains in ${_file}")
     endif()
 endforeach()
+
+# This module does not assign a blanket license to other SDKs or products.
+foreach(_rel IN ITEMS README.md AGENT.md docs/License.md NOTICE)
+    file(READ "${SOURCE_ROOT}/${_rel}" _policy)
+    if(_policy MATCHES "AGPL-3.0-or-later")
+        message(FATAL_ERROR "${_rel} assigns a blanket product license")
+    endif()
+endforeach()

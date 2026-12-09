@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.31)
 project(iiSDKBuilder VERSION 0.4.0 LANGUAGES CXX)
 set(iiSDKBuilder_SPDX_LICENSE "Apache-2.0")
+include(./cmake/ModuleImports.cmake)
 set(CMAKE_CXX_EXTENSIONS OFF)
 # File creation is owned by iiFileProvider.
 find_package(iiFileProviderNative 0.6 CONFIG REQUIRED HINTS "$ENV{IIFILEPROVIDER_PREFIX}" "$ENV{HOME}/.local/SDK/iiFileProvider")
@@ -45,6 +46,8 @@ foreach(_header IN LISTS _builder_public_headers)
 endforeach()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake")
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake" IISDKBUILDER_PACKAGE_SCRIPT)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderAppTree.cmake")
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderAppTree.cmake" IISDKBUILDER_APP_TREE_SCRIPT)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageAndroid.cmake")
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageAndroid.cmake" IISDKBUILDER_ANDROID_PACKAGE_SCRIPT)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageIOS.cmake")
@@ -52,13 +55,17 @@ file(READ "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageIOS.cmake" IISDK
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageWasm.cmake")
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageWasm.cmake" IISDKBUILDER_WASM_PACKAGE_SCRIPT)
 configure_file(cmake/PackageScript.h.in "${CMAKE_CURRENT_BINARY_DIR}/generated/PackageScript.h" @ONLY)
-add_library(iiSDKBuilder src/Core/Json.cpp src/Build/Manifest.cpp src/Build/Plan.cpp src/Build/Process.cpp src/Build/Builder.cpp src/Build/Artifact.cpp)
+add_library(iiSDKBuilder src/Core/Json.cpp src/Build/Manifest.cpp src/Build/Plan.cpp src/Build/CMakeCache.cpp src/Build/Process.cpp src/Build/Builder.cpp src/Build/Artifact.cpp)
+target_sources(iiSDKBuilder PRIVATE src/Build/Installer.cpp src/Build/Installer.h src/Build/MacFolderIcon.cpp src/Build/MacFolderIcon.h)
 target_sources(iiSDKBuilder PRIVATE src/Build/NativeAot.cpp src/Build/CoffArchive.cpp src/Build/WasmDylink.cpp)
 target_sources(iiSDKBuilder PRIVATE src/Resources/Resources.cpp src/Targets/Targets.cpp src/HLS/Hls.cpp src/HLS/HlsIR.cpp src/HLS/HlsRtl.cpp)
 add_library(iiSDKBuilder::iiSDKBuilder ALIAS iiSDKBuilder)
 target_compile_features(iiSDKBuilder PUBLIC cxx_std_23)
 target_link_libraries(iiSDKBuilder PUBLIC iiSDKCore::iiSDKCore)
 target_link_libraries(iiSDKBuilder PRIVATE iiFileProvider::Native)
+if(APPLE)
+    target_link_libraries(iiSDKBuilder PRIVATE "-framework CoreFoundation")
+endif()
 target_include_directories(iiSDKBuilder PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>
     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
@@ -131,7 +138,7 @@ install(DIRECTORY cmake/toolchains/ DESTINATION "${_package_dir}/toolchains"
     PATTERN "*.iisacc-preview" EXCLUDE PATTERN ".iisacc-temporary.lock" EXCLUDE PATTERN ".DS_Store" EXCLUDE)
 install(DIRECTORY examples/EmbeddedHello examples/FPGAHello examples/HLSHello DESTINATION ${CMAKE_INSTALL_DATADIR}/iiSDKBuilder/examples
     PATTERN "*.iisacc-preview" EXCLUDE PATTERN ".iisacc-temporary.lock" EXCLUDE PATTERN ".DS_Store" EXCLUDE)
-install(FILES cmake/iiSDKBuilderResources.cmake cmake/iiSDKBuilderPackageRuntime.cmake
+install(FILES cmake/iiSDKBuilderResources.cmake cmake/iiSDKBuilderPackageRuntime.cmake cmake/iiSDKBuilderAppTree.cmake
     cmake/iiSDKBuilderPackageAndroid.cmake cmake/iiSDKBuilderPackageIOS.cmake
     cmake/iiSDKBuilderPackageWasm.cmake DESTINATION "${_package_dir}")
 install(FILES cmake/iiSDKBuilderCPython.cmake src/Python/CompileAot.py src/Python/CompileStaticPlugin.py DESTINATION "${_package_dir}")
@@ -217,9 +224,18 @@ if(BUILD_TESTING)
     add_executable(iiSDKBuilderHlsContracts tests/hls/contracts.cpp)
     target_link_libraries(iiSDKBuilderHlsContracts PRIVATE iiSDKBuilder::iiSDKBuilder)
     add_test(NAME iiSDKBuilder.hls_contracts COMMAND iiSDKBuilderHlsContracts)
+    add_executable(iiSDKBuilderHlsWindowsMacro tests/hls/windows_macro.cpp)
+    target_link_libraries(iiSDKBuilderHlsWindowsMacro PRIVATE iiSDKBuilder::iiSDKBuilder)
+    add_test(NAME iiSDKBuilder.hls_windows_macro COMMAND iiSDKBuilderHlsWindowsMacro)
+    # Tests must use the explicitly selected Core checkout outside an SDK tree.
+    if(IISDKBUILDER_CORE_SOURCE_DIR)
+        get_filename_component(_builder_contract_sdk_root "${IISDKBUILDER_CORE_SOURCE_DIR}" DIRECTORY)
+    else()
+        get_filename_component(_builder_contract_sdk_root "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+    endif()
     add_executable(iiSDKBuilderHlsTests tests/hls/tests.cpp src/Core/Json.cpp)
     target_link_libraries(iiSDKBuilderHlsTests PRIVATE iiSDKBuilder::iiSDKBuilder iiFileProvider::Native)
-    target_compile_definitions(iiSDKBuilderHlsTests PRIVATE IISDK_HLS_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}" IISDK_HLS_CLANG="${IISDK_HLS_CLANG}" IISDK_HLS_CMAKE="${CMAKE_COMMAND}")
+    target_compile_definitions(iiSDKBuilderHlsTests PRIVATE IISDK_HLS_SOURCE="${CMAKE_CURRENT_SOURCE_DIR}" IISDK_HLS_SDK_ROOT="${_builder_contract_sdk_root}" IISDK_HLS_CLANG="${IISDK_HLS_CLANG}" IISDK_HLS_CMAKE="${CMAKE_COMMAND}")
     foreach(case synthesis reject manifest pipeline)
         add_test(NAME iiSDKBuilder.hls_${case} COMMAND ${_test_workspace} "$<TARGET_FILE:iiSDKBuilderHlsTests>" ${case} "@WORK@/hls-${case}")
         set_tests_properties(iiSDKBuilder.hls_${case} PROPERTIES TIMEOUT 60)
@@ -237,7 +253,7 @@ if(BUILD_TESTING)
     endif()
     add_executable(iiSDKBuilderEmbeddedTests tests/embedded_targets.cpp)
     target_link_libraries(iiSDKBuilderEmbeddedTests PRIVATE iiSDKBuilder::iiSDKBuilder iiFileProvider::Native)
-    target_compile_definitions(iiSDKBuilderEmbeddedTests PRIVATE IISDK_TEST_SDK="${CMAKE_CURRENT_SOURCE_DIR}/.." IISDK_TEST_CMAKE="${CMAKE_COMMAND}")
+    target_compile_definitions(iiSDKBuilderEmbeddedTests PRIVATE IISDK_TEST_SDK="${_builder_contract_sdk_root}" IISDK_TEST_CMAKE="${CMAKE_COMMAND}")
     foreach(case profiles plans binary manifest deployment arduino)
         add_test(NAME iiSDKBuilder.embedded_${case} COMMAND ${_test_workspace} "$<TARGET_FILE:iiSDKBuilderEmbeddedTests>" ${case} "@WORK@/embedded-${case}")
         set_tests_properties(iiSDKBuilder.embedded_${case} PROPERTIES TIMEOUT 60)
@@ -274,6 +290,55 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/dynamic_package.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
         "@WORK@/dynamic-package" "${CMAKE_COMMAND}")
     set_tests_properties(iiSDKBuilder.dynamic_package PROPERTIES TIMEOUT 240)
+    add_test(NAME iiSDKBuilder.application_tree COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/application_tree.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+        "@WORK@/application-tree" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.application_tree PROPERTIES TIMEOUT 240)
+    add_test(NAME iiSDKBuilder.build_modes COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/build_modes.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+        "@WORK@/build-modes" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.build_modes PROPERTIES TIMEOUT 240)
+    add_test(NAME iiSDKBuilder.project_build_directory COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/project_build_directory.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+        "@WORK@/project-build-directory" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.project_build_directory PROPERTIES TIMEOUT 300)
+    add_test(NAME iiSDKBuilder.project_build_directory_application COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/project_build_directory_application.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+        "@WORK@/project-build-directory-application" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.project_build_directory_application PROPERTIES TIMEOUT 300)
+    if(APPLE)
+        add_test(NAME iiSDKBuilder.macos_identical_runtime COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/macos_identical_runtime.py" "@WORK@/identical-runtime"
+            "${CMAKE_COMMAND}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake")
+        set_tests_properties(iiSDKBuilder.macos_identical_runtime PROPERTIES TIMEOUT 120)
+    endif()
+    add_executable(iiSDKBuilderInstallerPlan tests/installer_plan.cpp src/Build/Installer.cpp)
+    target_include_directories(iiSDKBuilderInstallerPlan PRIVATE src/Build)
+    target_link_libraries(iiSDKBuilderInstallerPlan PRIVATE iiSDKBuilder::iiSDKBuilder)
+    add_test(NAME iiSDKBuilder.installer_plan COMMAND ${_test_workspace} "$<TARGET_FILE:iiSDKBuilderInstallerPlan>"
+        "@WORK@/installer-plan" "${CMAKE_COMMAND}")
+    set_tests_properties(iiSDKBuilder.installer_plan PROPERTIES TIMEOUT 120)
+    if(APPLE)
+        add_test(NAME iiSDKBuilder.installer_package COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/installer_package.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+            "@WORK@/installer-package" "${CMAKE_COMMAND}")
+        set_tests_properties(iiSDKBuilder.installer_package PROPERTIES TIMEOUT 240)
+        add_test(NAME iiSDKBuilder.macos_folder_icon COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/macos_folder_icon.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
+            "@WORK@/macos-folder-icon" "${CMAKE_COMMAND}")
+        set_tests_properties(iiSDKBuilder.macos_folder_icon PROPERTIES TIMEOUT 360)
+    endif()
+    add_test(NAME iiSDKBuilder.app_tree_hook COMMAND "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_app_tree.py")
+    add_test(NAME iiSDKBuilder.auto_app_tree COMMAND "${CMAKE_COMMAND}" -E env
+        "IISDKBUILDER_TEST_CLI=$<TARGET_FILE:iiSDKBuilderCLI>" "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_builder_auto_tree.py")
+    set_tests_properties(iiSDKBuilder.app_tree_hook iiSDKBuilder.auto_app_tree PROPERTIES TIMEOUT 300)
+    if(APPLE)
+        add_test(NAME iiSDKBuilder.predeployed_bundle COMMAND "${Python3_EXECUTABLE}" -B
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_predeployed_bundle.py")
+        set_tests_properties(iiSDKBuilder.predeployed_bundle PROPERTIES TIMEOUT 180)
+    endif()
     add_test(NAME iiSDKBuilder.installed_dynamic_package COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/installed_dynamic_package.py" "${CMAKE_COMMAND}"
         "${CMAKE_CURRENT_BINARY_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}" "@WORK@/installed-dynamic"

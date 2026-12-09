@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "7798d0852a305739ec2186cbbcb5ffeadf9149cd1ec27ee5024342dabad214b4",
-    "bytes": 2879,
-    "line_count": 38,
+    "sha256": "272feba00f72157cb7f5c38beae7f5063eb96129374b034ce09bca1766c2e77b",
+    "bytes": 3733,
+    "line_count": 44,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -76,136 +76,223 @@
       "raw": "\n"
     },
     {
-      "id": "b000008",
-      "kind": "table",
+      "kind": "list",
       "start_line": 8,
-      "end_line": 37,
-      "raw": "| Document | Agent JSON |\n| --- | --- |\n| [`AGENT.md`](../AGENT.md) | [JSON](entrypoints/AGENT.agent.json) |\n| [`README.md`](../README.md) | [JSON](entrypoints/README.agent.json) |\n| [`docs/Architecture.md`](Architecture.md) | [JSON](Architecture.agent.json) |\n| [`docs/BuildLayout.md`](BuildLayout.md) | [JSON](BuildLayout.agent.json) |\n| [`docs/CPythonAot.md`](CPythonAot.md) | [JSON](CPythonAot.agent.json) |\n| [`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md) | [JSON](DynamicAppPackaging.agent.json) |\n| [`docs/DynamicLinking.md`](DynamicLinking.md) | [JSON](DynamicLinking.agent.json) |\n| [`docs/EmbeddedTargets.md`](EmbeddedTargets.md) | [JSON](EmbeddedTargets.agent.json) |\n| [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md) | [JSON](FILE_PROVIDER.agent.json) |\n| [`docs/HLS.md`](HLS.md) | [JSON](HLS.agent.json) |\n| [`docs/License.md`](License.md) | [JSON](License.agent.json) |\n| [`docs/MobileWebPackaging.md`](MobileWebPackaging.md) | [JSON](MobileWebPackaging.agent.json) |\n| [`docs/Resources.md`](Resources.md) | [JSON](Resources.agent.json) |\n| [`docs/StaticNativeAot.md`](StaticNativeAot.md) | [JSON](StaticNativeAot.agent.json) |\n| [`docs/Usage.md`](Usage.md) | [JSON](Usage.agent.json) |\n| [`docs/Verification.md`](Verification.md) | [JSON](Verification.agent.json) |\n| [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md) | [JSON](WindowsBuildAndRun.agent.json) |\n| [`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md) | [JSON](WindowsLibraryClassification.agent.json) |\n| [`docs/congregation-native.md`](congregation-native.md) | [JSON](congregation-native.agent.json) |\n| [`docs/documentation-structure.md`](documentation-structure.md) | [JSON](documentation-structure.agent.json) |\n| [`docs/independent-sdk-plan.md`](independent-sdk-plan.md) | [JSON](independent-sdk-plan.agent.json) |\n| [`docs/native-kit.md`](native-kit.md) | [JSON](native-kit.agent.json) |\n| [`example/README.md`](../example/README.md) | [JSON](mirrors/example/README.agent.json) |\n| [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md) | [JSON](mirrors/examples/EmbeddedHello/README.agent.json) |\n| [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md) | [JSON](mirrors/examples/FPGAHello/README.agent.json) |\n| [`examples/HLSHello/README.md`](../examples/HLSHello/README.md) | [JSON](mirrors/examples/HLSHello/README.agent.json) |\n| [`examples/Hello/README.md`](../examples/Hello/README.md) | [JSON](mirrors/examples/Hello/README.agent.json) |\n| [`examples/HelloResources/README.md`](../examples/HelloResources/README.md) | [JSON](mirrors/examples/HelloResources/README.agent.json) |\n",
-      "columns": [
-        "Document",
-        "Agent JSON"
+      "end_line": 36,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)\n- Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)\n- Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)\n- Document: [`docs/CPythonAot.md`](CPythonAot.md); Agent JSON: [JSON](CPythonAot.agent.json)\n- Document: [`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md); Agent JSON: [JSON](DynamicAppPackaging.agent.json)\n- Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)\n- Document: [`docs/EmbeddedTargets.md`](EmbeddedTargets.md); Agent JSON: [JSON](EmbeddedTargets.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/HLS.md`](HLS.md); Agent JSON: [JSON](HLS.agent.json)\n- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)\n- Document: [`docs/MobileWebPackaging.md`](MobileWebPackaging.md); Agent JSON: [JSON](MobileWebPackaging.agent.json)\n- Document: [`docs/PROJECT_BUILD_DIRECTORY.md`](PROJECT_BUILD_DIRECTORY.md); Agent JSON: [JSON](PROJECT_BUILD_DIRECTORY.agent.json)\n- Document: [`docs/Resources.md`](Resources.md); Agent JSON: [JSON](Resources.agent.json)\n- Document: [`docs/StaticNativeAot.md`](StaticNativeAot.md); Agent JSON: [JSON](StaticNativeAot.agent.json)\n- Document: [`docs/Usage.md`](Usage.md); Agent JSON: [JSON](Usage.agent.json)\n- Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)\n- Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)\n- Document: [`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md); Agent JSON: [JSON](WindowsLibraryClassification.agent.json)\n- Document: [`docs/congregation-native.md`](congregation-native.md); Agent JSON: [JSON](congregation-native.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n- Document: [`docs/independent-sdk-plan.md`](independent-sdk-plan.md); Agent JSON: [JSON](independent-sdk-plan.agent.json)\n- Document: [`docs/native-kit.md`](native-kit.md); Agent JSON: [JSON](native-kit.agent.json)\n- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](mirrors/example/README.agent.json)\n- Document: [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md); Agent JSON: [JSON](mirrors/examples/EmbeddedHello/README.agent.json)\n- Document: [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md); Agent JSON: [JSON](mirrors/examples/FPGAHello/README.agent.json)\n- Document: [`examples/HLSHello/README.md`](../examples/HLSHello/README.md); Agent JSON: [JSON](mirrors/examples/HLSHello/README.agent.json)\n- Document: [`examples/Hello/README.md`](../examples/Hello/README.md); Agent JSON: [JSON](mirrors/examples/Hello/README.agent.json)\n- Document: [`examples/HelloResources/README.md`](../examples/HelloResources/README.md); Agent JSON: [JSON](mirrors/examples/HelloResources/README.agent.json)\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/CPythonAot.md`](CPythonAot.md); Agent JSON: [JSON](CPythonAot.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md); Agent JSON: [JSON](DynamicAppPackaging.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/DynamicLinking.md`](DynamicLinking.md); Agent JSON: [JSON](DynamicLinking.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/EmbeddedTargets.md`](EmbeddedTargets.md); Agent JSON: [JSON](EmbeddedTargets.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/HLS.md`](HLS.md); Agent JSON: [JSON](HLS.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/MobileWebPackaging.md`](MobileWebPackaging.md); Agent JSON: [JSON](MobileWebPackaging.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/PROJECT_BUILD_DIRECTORY.md`](PROJECT_BUILD_DIRECTORY.md); Agent JSON: [JSON](PROJECT_BUILD_DIRECTORY.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Resources.md`](Resources.md); Agent JSON: [JSON](Resources.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/StaticNativeAot.md`](StaticNativeAot.md); Agent JSON: [JSON](StaticNativeAot.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Usage.md`](Usage.md); Agent JSON: [JSON](Usage.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/Verification.md`](Verification.md); Agent JSON: [JSON](Verification.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md); Agent JSON: [JSON](WindowsBuildAndRun.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md); Agent JSON: [JSON](WindowsLibraryClassification.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/congregation-native.md`](congregation-native.md); Agent JSON: [JSON](congregation-native.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/independent-sdk-plan.md`](independent-sdk-plan.md); Agent JSON: [JSON](independent-sdk-plan.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/native-kit.md`](native-kit.md); Agent JSON: [JSON](native-kit.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](mirrors/example/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md); Agent JSON: [JSON](mirrors/examples/EmbeddedHello/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md); Agent JSON: [JSON](mirrors/examples/FPGAHello/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`examples/HLSHello/README.md`](../examples/HLSHello/README.md); Agent JSON: [JSON](mirrors/examples/HLSHello/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`examples/Hello/README.md`](../examples/Hello/README.md); Agent JSON: [JSON](mirrors/examples/Hello/README.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`examples/HelloResources/README.md`](../examples/HelloResources/README.md); Agent JSON: [JSON](mirrors/examples/HelloResources/README.agent.json)",
+          "checked": null
+        }
       ],
-      "rows": [
-        [
-          "[`AGENT.md`](../AGENT.md)",
-          "[JSON](entrypoints/AGENT.agent.json)"
-        ],
-        [
-          "[`README.md`](../README.md)",
-          "[JSON](entrypoints/README.agent.json)"
-        ],
-        [
-          "[`docs/Architecture.md`](Architecture.md)",
-          "[JSON](Architecture.agent.json)"
-        ],
-        [
-          "[`docs/BuildLayout.md`](BuildLayout.md)",
-          "[JSON](BuildLayout.agent.json)"
-        ],
-        [
-          "[`docs/CPythonAot.md`](CPythonAot.md)",
-          "[JSON](CPythonAot.agent.json)"
-        ],
-        [
-          "[`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md)",
-          "[JSON](DynamicAppPackaging.agent.json)"
-        ],
-        [
-          "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-          "[JSON](DynamicLinking.agent.json)"
-        ],
-        [
-          "[`docs/EmbeddedTargets.md`](EmbeddedTargets.md)",
-          "[JSON](EmbeddedTargets.agent.json)"
-        ],
-        [
-          "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-          "[JSON](FILE_PROVIDER.agent.json)"
-        ],
-        [
-          "[`docs/HLS.md`](HLS.md)",
-          "[JSON](HLS.agent.json)"
-        ],
-        [
-          "[`docs/License.md`](License.md)",
-          "[JSON](License.agent.json)"
-        ],
-        [
-          "[`docs/MobileWebPackaging.md`](MobileWebPackaging.md)",
-          "[JSON](MobileWebPackaging.agent.json)"
-        ],
-        [
-          "[`docs/Resources.md`](Resources.md)",
-          "[JSON](Resources.agent.json)"
-        ],
-        [
-          "[`docs/StaticNativeAot.md`](StaticNativeAot.md)",
-          "[JSON](StaticNativeAot.agent.json)"
-        ],
-        [
-          "[`docs/Usage.md`](Usage.md)",
-          "[JSON](Usage.agent.json)"
-        ],
-        [
-          "[`docs/Verification.md`](Verification.md)",
-          "[JSON](Verification.agent.json)"
-        ],
-        [
-          "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-          "[JSON](WindowsBuildAndRun.agent.json)"
-        ],
-        [
-          "[`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md)",
-          "[JSON](WindowsLibraryClassification.agent.json)"
-        ],
-        [
-          "[`docs/congregation-native.md`](congregation-native.md)",
-          "[JSON](congregation-native.agent.json)"
-        ],
-        [
-          "[`docs/documentation-structure.md`](documentation-structure.md)",
-          "[JSON](documentation-structure.agent.json)"
-        ],
-        [
-          "[`docs/independent-sdk-plan.md`](independent-sdk-plan.md)",
-          "[JSON](independent-sdk-plan.agent.json)"
-        ],
-        [
-          "[`docs/native-kit.md`](native-kit.md)",
-          "[JSON](native-kit.agent.json)"
-        ],
-        [
-          "[`example/README.md`](../example/README.md)",
-          "[JSON](mirrors/example/README.agent.json)"
-        ],
-        [
-          "[`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md)",
-          "[JSON](mirrors/examples/EmbeddedHello/README.agent.json)"
-        ],
-        [
-          "[`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md)",
-          "[JSON](mirrors/examples/FPGAHello/README.agent.json)"
-        ],
-        [
-          "[`examples/HLSHello/README.md`](../examples/HLSHello/README.md)",
-          "[JSON](mirrors/examples/HLSHello/README.agent.json)"
-        ],
-        [
-          "[`examples/Hello/README.md`](../examples/Hello/README.md)",
-          "[JSON](mirrors/examples/Hello/README.agent.json)"
-        ],
-        [
-          "[`examples/HelloResources/README.md`](../examples/HelloResources/README.md)",
-          "[JSON](mirrors/examples/HelloResources/README.agent.json)"
-        ]
-      ]
+      "id": "b000008"
     },
     {
       "id": "b000009",
       "kind": "html",
+      "start_line": 37,
+      "end_line": 37,
+      "raw": "<!-- workspace-docs:document-map:end -->\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
       "start_line": 38,
       "end_line": 38,
-      "raw": "<!-- workspace-docs:document-map:end -->\n"
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 39,
+      "end_line": 39,
+      "raw": "---\n",
+      "id": "b000011"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 40,
+      "end_line": 40,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 23:30 KST · 모듈 라이선스 범위와 문서 연결 정리\n",
+      "id": "b000012"
+    },
+    {
+      "id": "b000013",
+      "kind": "blank",
+      "start_line": 41,
+      "end_line": 41,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 42,
+      "end_line": 42,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000014"
+    },
+    {
+      "id": "b000015",
+      "kind": "blank",
+      "start_line": 43,
+      "end_line": 43,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 44,
+      "end_line": 44,
+      "raw": "- 변경: Codex | 2026-12-09T23:30:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T23:30:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.",
+          "checked": null
+        }
+      ],
+      "id": "b000016"
     }
   ],
   "outline": [
@@ -224,6 +311,14 @@
       "title": "Human and agent document map",
       "anchor": "human-and-agent-document-map",
       "start_line": 4
+    },
+    {
+      "block_id": "b000014",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 42
     }
   ],
   "indexes": {
@@ -235,520 +330,412 @@
         "label": "`AGENT.md`",
         "target": "../AGENT.md",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "entrypoints/AGENT.agent.json",
         "kind": "relative",
-        "line": 10
+        "line": 8
       },
       {
         "block_id": "b000008",
         "label": "`README.md`",
         "target": "../README.md",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "entrypoints/README.agent.json",
         "kind": "relative",
-        "line": 11
+        "line": 9
       },
       {
         "block_id": "b000008",
         "label": "`docs/Architecture.md`",
         "target": "Architecture.md",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Architecture.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 10
       },
       {
         "block_id": "b000008",
         "label": "`docs/BuildLayout.md`",
         "target": "BuildLayout.md",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BuildLayout.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 11
       },
       {
         "block_id": "b000008",
         "label": "`docs/CPythonAot.md`",
         "target": "CPythonAot.md",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "CPythonAot.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "`docs/DynamicAppPackaging.md`",
         "target": "DynamicAppPackaging.md",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DynamicAppPackaging.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/DynamicLinking.md`",
         "target": "DynamicLinking.md",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DynamicLinking.agent.json",
         "kind": "relative",
-        "line": 16
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/EmbeddedTargets.md`",
         "target": "EmbeddedTargets.md",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "EmbeddedTargets.agent.json",
         "kind": "relative",
-        "line": 17
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/FILE_PROVIDER.md`",
         "target": "FILE_PROVIDER.md",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FILE_PROVIDER.agent.json",
         "kind": "relative",
-        "line": 18
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "`docs/HLS.md`",
         "target": "HLS.md",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "HLS.agent.json",
         "kind": "relative",
-        "line": 19
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "`docs/License.md`",
         "target": "License.md",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "License.agent.json",
         "kind": "relative",
-        "line": 20
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "`docs/MobileWebPackaging.md`",
         "target": "MobileWebPackaging.md",
         "kind": "relative",
-        "line": 21
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "MobileWebPackaging.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 19
+      },
+      {
+        "block_id": "b000008",
+        "label": "`docs/PROJECT_BUILD_DIRECTORY.md`",
+        "target": "PROJECT_BUILD_DIRECTORY.md",
+        "kind": "relative",
+        "line": 20
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "PROJECT_BUILD_DIRECTORY.agent.json",
+        "kind": "relative",
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "`docs/Resources.md`",
         "target": "Resources.md",
         "kind": "relative",
-        "line": 22
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Resources.agent.json",
         "kind": "relative",
-        "line": 22
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "`docs/StaticNativeAot.md`",
         "target": "StaticNativeAot.md",
         "kind": "relative",
-        "line": 23
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "StaticNativeAot.agent.json",
         "kind": "relative",
-        "line": 23
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/Usage.md`",
         "target": "Usage.md",
         "kind": "relative",
-        "line": 24
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Usage.agent.json",
         "kind": "relative",
-        "line": 24
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`docs/Verification.md`",
         "target": "Verification.md",
         "kind": "relative",
-        "line": 25
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "Verification.agent.json",
         "kind": "relative",
-        "line": 25
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsBuildAndRun.md`",
         "target": "WindowsBuildAndRun.md",
         "kind": "relative",
-        "line": 26
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsBuildAndRun.agent.json",
         "kind": "relative",
-        "line": 26
+        "line": 25
       },
       {
         "block_id": "b000008",
         "label": "`docs/WindowsLibraryClassification.md`",
         "target": "WindowsLibraryClassification.md",
         "kind": "relative",
-        "line": 27
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "WindowsLibraryClassification.agent.json",
         "kind": "relative",
-        "line": 27
+        "line": 26
       },
       {
         "block_id": "b000008",
         "label": "`docs/congregation-native.md`",
         "target": "congregation-native.md",
         "kind": "relative",
-        "line": 28
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "congregation-native.agent.json",
         "kind": "relative",
-        "line": 28
+        "line": 27
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 29
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 29
+        "line": 28
       },
       {
         "block_id": "b000008",
         "label": "`docs/independent-sdk-plan.md`",
         "target": "independent-sdk-plan.md",
         "kind": "relative",
-        "line": 30
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "independent-sdk-plan.agent.json",
         "kind": "relative",
-        "line": 30
+        "line": 29
       },
       {
         "block_id": "b000008",
         "label": "`docs/native-kit.md`",
         "target": "native-kit.md",
         "kind": "relative",
-        "line": 31
+        "line": 30
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "native-kit.agent.json",
         "kind": "relative",
-        "line": 31
+        "line": 30
       },
       {
         "block_id": "b000008",
         "label": "`example/README.md`",
         "target": "../example/README.md",
         "kind": "relative",
-        "line": 32
+        "line": 31
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/example/README.agent.json",
         "kind": "relative",
-        "line": 32
+        "line": 31
       },
       {
         "block_id": "b000008",
         "label": "`examples/EmbeddedHello/README.md`",
         "target": "../examples/EmbeddedHello/README.md",
         "kind": "relative",
-        "line": 33
+        "line": 32
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/examples/EmbeddedHello/README.agent.json",
         "kind": "relative",
-        "line": 33
+        "line": 32
       },
       {
         "block_id": "b000008",
         "label": "`examples/FPGAHello/README.md`",
         "target": "../examples/FPGAHello/README.md",
         "kind": "relative",
-        "line": 34
+        "line": 33
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/examples/FPGAHello/README.agent.json",
         "kind": "relative",
-        "line": 34
+        "line": 33
       },
       {
         "block_id": "b000008",
         "label": "`examples/HLSHello/README.md`",
         "target": "../examples/HLSHello/README.md",
         "kind": "relative",
-        "line": 35
+        "line": 34
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/examples/HLSHello/README.agent.json",
         "kind": "relative",
-        "line": 35
+        "line": 34
       },
       {
         "block_id": "b000008",
         "label": "`examples/Hello/README.md`",
         "target": "../examples/Hello/README.md",
         "kind": "relative",
-        "line": 36
+        "line": 35
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/examples/Hello/README.agent.json",
         "kind": "relative",
-        "line": 36
+        "line": 35
       },
       {
         "block_id": "b000008",
         "label": "`examples/HelloResources/README.md`",
         "target": "../examples/HelloResources/README.md",
         "kind": "relative",
-        "line": 37
+        "line": 36
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "mirrors/examples/HelloResources/README.agent.json",
         "kind": "relative",
-        "line": 37
+        "line": 36
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000008",
-        "columns": [
-          "Document",
-          "Agent JSON"
-        ],
-        "rows": [
-          [
-            "[`AGENT.md`](../AGENT.md)",
-            "[JSON](entrypoints/AGENT.agent.json)"
-          ],
-          [
-            "[`README.md`](../README.md)",
-            "[JSON](entrypoints/README.agent.json)"
-          ],
-          [
-            "[`docs/Architecture.md`](Architecture.md)",
-            "[JSON](Architecture.agent.json)"
-          ],
-          [
-            "[`docs/BuildLayout.md`](BuildLayout.md)",
-            "[JSON](BuildLayout.agent.json)"
-          ],
-          [
-            "[`docs/CPythonAot.md`](CPythonAot.md)",
-            "[JSON](CPythonAot.agent.json)"
-          ],
-          [
-            "[`docs/DynamicAppPackaging.md`](DynamicAppPackaging.md)",
-            "[JSON](DynamicAppPackaging.agent.json)"
-          ],
-          [
-            "[`docs/DynamicLinking.md`](DynamicLinking.md)",
-            "[JSON](DynamicLinking.agent.json)"
-          ],
-          [
-            "[`docs/EmbeddedTargets.md`](EmbeddedTargets.md)",
-            "[JSON](EmbeddedTargets.agent.json)"
-          ],
-          [
-            "[`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md)",
-            "[JSON](FILE_PROVIDER.agent.json)"
-          ],
-          [
-            "[`docs/HLS.md`](HLS.md)",
-            "[JSON](HLS.agent.json)"
-          ],
-          [
-            "[`docs/License.md`](License.md)",
-            "[JSON](License.agent.json)"
-          ],
-          [
-            "[`docs/MobileWebPackaging.md`](MobileWebPackaging.md)",
-            "[JSON](MobileWebPackaging.agent.json)"
-          ],
-          [
-            "[`docs/Resources.md`](Resources.md)",
-            "[JSON](Resources.agent.json)"
-          ],
-          [
-            "[`docs/StaticNativeAot.md`](StaticNativeAot.md)",
-            "[JSON](StaticNativeAot.agent.json)"
-          ],
-          [
-            "[`docs/Usage.md`](Usage.md)",
-            "[JSON](Usage.agent.json)"
-          ],
-          [
-            "[`docs/Verification.md`](Verification.md)",
-            "[JSON](Verification.agent.json)"
-          ],
-          [
-            "[`docs/WindowsBuildAndRun.md`](WindowsBuildAndRun.md)",
-            "[JSON](WindowsBuildAndRun.agent.json)"
-          ],
-          [
-            "[`docs/WindowsLibraryClassification.md`](WindowsLibraryClassification.md)",
-            "[JSON](WindowsLibraryClassification.agent.json)"
-          ],
-          [
-            "[`docs/congregation-native.md`](congregation-native.md)",
-            "[JSON](congregation-native.agent.json)"
-          ],
-          [
-            "[`docs/documentation-structure.md`](documentation-structure.md)",
-            "[JSON](documentation-structure.agent.json)"
-          ],
-          [
-            "[`docs/independent-sdk-plan.md`](independent-sdk-plan.md)",
-            "[JSON](independent-sdk-plan.agent.json)"
-          ],
-          [
-            "[`docs/native-kit.md`](native-kit.md)",
-            "[JSON](native-kit.agent.json)"
-          ],
-          [
-            "[`example/README.md`](../example/README.md)",
-            "[JSON](mirrors/example/README.agent.json)"
-          ],
-          [
-            "[`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md)",
-            "[JSON](mirrors/examples/EmbeddedHello/README.agent.json)"
-          ],
-          [
-            "[`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md)",
-            "[JSON](mirrors/examples/FPGAHello/README.agent.json)"
-          ],
-          [
-            "[`examples/HLSHello/README.md`](../examples/HLSHello/README.md)",
-            "[JSON](mirrors/examples/HLSHello/README.agent.json)"
-          ],
-          [
-            "[`examples/Hello/README.md`](../examples/Hello/README.md)",
-            "[JSON](mirrors/examples/Hello/README.agent.json)"
-          ],
-          [
-            "[`examples/HelloResources/README.md`](../examples/HelloResources/README.md)",
-            "[JSON](mirrors/examples/HelloResources/README.agent.json)"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

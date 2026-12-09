@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/HLS.md",
-    "sha256": "f2bb218b4758f4902dc7f8458eec842d63aa33f73c52a578872fe29f2c4f3cf0",
-    "bytes": 7598,
-    "line_count": 76,
+    "sha256": "7afd8fa0d10c7f10d35c3c82aea9e51e15844b94a6e16cd65cc8b7fdd14c46b6",
+    "bytes": 7955,
+    "line_count": 78,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -200,11 +200,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000025",
       "kind": "paragraph",
       "start_line": 28,
       "end_line": 28,
-      "raw": "산출물은 모듈 `.sv`, `hls.json`, `dataflow.json`, `frontend.ast.json`, `frontend.log`이다. 소프트웨어 실행 파일이나 VM 바이트코드를 회로 산출물로 대체하지 않는다. `hls.json`에는 입력 폭·배열 길이·반환 폭·펼침 수·노드 수와 인터페이스 지연을 기록한다. `requestedClockPeriodPs`는 요청 조건이며 실제 달성 주파수는 구현 도구의 타이밍 보고서에서 확인한다.\n"
+      "raw": "Windows RPC 헤더가 `interface` 매크로를 정의한 상태에서도 HLS 헤더를 포함할 수 있으며, 기존 매크로 정의는 포함 후 복원된다. 이 매크로가 활성화된 호출자는 `hls_interface(request)`와 `hls_interface(report)`로 같은 필드에 접근한다. 기존 `interface` 필드와 데이터 배치는 유지된다.\n",
+      "id": "b000025"
     },
     {
       "id": "b000026",
@@ -215,12 +215,10 @@
     },
     {
       "id": "b000027",
-      "kind": "heading",
+      "kind": "paragraph",
       "start_line": 30,
       "end_line": 30,
-      "raw": "## FPGA 빌드 연결\n",
-      "level": 2,
-      "title": "FPGA 빌드 연결"
+      "raw": "산출물은 모듈 `.sv`, `hls.json`, `dataflow.json`, `frontend.ast.json`, `frontend.log`이다. 소프트웨어 실행 파일이나 VM 바이트코드를 회로 산출물로 대체하지 않는다. `hls.json`에는 입력 폭·배열 길이·반환 폭·펼침 수·노드 수와 인터페이스 지연을 기록한다. `requestedClockPeriodPs`는 요청 조건이며 실제 달성 주파수는 구현 도구의 타이밍 보고서에서 확인한다.\n"
     },
     {
       "id": "b000028",
@@ -231,10 +229,12 @@
     },
     {
       "id": "b000029",
-      "kind": "paragraph",
+      "kind": "heading",
       "start_line": 32,
       "end_line": 32,
-      "raw": "기존 매니페스트의 kit에 다음 설정을 사용한다.\n"
+      "raw": "## FPGA 빌드 연결\n",
+      "level": 2,
+      "title": "FPGA 빌드 연결"
     },
     {
       "id": "b000030",
@@ -245,27 +245,27 @@
     },
     {
       "id": "b000031",
-      "kind": "fenced_code",
+      "kind": "paragraph",
       "start_line": 34,
-      "end_line": 55,
-      "raw": "```json\n{\n  \"id\": \"crc-ice40\",\n  \"platform\": \"fpga\",\n  \"target\": {\n    \"profile\": \"fpga-hls\",\n    \"part\": \"hx1k\",\n    \"family\": \"tq144\",\n    \"top\": \"hls_board\",\n    \"sources\": [\"board.v\"],\n    \"constraints\": [\"ice40.pcf\"],\n    \"hls\": {\n      \"source\": \"crc8.cpp\",\n      \"entry\": \"crc8\",\n      \"module\": \"crc_kernel\",\n      \"compiler\": \"clang++\",\n      \"implementation\": \"ice40\",\n      \"clockPeriodPs\": 83333\n    }\n  }\n}\n```\n",
-      "language": "json",
-      "code": "{\n  \"id\": \"crc-ice40\",\n  \"platform\": \"fpga\",\n  \"target\": {\n    \"profile\": \"fpga-hls\",\n    \"part\": \"hx1k\",\n    \"family\": \"tq144\",\n    \"top\": \"hls_board\",\n    \"sources\": [\"board.v\"],\n    \"constraints\": [\"ice40.pcf\"],\n    \"hls\": {\n      \"source\": \"crc8.cpp\",\n      \"entry\": \"crc8\",\n      \"module\": \"crc_kernel\",\n      \"compiler\": \"clang++\",\n      \"implementation\": \"ice40\",\n      \"clockPeriodPs\": 83333\n    }\n  }\n}\n",
-      "closed": true
+      "end_line": 34,
+      "raw": "기존 매니페스트의 kit에 다음 설정을 사용한다.\n"
     },
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 56,
-      "end_line": 56,
+      "start_line": 35,
+      "end_line": 35,
       "raw": "\n"
     },
     {
       "id": "b000033",
-      "kind": "paragraph",
-      "start_line": 57,
+      "kind": "fenced_code",
+      "start_line": 36,
       "end_line": 57,
-      "raw": "`implementation`은 `rtl`, `ice40`, `vivado`, `quartus`이다. RTL 구성은 Yosys로 계층·프로세스·연결을 검사하고 netlist도 생성한다. 이 산출물은 `synthesized-rtl`이며 장치 프로그래밍 요청을 거절한다. 물리 구성은 생성된 커널과 선택적 RTL 보드 래퍼를 함께 구현하고 기존 비트스트림 검증을 거친다. iCE40에는 실제 요청 주파수를 전달하며 Vivado·Quartus에는 클록 제약을 생성한다. 래퍼의 클록 이름은 `clockPort`로 선택하며 기본값은 `clk`이다.\n"
+      "raw": "```json\n{\n  \"id\": \"crc-ice40\",\n  \"platform\": \"fpga\",\n  \"target\": {\n    \"profile\": \"fpga-hls\",\n    \"part\": \"hx1k\",\n    \"family\": \"tq144\",\n    \"top\": \"hls_board\",\n    \"sources\": [\"board.v\"],\n    \"constraints\": [\"ice40.pcf\"],\n    \"hls\": {\n      \"source\": \"crc8.cpp\",\n      \"entry\": \"crc8\",\n      \"module\": \"crc_kernel\",\n      \"compiler\": \"clang++\",\n      \"implementation\": \"ice40\",\n      \"clockPeriodPs\": 83333\n    }\n  }\n}\n```\n",
+      "language": "json",
+      "code": "{\n  \"id\": \"crc-ice40\",\n  \"platform\": \"fpga\",\n  \"target\": {\n    \"profile\": \"fpga-hls\",\n    \"part\": \"hx1k\",\n    \"family\": \"tq144\",\n    \"top\": \"hls_board\",\n    \"sources\": [\"board.v\"],\n    \"constraints\": [\"ice40.pcf\"],\n    \"hls\": {\n      \"source\": \"crc8.cpp\",\n      \"entry\": \"crc8\",\n      \"module\": \"crc_kernel\",\n      \"compiler\": \"clang++\",\n      \"implementation\": \"ice40\",\n      \"clockPeriodPs\": 83333\n    }\n  }\n}\n",
+      "closed": true
     },
     {
       "id": "b000034",
@@ -279,7 +279,7 @@
       "kind": "paragraph",
       "start_line": 59,
       "end_line": 59,
-      "raw": "HLS는 `synthesize` 단계로 기록한다. 여기서 실패하면 RTL 구현·검증·프로그래밍으로 넘어가지 않는다. 입력·타입 분석, 회로 생성, 공급자 FPGA 구현은 별도의 변경 경계이다. Vitis·SmartHLS 등 기존 외부 상용 프로파일은 각 공급자의 언어·인터페이스·스케줄링 계약을 사용하며 자체 C++23 합성의 지원 범위와 구분한다.\n"
+      "raw": "`implementation`은 `rtl`, `ice40`, `vivado`, `quartus`이다. RTL 구성은 Yosys로 계층·프로세스·연결을 검사하고 netlist도 생성한다. 이 산출물은 `synthesized-rtl`이며 장치 프로그래밍 요청을 거절한다. 물리 구성은 생성된 커널과 선택적 RTL 보드 래퍼를 함께 구현하고 기존 비트스트림 검증을 거친다. iCE40에는 실제 요청 주파수를 전달하며 Vivado·Quartus에는 클록 제약을 생성한다. 래퍼의 클록 이름은 `clockPort`로 선택하며 기본값은 `clk`이다.\n"
     },
     {
       "id": "b000036",
@@ -290,12 +290,10 @@
     },
     {
       "id": "b000037",
-      "kind": "heading",
+      "kind": "paragraph",
       "start_line": 61,
       "end_line": 61,
-      "raw": "## 검증\n",
-      "level": 2,
-      "title": "검증"
+      "raw": "HLS는 `synthesize` 단계로 기록한다. 여기서 실패하면 RTL 구현·검증·프로그래밍으로 넘어가지 않는다. 입력·타입 분석, 회로 생성, 공급자 FPGA 구현은 별도의 변경 경계이다. Vitis·SmartHLS 등 기존 외부 상용 프로파일은 각 공급자의 언어·인터페이스·스케줄링 계약을 사용하며 자체 C++23 합성의 지원 범위와 구분한다.\n"
     },
     {
       "id": "b000038",
@@ -306,10 +304,12 @@
     },
     {
       "id": "b000039",
-      "kind": "paragraph",
+      "kind": "heading",
       "start_line": 63,
       "end_line": 63,
-      "raw": "`tests/hls`는 공개 API, 7개 정수 커널, 미지원 구문·분석 예산·취소, 매니페스트 왕복, 합성 실패 전파를 검사한다. Yosys·Verilator가 설정되면 `iiSDKBuilder.hls_equivalence`가 실제 C++ 원본과 생성 RTL을 대조한다. CRC-8의 65,536개 입력 조합 및 추가 난수 입력을 포함한 75,536개 거래에 대해 7개 커널을 비교하고, ready/valid 대기·데이터 유지·리셋을 확인한다. 이 검사는 `hls-execution` 라벨을 가지며 GUI를 열지 않는다.\n"
+      "raw": "## 검증\n",
+      "level": 2,
+      "title": "검증"
     },
     {
       "id": "b000040",
@@ -323,7 +323,7 @@
       "kind": "paragraph",
       "start_line": 65,
       "end_line": 65,
-      "raw": "빌드 테스트에는 Clang이 필요하다. 전체 회로 대조 검사는 `IISDK_HLS_YOSYS`, `IISDK_HLS_VERILATOR` 경로를 설정하여 활성화한다. 물리 장치 업로드와 상용 Vivado·Quartus 실기 검증은 별도의 공급자 도구·장치가 필요하며 합성·시뮬레이션 결과와 혼동하지 않는다.\n"
+      "raw": "`tests/hls`는 공개 API, 7개 정수 커널, 미지원 구문·분석 예산·취소, 매니페스트 왕복, 합성 실패 전파를 검사한다. Yosys·Verilator가 설정되면 `iiSDKBuilder.hls_equivalence`가 실제 C++ 원본과 생성 RTL을 대조한다. CRC-8의 65,536개 입력 조합 및 추가 난수 입력을 포함한 75,536개 거래에 대해 7개 커널을 비교하고, ready/valid 대기·데이터 유지·리셋을 확인한다. 이 검사는 `hls-execution` 라벨을 가지며 GUI를 열지 않는다.\n"
     },
     {
       "id": "b000042",
@@ -336,35 +336,49 @@
       "id": "b000043",
       "kind": "paragraph",
       "start_line": 67,
-      "end_line": 68,
-      "raw": "Windows의 비동기 미지원 파이프에서는 HLS 프런트엔드가 Builder 공통 정책으로\n20ms 준비 확인을 명시적으로 요청한다. 다른 호스트는 네이티브 완료 대기를 사용한다.\n"
+      "end_line": 67,
+      "raw": "빌드 테스트에는 Clang이 필요하다. 전체 회로 대조 검사는 `IISDK_HLS_YOSYS`, `IISDK_HLS_VERILATOR` 경로를 설정하여 활성화한다. 물리 장치 업로드와 상용 Vivado·Quartus 실기 검증은 별도의 공급자 도구·장치가 필요하며 합성·시뮬레이션 결과와 혼동하지 않는다.\n"
     },
     {
       "id": "b000044",
       "kind": "blank",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 68,
+      "end_line": 68,
       "raw": "\n"
     },
     {
       "id": "b000045",
       "kind": "paragraph",
-      "start_line": 70,
-      "end_line": 74,
-      "raw": "Windows에서 테스트를 포함하여 구성할 때 `clang++`는 `PATH` 또는\n`LLVM_ROOT/bin`, `ProgramFiles/LLVM/bin`, Visual Studio의 `VCINSTALLDIR` 아래\nLLVM 도구 디렉터리에서 찾는다. `-DIISDK_HLS_CLANG=<절대 경로>`로 선택을\n직접 지정할 수도 있다. 이 경로 탐색은 Clang의 설치나 HLS 합성 성공을\n의미하지 않으며, HLS 테스트의 조건을 건너뛰지 않는다.\n"
+      "start_line": 69,
+      "end_line": 70,
+      "raw": "Windows의 비동기 미지원 파이프에서는 HLS 프런트엔드가 Builder 공통 정책으로\n20ms 준비 확인을 명시적으로 요청한다. 다른 호스트는 네이티브 완료 대기를 사용한다.\n"
     },
     {
       "id": "b000046",
       "kind": "blank",
-      "start_line": 75,
-      "end_line": 75,
+      "start_line": 71,
+      "end_line": 71,
       "raw": "\n"
     },
     {
       "id": "b000047",
       "kind": "paragraph",
-      "start_line": 76,
+      "start_line": 72,
       "end_line": 76,
+      "raw": "Windows에서 테스트를 포함하여 구성할 때 `clang++`는 `PATH` 또는\n`LLVM_ROOT/bin`, `ProgramFiles/LLVM/bin`, Visual Studio의 `VCINSTALLDIR` 아래\nLLVM 도구 디렉터리에서 찾는다. `-DIISDK_HLS_CLANG=<절대 경로>`로 선택을\n직접 지정할 수도 있다. 이 경로 탐색은 Clang의 설치나 HLS 합성 성공을\n의미하지 않으며, HLS 테스트의 조건을 건너뛰지 않는다.\n"
+    },
+    {
+      "id": "b000048",
+      "kind": "blank",
+      "start_line": 77,
+      "end_line": 77,
+      "raw": "\n"
+    },
+    {
+      "id": "b000049",
+      "kind": "paragraph",
+      "start_line": 78,
+      "end_line": 78,
       "raw": "C++17 이후의 복합 대입은 우변을 먼저 평가한 뒤 좌변을 읽는다. `compound_constant`의 `x += ++x` 회귀 검사는 이 순서를 상수 데이터 흐름에서 확인하며, 동일한 구문을 포함한 커널을 실제 RTL과 C++ 기준 프로그램으로도 대조한다. 부분 초기화 배열의 명시 값과 나머지 원소의 0 채우기도 대조 대상이다.\n"
     }
   ],
@@ -394,28 +408,42 @@
       "start_line": 19
     },
     {
-      "block_id": "b000027",
+      "block_id": "b000029",
       "parent_id": "b000001",
       "level": 2,
       "title": "FPGA 빌드 연결",
       "anchor": "fpga-빌드-연결",
-      "start_line": 30
+      "start_line": 32
     },
     {
-      "block_id": "b000037",
+      "block_id": "b000039",
       "parent_id": "b000001",
       "level": 2,
       "title": "검증",
       "anchor": "검증",
-      "start_line": 61
+      "start_line": 63
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "입출력은 ready/valid 또는 조합 논리 인터페이스를 사용한다. ready/valid 구성은 출력 레지스터 한 단계와 역압을 제공한다. 이는 임의의 연산 지연을 여러 단계로 자동 분할하는 최적화와 구분한다. 실제 클록 충족과 자원 사용은 이어지는 FPGA 구현 도구로 검증한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
         "block_id": "b000013",
         "line": 13,
         "text": "소스의 top 함수는 정수 또는 bool을 반환한다. 입력은 정수·bool과 `const uint16_t (&items)[4]` 같은 고정 크기 읽기 전용 배열 참조이다. 지역 배열은 초기화 목록과 상수 인덱스 쓰기를 사용한다. 일반 포인터나 길이가 사라진 배열 매개변수는 허용하지 않는다. 지역 변수는 초기화해야 하며 mutable 전역·static 지역 상태는 거절한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000015",
+        "line": 15,
+        "text": "자료형은 Clang의 고정 LP64 데이터 모델로 해석한다. `stdint.h`의 고정 폭 정수 사용을 권장한다. 정수 승격, 부호 확장, 잘라내기와 bool 변환을 데이터 흐름에 보존한다. signed 덧셈·뺄셈·곱셈은 `-fwrapv`와 같은 래핑 계약을 사용하며, C++ 기준 프로그램도 동일한 옵션으로 검증한다. signed 오른쪽 시프트는 산술 시프트이다. 시프트 수는 상수이며 피연산자 폭보다 작아야 한다. 나눗셈은 0이 아닌 상수 분모를 사용한다. 배열 범위 초과 등 C++에서 정의되지 않은 입력은 유효 입력 계약에 포함되지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -427,15 +455,15 @@
         "context": "paragraph"
       },
       {
-        "block_id": "b000025",
-        "line": 28,
+        "block_id": "b000027",
+        "line": 30,
         "text": "산출물은 모듈 `.sv`, `hls.json`, `dataflow.json`, `frontend.ast.json`, `frontend.log`이다. 소프트웨어 실행 파일이나 VM 바이트코드를 회로 산출물로 대체하지 않는다. `hls.json`에는 입력 폭·배열 길이·반환 폭·펼침 수·노드 수와 인터페이스 지연을 기록한다. `requestedClockPeriodPs`는 요청 조건이며 실제 달성 주파수는 구현 도구의 타이밍 보고서에서 확인한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000041",
-        "line": 65,
+        "block_id": "b000043",
+        "line": 67,
         "text": "빌드 테스트에는 Clang이 필요하다. 전체 회로 대조 검사는 `IISDK_HLS_YOSYS`, `IISDK_HLS_VERILATOR` 경로를 설정하여 활성화한다. 물리 장치 업로드와 상용 Vivado·Quartus 실기 검증은 별도의 공급자 도구·장치가 필요하며 합성·시뮬레이션 결과와 혼동하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"

@@ -5,8 +5,8 @@
 
 Markdown is the maintained human source. Agent JSON is a structured, source-traceable projection.
 
-- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)
-- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)
+- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)
+- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)
 - Document: [`docs/Architecture.md`](Architecture.md); Agent JSON: [JSON](Architecture.agent.json)
 - Document: [`docs/BuildLayout.md`](BuildLayout.md); Agent JSON: [JSON](BuildLayout.agent.json)
 - Document: [`docs/CPythonAot.md`](CPythonAot.md); Agent JSON: [JSON](CPythonAot.agent.json)
@@ -15,6 +15,7 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 - Document: [`docs/EmbeddedTargets.md`](EmbeddedTargets.md); Agent JSON: [JSON](EmbeddedTargets.agent.json)
 - Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)
 - Document: [`docs/HLS.md`](HLS.md); Agent JSON: [JSON](HLS.agent.json)
+- Document: [`docs/License.md`](License.md); Agent JSON: [JSON](License.agent.json)
 - Document: [`docs/MobileWebPackaging.md`](MobileWebPackaging.md); Agent JSON: [JSON](MobileWebPackaging.agent.json)
 - Document: [`docs/PROJECT_BUILD_DIRECTORY.md`](PROJECT_BUILD_DIRECTORY.md); Agent JSON: [JSON](PROJECT_BUILD_DIRECTORY.agent.json)
 - Document: [`docs/Resources.md`](Resources.md); Agent JSON: [JSON](Resources.agent.json)
@@ -27,10 +28,17 @@ Markdown is the maintained human source. Agent JSON is a structured, source-trac
 - Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)
 - Document: [`docs/independent-sdk-plan.md`](independent-sdk-plan.md); Agent JSON: [JSON](independent-sdk-plan.agent.json)
 - Document: [`docs/native-kit.md`](native-kit.md); Agent JSON: [JSON](native-kit.agent.json)
-- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](Mirrors/Example/README.agent.json)
-- Document: [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md); Agent JSON: [JSON](Mirrors/Examples/EmbeddedHello/README.agent.json)
-- Document: [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md); Agent JSON: [JSON](Mirrors/Examples/FPGAHello/README.agent.json)
-- Document: [`examples/HLSHello/README.md`](../examples/HLSHello/README.md); Agent JSON: [JSON](Mirrors/Examples/HLSHello/README.agent.json)
-- Document: [`examples/Hello/README.md`](../examples/Hello/README.md); Agent JSON: [JSON](Mirrors/Examples/Hello/README.agent.json)
-- Document: [`examples/HelloResources/README.md`](../examples/HelloResources/README.md); Agent JSON: [JSON](Mirrors/Examples/HelloResources/README.agent.json)
+- Document: [`example/README.md`](../example/README.md); Agent JSON: [JSON](mirrors/example/README.agent.json)
+- Document: [`examples/EmbeddedHello/README.md`](../examples/EmbeddedHello/README.md); Agent JSON: [JSON](mirrors/examples/EmbeddedHello/README.agent.json)
+- Document: [`examples/FPGAHello/README.md`](../examples/FPGAHello/README.md); Agent JSON: [JSON](mirrors/examples/FPGAHello/README.agent.json)
+- Document: [`examples/HLSHello/README.md`](../examples/HLSHello/README.md); Agent JSON: [JSON](mirrors/examples/HLSHello/README.agent.json)
+- Document: [`examples/Hello/README.md`](../examples/Hello/README.md); Agent JSON: [JSON](mirrors/examples/Hello/README.agent.json)
+- Document: [`examples/HelloResources/README.md`](../examples/HelloResources/README.md); Agent JSON: [JSON](mirrors/examples/HelloResources/README.agent.json)
 <!-- workspace-docs:document-map:end -->
+
+---
+수정: Codex (GPT-6) · 2026-12-09 23:30 KST · 모듈 라이선스 범위와 문서 연결 정리
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-09T23:30:00+09:00 | 모듈 라이선스 범위와 문서 연결 정리.

@@ -46,7 +46,8 @@ class BuilderAppTreeTests(unittest.TestCase):
                 "app": {"name": "Society", "source": str(source), "targets": ["Society"]},
                 "sdkRoot": str(core.parent), "buildRoot": str(build / "matrix"),
                 "kits": [{"id": "host", "platform": host}], "jobs": 2}))
-            cli = ROOT / "build" / ("iisdk-builder.exe" if os.name == "nt" else "iisdk-builder")
+            configured_cli = os.environ.get("IISDKBUILDER_TEST_CLI")
+            cli = Path(configured_cli) if configured_cli else ROOT / "build" / ("iisdk-builder.exe" if os.name == "nt" else "iisdk-builder")
             result = subprocess.run([str(cli), "build", "--manifest", str(manifest)],
                                     capture_output=True, text=True, timeout=240)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

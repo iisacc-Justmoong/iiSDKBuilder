@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "a7fd4d52e3d43d37be155601ddcb98f3c3330d6f2849ab2dff695f62c5f1eaf4",
-    "bytes": 9931,
-    "line_count": 165,
+    "sha256": "b33e16df5182b6a51252946686a79eb49bb89a062c274d1be3122f06a388e4f7",
+    "bytes": 11479,
+    "line_count": 195,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -77,95 +77,102 @@
       "id": "b000008",
       "kind": "blank",
       "start_line": 12,
-      "end_line": 13,
-      "raw": "\n\n"
+      "end_line": 12,
+      "raw": "\n"
     },
     {
       "id": "b000009",
+      "kind": "blank",
+      "start_line": 13,
+      "end_line": 13,
+      "raw": "\n"
+    },
+    {
+      "id": "b000010",
       "kind": "paragraph",
       "start_line": 14,
       "end_line": 22,
       "raw": "iiSDKBuilder is a Qt-free C++23 library and command-line tool that builds libraries\nor applications and their selected iiSDK dependencies through CMake for Windows, macOS, Linux,\nAndroid, iOS, and WebAssembly in one invocation. The current host tool uses iiSDKCore 0.20 or newer\nfor platform detection, parallel execution, and native\nprocesses. The host tool uses iiFileProvider Native for manifests, reports,\nand logs. Its resource compiler selects target assets, builds aligned/deduplicated\nCore packs and emits native C++ const data or external mapped packs. Target apps\nlink only Core for those resources. See [resource compilation](docs/Resources.md)\nand the common [HelloResources example](examples/HelloResources/README.md). See [build modes](docs/BuildModes.md).\n"
     },
     {
-      "id": "b000010",
+      "id": "b000011",
       "kind": "blank",
       "start_line": 23,
       "end_line": 23,
       "raw": "\n"
     },
     {
-      "id": "b000011",
+      "id": "b000012",
       "kind": "paragraph",
       "start_line": 24,
       "end_line": 26,
       "raw": "For a single library kit, `--project-build-directory` reuses the project's\nexisting `build/` while preserving its compatible CMake cache and installation\nprefix. See [the direct build contract](docs/PROJECT_BUILD_DIRECTORY.md).\n"
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 27,
       "end_line": 27,
       "raw": "\n"
     },
     {
-      "id": "b000013",
+      "id": "b000014",
       "kind": "paragraph",
       "start_line": 28,
       "end_line": 32,
       "raw": "SDK entries in a build manifest are independent selections. An SDK entry with\n`depends` is rejected, while an application can name multiple selected SDKs for\ncomposition. The builder no longer injects a Core package path into SDK projects.\nThis planning change does not yet remove the builder library's own Core and file\nprovider dependencies. See [the independent SDK planning contract](docs/independent-sdk-plan.md).\n"
     },
     {
-      "id": "b000014",
+      "id": "b000015",
       "kind": "blank",
       "start_line": 33,
       "end_line": 33,
       "raw": "\n"
     },
     {
-      "id": "b000015",
+      "id": "b000016",
       "kind": "paragraph",
       "start_line": 34,
       "end_line": 40,
       "raw": "Windows, macOS, Linux, Android and iOS targets compile to each platform's native\nCPU machine code and OS ABI. Target applications do not require iiSDKBuilder,\nNode, a JVM or a shared interpreter/VM runtime supplied by the builder. Pure\nC++ applications do not require Python; applications explicitly using CPython\nAOT supply the matching CPython runtime and standard library. iiSDKCore Runtime\nis a native C++ worker/task executor. Standard C/C++ runtime\nlibraries and native OS frameworks retain their normal role.\n"
     },
     {
-      "id": "b000016",
+      "id": "b000017",
       "kind": "blank",
       "start_line": 41,
       "end_line": 41,
       "raw": "\n"
     },
     {
-      "id": "b000017",
+      "id": "b000018",
       "kind": "paragraph",
       "start_line": 42,
       "end_line": 47,
       "raw": "WebAssembly is an explicit **web** target with `executionModel=webassembly`;\nit requires a WebAssembly engine and is not classified as an OS-native image.\nThe other five targets use `executionModel=native`. Successful application builds require\npost-link image/CPU inspection: PE without a CLR directory, Mach-O with the\ncorrect Apple deployment platform, or ELF with the requested CPU/Android ABI.\nScript/bytecode launchers cannot stand in for these native application artifacts.\n"
     },
     {
-      "id": "b000018",
+      "id": "b000019",
       "kind": "blank",
       "start_line": 48,
       "end_line": 48,
       "raw": "\n"
     },
     {
-      "id": "b000019",
+      "id": "b000020",
       "kind": "paragraph",
       "start_line": 49,
       "end_line": 50,
       "raw": "Build and test on a desktop host with CMake 3.31+, a C++23 compiler, Ninja and\nPython 3.9+ (Python is required by iiSDKCore's architecture check):\n"
     },
     {
-      "id": "b000020",
+      "id": "b000021",
       "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000021",
+      "id": "b000022",
       "kind": "fenced_code",
       "start_line": 52,
       "end_line": 58,
@@ -175,28 +182,28 @@
       "closed": true
     },
     {
-      "id": "b000022",
+      "id": "b000023",
       "kind": "blank",
       "start_line": 59,
       "end_line": 59,
       "raw": "\n"
     },
     {
-      "id": "b000023",
+      "id": "b000024",
       "kind": "paragraph",
       "start_line": 60,
       "end_line": 62,
       "raw": "An installed `iiSDKCore` package can be used instead by omitting the source\noption and setting `CMAKE_PREFIX_PATH` to its prefix. The builder runs on a\nWindows, macOS or Linux host; mobile and browser targets are build outputs.\n"
     },
     {
-      "id": "b000024",
+      "id": "b000025",
       "kind": "blank",
       "start_line": 63,
       "end_line": 63,
       "raw": "\n"
     },
     {
-      "id": "b000025",
+      "id": "b000026",
       "kind": "fenced_code",
       "start_line": 64,
       "end_line": 70,
@@ -206,70 +213,70 @@
       "closed": true
     },
     {
-      "id": "b000026",
+      "id": "b000027",
       "kind": "blank",
       "start_line": 71,
       "end_line": 71,
       "raw": "\n"
     },
     {
-      "id": "b000027",
+      "id": "b000028",
       "kind": "paragraph",
       "start_line": 72,
       "end_line": 86,
       "raw": "All six target platforms are requested by default. `--platform host` selects\nonly the current desktop platform; `--platform macos,ios,android,wasm` selects\nan explicit subset. Missing prerequisites are reported as `unavailable` and\nmake the matrix return a nonzero exit code. A partial matrix is never reported\nas complete. Automatic packaging covers desktop applications, Android APKs,\niOS app bundles and WebAssembly loaders with their linked SDK modules. Android\nand iOS results are unsigned and require the app's platform manifest, entry\npoint and distribution signing; see [mobile and web packaging](docs/MobileWebPackaging.md).\nSet `IISDKBUILDER_PACKAGE=OFF` in a kit or app cache for an\nexplicit compile-only result. `doctor` only checks initial\nprerequisites; successful configuration, compilation, packaging, native\nexecution, and device/browser execution are separate evidence.\nFor a strictly OS-native matrix, select\n`--platform windows,macos,linux,android,ios`. WASM remains available separately\nto preserve the original six-target build request.\n"
     },
     {
-      "id": "b000028",
+      "id": "b000029",
       "kind": "blank",
       "start_line": 87,
       "end_line": 87,
       "raw": "\n"
     },
     {
-      "id": "b000029",
+      "id": "b000030",
       "kind": "paragraph",
       "start_line": 88,
       "end_line": 90,
       "raw": "See [the manifest and CLI contract](docs/Usage.md),\n[architecture and platform requirements](docs/Architecture.md), and\n[verification boundaries](docs/Verification.md).\n"
     },
     {
-      "id": "b000030",
+      "id": "b000031",
       "kind": "blank",
       "start_line": 91,
       "end_line": 91,
       "raw": "\n"
     },
     {
-      "id": "b000031",
+      "id": "b000032",
       "kind": "paragraph",
       "start_line": 92,
       "end_line": 95,
       "raw": "The [Hello World example](examples/Hello/README.md) is a minimal Core-only\napplication built through the Builder CLI. It dispatches a Core event-loop task,\nthen prints `Hello, World!` through Core. Builder's internal file/log dependency\ndoes not become an application link dependency.\n"
     },
     {
-      "id": "b000032",
+      "id": "b000033",
       "kind": "blank",
       "start_line": 96,
       "end_line": 96,
       "raw": "\n"
     },
     {
-      "id": "b000033",
+      "id": "b000034",
       "kind": "paragraph",
       "start_line": 97,
       "end_line": 100,
       "raw": "The native file-provider dependency is scoped to Builder and its direct test\nconsumers. It is not inherited by a source-built iiSDKCore. The\n`iiSDKBuilder.core_foundation` regression checks the actual Core target\ndependency manifest when `IISDKBUILDER_CORE_SOURCE_DIR` is enabled.\n"
     },
     {
-      "id": "b000034",
+      "id": "b000035",
       "kind": "blank",
       "start_line": 101,
       "end_line": 101,
       "raw": "\n"
     },
     {
-      "id": "b000035",
+      "id": "b000036",
       "kind": "heading",
       "start_line": 102,
       "end_line": 102,
@@ -278,42 +285,42 @@
       "title": "Embedded and commercial AOT targets"
     },
     {
-      "id": "b000036",
+      "id": "b000037",
       "kind": "blank",
       "start_line": 103,
       "end_line": 103,
       "raw": "\n"
     },
     {
-      "id": "b000037",
+      "id": "b000038",
       "kind": "paragraph",
       "start_line": 104,
       "end_line": 104,
       "raw": "The `automotive`, `arduino`, and `fpga` target domains add vendor/BSP profiles, native MCU images, FPGA configuration flows, explicit deployment, and finite device/emulator runners. `iisdk-builder targets` lists the catalog. Existing six-kit defaults remain unchanged; embedded targets require an explicit board/toolchain manifest. Core Embedded supplies bounded allocation-free C++23 callbacks and timers without an OS. FPGA configuration, FPGA CPU programs and native RTL simulation are reported separately. Commercial toolchains/licenses and physical boards remain required for their own compilation and execution evidence.\n"
     },
     {
-      "id": "b000038",
+      "id": "b000039",
       "kind": "blank",
       "start_line": 105,
       "end_line": 105,
       "raw": "\n"
     },
     {
-      "id": "b000039",
+      "id": "b000040",
       "kind": "paragraph",
       "start_line": 106,
       "end_line": 106,
       "raw": "See [embedded targets](docs/EmbeddedTargets.md), [EmbeddedHello](examples/EmbeddedHello/README.md), and [FPGAHello](examples/FPGAHello/README.md).\n"
     },
     {
-      "id": "b000040",
+      "id": "b000041",
       "kind": "blank",
       "start_line": 107,
       "end_line": 107,
       "raw": "\n"
     },
     {
-      "id": "b000041",
+      "id": "b000042",
       "kind": "heading",
       "start_line": 108,
       "end_line": 108,
@@ -322,28 +329,28 @@
       "title": "CPython script AOT"
     },
     {
-      "id": "b000042",
+      "id": "b000043",
       "kind": "blank",
       "start_line": 109,
       "end_line": 109,
       "raw": "\n"
     },
     {
-      "id": "b000043",
+      "id": "b000044",
       "kind": "paragraph",
       "start_line": 110,
       "end_line": 113,
       "raw": "The optional CPython AOT helper compiles selected Python modules to native\nextensions for the Core CPython host and can stage their native dependencies.\nThe first backend is Apache-2.0 Nuitka 2.8.9 with a matching CPython ABI.\nSee [CPython AOT](docs/CPythonAot.md) for integration and target limitations.\n"
     },
     {
-      "id": "b000044",
+      "id": "b000045",
       "kind": "blank",
       "start_line": 114,
       "end_line": 114,
       "raw": "\n"
     },
     {
-      "id": "b000045",
+      "id": "b000046",
       "kind": "heading",
       "start_line": 115,
       "end_line": 115,
@@ -352,28 +359,28 @@
       "title": "App-specific native source compilation"
     },
     {
-      "id": "b000046",
+      "id": "b000047",
       "kind": "blank",
       "start_line": 116,
       "end_line": 116,
       "raw": "\n"
     },
     {
-      "id": "b000047",
+      "id": "b000048",
       "kind": "paragraph",
       "start_line": 117,
       "end_line": 130,
       "raw": "By default the Builder requests shared SDK libraries and creates a private,\nrelocatable package containing the linked SDK runtime dependencies. The build\nreport identifies packaged paths and signing status. Explicitly\nselected static AOT instead discovers native plugin entry points and supported\nPython source in an application's source tree and compiles them into a private\nstatic Core. Set `IISDKBUILDER_STATIC_NATIVE_AOT=ON` in the app manifest cache\nto opt in. See [dynamic app packaging](docs/DynamicAppPackaging.md) for system\nlibraries, plugins, platform-specific gaps, signing and granularity limitations.\nThe static-mode Python compiler supports a deliberately small,\nbounded integer expression subset; unsupported code fails without an interpreter\nfallback. It does not convert arbitrary Python, GPU shaders, or undeclared dynamic\ndependencies. See [static native AOT](docs/StaticNativeAot.md). A Python client\nfor the native Builder CLI is installed under `share/iiSDKBuilder/python`; target\napplications do not need that client or Python to run.\n"
     },
     {
-      "id": "b000048",
+      "id": "b000049",
       "kind": "blank",
       "start_line": 131,
       "end_line": 131,
       "raw": "\n"
     },
     {
-      "id": "b000049",
+      "id": "b000050",
       "kind": "heading",
       "start_line": 132,
       "end_line": 132,
@@ -382,42 +389,42 @@
       "title": "License"
     },
     {
-      "id": "b000050",
+      "id": "b000051",
       "kind": "blank",
       "start_line": 133,
       "end_line": 133,
       "raw": "\n"
     },
     {
-      "id": "b000051",
+      "id": "b000052",
       "kind": "paragraph",
       "start_line": 134,
       "end_line": 134,
       "raw": "SPDX-License-Identifier: Apache-2.0\n"
     },
     {
-      "id": "b000052",
+      "id": "b000053",
       "kind": "blank",
       "start_line": 135,
       "end_line": 135,
       "raw": "\n"
     },
     {
-      "id": "b000053",
+      "id": "b000054",
       "kind": "paragraph",
       "start_line": 136,
       "end_line": 138,
       "raw": "The original code and documentation in this repository are licensed under the\n[Apache License 2.0](LICENSE). Third-party code, libraries, fonts, tools, and model\nweights retain their respective licenses.\n"
     },
     {
-      "id": "b000054",
+      "id": "b000055",
       "kind": "blank",
       "start_line": 139,
       "end_line": 139,
       "raw": "\n"
     },
     {
-      "id": "b000055",
+      "id": "b000056",
       "kind": "heading",
       "start_line": 140,
       "end_line": 140,
@@ -426,42 +433,42 @@
       "title": "Source header layout"
     },
     {
-      "id": "b000056",
+      "id": "b000057",
       "kind": "blank",
       "start_line": 141,
       "end_line": 141,
       "raw": "\n"
     },
     {
-      "id": "b000057",
+      "id": "b000058",
       "kind": "paragraph",
       "start_line": 142,
       "end_line": 146,
       "raw": "Public headers and implementations live together in `src/iiSDKBuilder/`.\nThere is no separate authored `include/` tree. Existing public `#include` names\nand exported CMake targets are unchanged; installation still places only public\nheaders in the package include directory. Generated export headers belong to\n`build/`, not to the authored source tree.\n"
     },
     {
-      "id": "b000058",
+      "id": "b000059",
       "kind": "blank",
       "start_line": 147,
       "end_line": 147,
       "raw": "\n"
     },
     {
-      "id": "b000059",
+      "id": "b000060",
       "kind": "paragraph",
       "start_line": 148,
       "end_line": 150,
       "raw": "Validate this layout from the SDK workspace with\n`python3 -B tests/test_source_header_layout.py`. Reconfigure, build, run CTest,\nand verify a staged installed consumer after changing source/header paths.\n"
     },
     {
-      "id": "b000060",
+      "id": "b000061",
       "kind": "blank",
       "start_line": 151,
       "end_line": 151,
       "raw": "\n"
     },
     {
-      "id": "b000061",
+      "id": "b000062",
       "kind": "heading",
       "start_line": 152,
       "end_line": 152,
@@ -470,68 +477,129 @@
       "title": "Native C++ high-level synthesis"
     },
     {
-      "id": "b000062",
+      "id": "b000063",
       "kind": "blank",
       "start_line": 153,
       "end_line": 153,
       "raw": "\n"
     },
     {
-      "id": "b000063",
+      "id": "b000064",
       "kind": "paragraph",
       "start_line": 154,
       "end_line": 154,
       "raw": "`iisdk-builder hls` and `synthesize_hls()` compile a bounded C++23 integer kernel into synthesizable SystemVerilog. The native path uses Clang semantic analysis, typed dataflow, constant folding, common-subexpression reuse and static loop unrolling. Ready/valid backpressure or a combinational interface is emitted without a software runtime on the FPGA. The `fpga-hls` profile connects the generated RTL to Yosys verification or iCE40, Vivado and Quartus implementation. See [HLS](docs/HLS.md) and [HLSHello](examples/HLSHello/README.md) for the exact supported subset and reproducible validation.\n"
     },
     {
-      "id": "b000064",
+      "id": "b000065",
       "kind": "blank",
       "start_line": 155,
       "end_line": 155,
       "raw": "\n"
     },
     {
-      "id": "b000065",
+      "id": "b000066",
       "kind": "paragraph",
       "start_line": 156,
       "end_line": 156,
       "raw": "Each test that generates files uses a unique temporary workspace below `resources/.state/`; it is removed after the test, including failure. Compiler output remains in `build/`. See [build layout](docs/BuildLayout.md).\n"
     },
     {
-      "id": "b000066",
+      "id": "b000067",
       "kind": "blank",
       "start_line": 157,
       "end_line": 157,
       "raw": "\n"
     },
     {
-      "id": "b000067",
-      "kind": "html",
+      "kind": "heading",
       "start_line": 158,
       "end_line": 158,
+      "raw": "## Hosted build test\n",
+      "level": 2,
+      "title": "Hosted build test",
+      "id": "b000068"
+    },
+    {
+      "id": "b000069",
+      "kind": "blank",
+      "start_line": 159,
+      "end_line": 159,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 160,
+      "end_line": 160,
+      "raw": "A push of this repository runs one build and test on GitHub-hosted `ubuntu-latest` and `windows-latest`. Linux compiles with the runner's GCC. Clang and `clang-scan-deps` are installed for callers that select Clang; Ubuntu's Clang 18 reports `__cpp_concepts` as 201907, so libstdc++ does not declare `std::expected` for that compiler. The same [workflow](.github/workflows/build-test.yml) is reusable. Another iiSDK C++ repository calls it without its own OS matrix and without a self-hosted runner:\n",
+      "id": "b000070"
+    },
+    {
+      "id": "b000071",
+      "kind": "blank",
+      "start_line": 161,
+      "end_line": 161,
+      "raw": "\n"
+    },
+    {
+      "kind": "fenced_code",
+      "start_line": 162,
+      "end_line": 177,
+      "raw": "```yaml\nname: Build test\non:\n  push:\njobs:\n  build-test:\n    uses: iisacc-Justmoong/iiSDKBuilder/.github/workflows/build-test.yml@main\n    with:\n      build_type: Release\n      build_tests: true\n      # cmake_args: -DIISDK_OPTION=ON\n      # apt_packages: pkg-config\n      # choco_packages: nuget\n      # dependencies: |\n      #   iisacc-Justmoong/iiSDKCore@master -- -DBUILD_TESTING=OFF\n```\n",
+      "language": "yaml",
+      "code": "name: Build test\non:\n  push:\njobs:\n  build-test:\n    uses: iisacc-Justmoong/iiSDKBuilder/.github/workflows/build-test.yml@main\n    with:\n      build_type: Release\n      build_tests: true\n      # cmake_args: -DIISDK_OPTION=ON\n      # apt_packages: pkg-config\n      # choco_packages: nuget\n      # dependencies: |\n      #   iisacc-Justmoong/iiSDKCore@master -- -DBUILD_TESTING=OFF\n",
+      "closed": true,
+      "id": "b000072"
+    },
+    {
+      "id": "b000073",
+      "kind": "blank",
+      "start_line": 178,
+      "end_line": 178,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 179,
+      "end_line": 179,
+      "raw": "iiSDKCore is tier 0 and omits `dependencies`. Qt 6.8.3 and Apple frameworks are not installed on these runners. Disable a Qt target with that project's CMake option, for example `-DIIFILEPROVIDER_BUILD_QT_API=OFF`, and do not set `Qt6_DIR` to `/Volumes/Storage/Qt/6.8.3` or `C:/Qt/6.8.3`. Apple-only sources stay behind their existing `APPLE` / `iOS` conditions. See [hosted build test](docs/HostedBuild.md).\n",
+      "id": "b000074"
+    },
+    {
+      "id": "b000075",
+      "kind": "blank",
+      "start_line": 180,
+      "end_line": 180,
+      "raw": "\n"
+    },
+    {
+      "id": "b000076",
+      "kind": "html",
+      "start_line": 181,
+      "end_line": 181,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
-      "id": "b000068",
+      "id": "b000077",
       "kind": "heading",
-      "start_line": 159,
-      "end_line": 159,
+      "start_line": 182,
+      "end_line": 182,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
     },
     {
-      "id": "b000069",
+      "id": "b000078",
       "kind": "blank",
-      "start_line": 160,
-      "end_line": 160,
+      "start_line": 183,
+      "end_line": 183,
       "raw": "\n"
     },
     {
-      "id": "b000070",
+      "id": "b000079",
       "kind": "list",
-      "start_line": 161,
-      "end_line": 164,
+      "start_line": 184,
+      "end_line": 187,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -557,11 +625,69 @@
       ]
     },
     {
-      "id": "b000071",
+      "id": "b000080",
       "kind": "html",
-      "start_line": 165,
-      "end_line": 165,
+      "start_line": 188,
+      "end_line": 188,
       "raw": "<!-- workspace-docs:readme:end -->\n"
+    },
+    {
+      "id": "b000081",
+      "kind": "blank",
+      "start_line": 189,
+      "end_line": 189,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 190,
+      "end_line": 190,
+      "raw": "---\n",
+      "id": "b000082"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 191,
+      "end_line": 191,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 22:04 KST · 호스팅 빌드 격리와 문서 색인 정리\n",
+      "id": "b000083"
+    },
+    {
+      "id": "b000084",
+      "kind": "blank",
+      "start_line": 192,
+      "end_line": 192,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 193,
+      "end_line": 193,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000085"
+    },
+    {
+      "id": "b000086",
+      "kind": "blank",
+      "start_line": 194,
+      "end_line": 194,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 195,
+      "end_line": 195,
+      "raw": "- 변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T22:04:28+09:00 | 호스팅 빌드 격리와 문서 색인 정리",
+          "checked": null
+        }
+      ],
+      "id": "b000087"
     }
   ],
   "outline": [
@@ -574,7 +700,7 @@
       "start_line": 1
     },
     {
-      "block_id": "b000035",
+      "block_id": "b000036",
       "parent_id": "b000001",
       "level": 2,
       "title": "Embedded and commercial AOT targets",
@@ -582,7 +708,7 @@
       "start_line": 102
     },
     {
-      "block_id": "b000041",
+      "block_id": "b000042",
       "parent_id": "b000001",
       "level": 2,
       "title": "CPython script AOT",
@@ -590,7 +716,7 @@
       "start_line": 108
     },
     {
-      "block_id": "b000045",
+      "block_id": "b000046",
       "parent_id": "b000001",
       "level": 2,
       "title": "App-specific native source compilation",
@@ -598,7 +724,7 @@
       "start_line": 115
     },
     {
-      "block_id": "b000049",
+      "block_id": "b000050",
       "parent_id": "b000001",
       "level": 2,
       "title": "License",
@@ -606,7 +732,7 @@
       "start_line": 132
     },
     {
-      "block_id": "b000055",
+      "block_id": "b000056",
       "parent_id": "b000001",
       "level": 2,
       "title": "Source header layout",
@@ -614,7 +740,7 @@
       "start_line": 140
     },
     {
-      "block_id": "b000061",
+      "block_id": "b000062",
       "parent_id": "b000001",
       "level": 2,
       "title": "Native C++ high-level synthesis",
@@ -625,36 +751,122 @@
       "block_id": "b000068",
       "parent_id": "b000001",
       "level": 2,
+      "title": "Hosted build test",
+      "anchor": "hosted-build-test",
+      "start_line": 158
+    },
+    {
+      "block_id": "b000077",
+      "parent_id": "b000001",
+      "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 159
+      "start_line": 182
+    },
+    {
+      "block_id": "b000085",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 193
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000019",
+        "block_id": "b000010",
+        "line": 21,
+        "text": "link only Core for those resources. See [resource compilation](docs/Resources.md)",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000016",
+        "line": 35,
+        "text": "CPU machine code and OS ABI. Target applications do not require iiSDKBuilder,",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000016",
+        "line": 37,
+        "text": "C++ applications do not require Python; applications explicitly using CPython",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000020",
         "line": 50,
         "text": "Python 3.9+ (Python is required by iiSDKCore's architecture check):",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000037",
+        "block_id": "b000028",
+        "line": 73,
+        "text": "only the current desktop platform; `--platform macos,ios,android,wasm` selects",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000028",
+        "line": 75,
+        "text": "make the matrix return a nonzero exit code. A partial matrix is never reported",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000028",
+        "line": 81,
+        "text": "explicit compile-only result. `doctor` only checks initial",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000032",
+        "line": 92,
+        "text": "The [Hello World example](examples/Hello/README.md) is a minimal Core-only",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000038",
         "line": 104,
         "text": "The `automotive`, `arduino`, and `fpga` target domains add vendor/BSP profiles, native MCU images, FPGA configuration flows, explicit deployment, and finite device/emulator runners. `iisdk-builder targets` lists the catalog. Existing six-kit defaults remain unchanged; embedded targets require an explicit board/toolchain manifest. Core Embedded supplies bounded allocation-free C++23 callbacks and timers without an OS. FPGA configuration, FPGA CPU programs and native RTL simulation are reported separately. Commercial toolchains/licenses and physical boards remain required for their own compilation and execution evidence.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000048",
+        "line": 130,
+        "text": "applications do not need that client or Python to run.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000058",
+        "line": 144,
+        "text": "and exported CMake targets are unchanged; installation still places only public",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000074",
+        "line": 179,
+        "text": "iiSDKCore is tier 0 and omits `dependencies`. Qt 6.8.3 and Apple frameworks are not installed on these runners. Disable a Qt target with that project's CMake option, for example `-DIIFILEPROVIDER_BUILD_QT_API=OFF`, and do not set `Qt6_DIR` to `/Volumes/Storage/Qt/6.8.3` or `C:/Qt/6.8.3`. Apple-only sources stay behind their existing `APPLE` / `iOS` conditions. See [hosted build test](docs/HostedBuild.md).",
         "basis": "lexical_match",
         "context": "paragraph"
       }
     ],
     "commands": [
       {
-        "block_id": "b000021",
+        "block_id": "b000022",
         "language": "sh",
         "code": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \\\n  -DIISDKBUILDER_CORE_SOURCE_DIR=../iiSDKCore\ncmake --build build --parallel 2\nctest --test-dir build --output-on-failure\ncmake --install build --prefix \"$HOME/.local/SDK/iiSDKBuilder\"\n"
       },
       {
-        "block_id": "b000025",
+        "block_id": "b000026",
         "language": "sh",
         "code": "build/iisdk-builder init --app examples/Hello --sdk-root .. \\\n  --manifest resources/hello.json\nbuild/iisdk-builder doctor --manifest resources/hello.json\nbuild/iisdk-builder plan --manifest resources/hello.json\nbuild/iisdk-builder build --manifest resources/hello.json\n"
       }
@@ -668,140 +880,140 @@
         "line": 7
       },
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "label": "resource compilation",
         "target": "docs/Resources.md",
         "kind": "relative",
         "line": 21
       },
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "label": "HelloResources example",
         "target": "examples/HelloResources/README.md",
         "kind": "relative",
         "line": 22
       },
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "label": "build modes",
         "target": "docs/BuildModes.md",
         "kind": "relative",
         "line": 22
       },
       {
-        "block_id": "b000011",
+        "block_id": "b000012",
         "label": "the direct build contract",
         "target": "docs/PROJECT_BUILD_DIRECTORY.md",
         "kind": "relative",
         "line": 26
       },
       {
-        "block_id": "b000013",
+        "block_id": "b000014",
         "label": "the independent SDK planning contract",
         "target": "docs/independent-sdk-plan.md",
         "kind": "relative",
         "line": 32
       },
       {
-        "block_id": "b000027",
+        "block_id": "b000028",
         "label": "mobile and web packaging",
         "target": "docs/MobileWebPackaging.md",
         "kind": "relative",
         "line": 79
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000030",
         "label": "the manifest and CLI contract",
         "target": "docs/Usage.md",
         "kind": "relative",
         "line": 88
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000030",
         "label": "architecture and platform requirements",
         "target": "docs/Architecture.md",
         "kind": "relative",
         "line": 89
       },
       {
-        "block_id": "b000029",
+        "block_id": "b000030",
         "label": "verification boundaries",
         "target": "docs/Verification.md",
         "kind": "relative",
         "line": 90
       },
       {
-        "block_id": "b000031",
+        "block_id": "b000032",
         "label": "Hello World example",
         "target": "examples/Hello/README.md",
         "kind": "relative",
         "line": 92
       },
       {
-        "block_id": "b000039",
+        "block_id": "b000040",
         "label": "embedded targets",
         "target": "docs/EmbeddedTargets.md",
         "kind": "relative",
         "line": 106
       },
       {
-        "block_id": "b000039",
+        "block_id": "b000040",
         "label": "EmbeddedHello",
         "target": "examples/EmbeddedHello/README.md",
         "kind": "relative",
         "line": 106
       },
       {
-        "block_id": "b000039",
+        "block_id": "b000040",
         "label": "FPGAHello",
         "target": "examples/FPGAHello/README.md",
         "kind": "relative",
         "line": 106
       },
       {
-        "block_id": "b000043",
+        "block_id": "b000044",
         "label": "CPython AOT",
         "target": "docs/CPythonAot.md",
         "kind": "relative",
         "line": 113
       },
       {
-        "block_id": "b000047",
+        "block_id": "b000048",
         "label": "dynamic app packaging",
         "target": "docs/DynamicAppPackaging.md",
         "kind": "relative",
         "line": 123
       },
       {
-        "block_id": "b000047",
+        "block_id": "b000048",
         "label": "static native AOT",
         "target": "docs/StaticNativeAot.md",
         "kind": "relative",
         "line": 128
       },
       {
-        "block_id": "b000053",
+        "block_id": "b000054",
         "label": "Apache License 2.0",
         "target": "LICENSE",
         "kind": "relative",
         "line": 137
       },
       {
-        "block_id": "b000063",
+        "block_id": "b000064",
         "label": "HLS",
         "target": "docs/HLS.md",
         "kind": "relative",
         "line": 154
       },
       {
-        "block_id": "b000063",
+        "block_id": "b000064",
         "label": "HLSHello",
         "target": "examples/HLSHello/README.md",
         "kind": "relative",
         "line": 154
       },
       {
-        "block_id": "b000065",
+        "block_id": "b000066",
         "label": "build layout",
         "target": "docs/BuildLayout.md",
         "kind": "relative",
@@ -809,31 +1021,45 @@
       },
       {
         "block_id": "b000070",
+        "label": "workflow",
+        "target": ".github/workflows/build-test.yml",
+        "kind": "relative",
+        "line": 160
+      },
+      {
+        "block_id": "b000074",
+        "label": "hosted build test",
+        "target": "docs/HostedBuild.md",
+        "kind": "relative",
+        "line": 179
+      },
+      {
+        "block_id": "b000079",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 162
+        "line": 185
       },
       {
-        "block_id": "b000070",
+        "block_id": "b000079",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 163
+        "line": 186
       },
       {
-        "block_id": "b000070",
+        "block_id": "b000079",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 164
+        "line": 187
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
-    "version": "manual-compatible-1",
+    "generator": "codex-document-projection",
+    "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true
   }

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/ApplicationTree.md",
-    "sha256": "7ae9bdf878a714311943118e82fe962cb60e6db822f5f222e30d411cba928e5f",
-    "bytes": 4903,
-    "line_count": 58,
+    "sha256": "a2f0c4e5f9a8965b160d08f3260f74e19b1c8e10ed37a646d5d531eeba27fa3f",
+    "bytes": 5434,
+    "line_count": 69,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -142,6 +142,78 @@
       "start_line": 54,
       "end_line": 58,
       "raw": "C++ 호출자는 `Builder`에 프로세스 실행기와 제품 파일 작업 실행기를 명시적으로\n주입할 수 있다. 제품 파일 작업은 동작과 경로가 지정된 요청으로 전달되며,\n동시 키트에서 사용하므로 주입한 실행기는 스레드 안전해야 한다. 기본 생성 경로는\n네이티브 파일 작업 실행기를 사용한다. CLI와 Python 클라이언트는 같은 manifest를\n사용하며 하위 앱 발견을 위해 추가 목록을 요구하지 않는다.\n"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 59,
+      "end_line": 59,
+      "raw": "\n"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 60,
+      "end_line": 62,
+      "raw": "제품 디렉터리의 자동 발견 회귀 검사는 CMake가 구성한 빌더 실행 파일 경로를\n명시적으로 전달받는다. 따라서 `build/`의 키트별 하위 디렉터리에서 빌드한\n경우에도 다른 빌드의 실행 파일을 암묵적으로 선택하지 않는다.\n",
+      "id": "b000019"
+    },
+    {
+      "id": "b000020",
+      "kind": "blank",
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 64,
+      "end_line": 64,
+      "raw": "---\n",
+      "id": "b000021"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 65,
+      "end_line": 65,
+      "raw": "수정: Codex (GPT-6) · 2026-12-09 23:34 KST · 키트별 빌더의 제품 트리 검사 경로 명시\n",
+      "id": "b000022"
+    },
+    {
+      "id": "b000023",
+      "kind": "blank",
+      "start_line": 66,
+      "end_line": 66,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 67,
+      "end_line": 67,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000024"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 68,
+      "end_line": 68,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 69,
+      "end_line": 69,
+      "raw": "- 변경: Codex | 2026-12-09T23:34:00+09:00 | 키트별 빌더의 제품 트리 검사 경로 명시.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-09T23:34:00+09:00 | 키트별 빌더의 제품 트리 검사 경로 명시.",
+          "checked": null
+        }
+      ],
+      "id": "b000026"
     }
   ],
   "outline": [
@@ -152,10 +224,25 @@
       "title": "제품 디렉터리와 하위 앱 빌드 계약",
       "anchor": "제품-디렉터리와-하위-앱-빌드-계약",
       "start_line": 1
+    },
+    {
+      "block_id": "b000024",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 67
     }
   ],
   "indexes": {
     "directive_candidates": [
+      {
+        "block_id": "b000005",
+        "line": 15,
+        "text": "사용자가 지정한 아이콘을 변경하지 않는다. `iiSDKBuilder.macos_folder_icon`은 실제",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
       {
         "block_id": "b000007",
         "line": 22,
@@ -181,6 +268,13 @@
         "block_id": "b000009",
         "line": 31,
         "text": "디렉터리는 앱으로 취급하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000013",
+        "line": 40,
+        "text": "패키지를 보존한다. 교체 중 강제 종료되면 기존 제품이 `.previous`에 남을 수",
         "basis": "lexical_match",
         "context": "paragraph"
       },
@@ -225,6 +319,13 @@
         "text": "사용하며 하위 앱 발견을 위해 추가 목록을 요구하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
+      },
+      {
+        "block_id": "b000019",
+        "line": 62,
+        "text": "경우에도 다른 빌드의 실행 파일을 암묵적으로 선택하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
       }
     ],
     "commands": [],
@@ -240,7 +341,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "manual-lossless-projection",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

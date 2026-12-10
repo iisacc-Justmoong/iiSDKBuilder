@@ -13,22 +13,22 @@
     {
       "document_id": "urn:iisacc:document:12b76a258a138bed3d9a68dea402f6c1e082bff5b59e1eee5e7620a6cb83d4af",
       "source": "AGENT.md",
-      "agent_json": "docs/Entrypoints/AGENT.agent.json",
+      "agent_json": "docs/entrypoints/AGENT.agent.json",
       "source_sha256": "6015900636dd9404093961c025fba590924e74e29c0ae39e043060d818dcf5d6",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:8660c0fff183b658e137c3ce0f11a38d5d18d185b369836812e5594c93d7f40e",
       "source": "README.md",
-      "agent_json": "docs/Entrypoints/README.agent.json",
-      "source_sha256": "a7fd4d52e3d43d37be155601ddcb98f3c3330d6f2849ab2dff695f62c5f1eaf4",
+      "agent_json": "docs/entrypoints/README.agent.json",
+      "source_sha256": "b33e16df5182b6a51252946686a79eb49bb89a062c274d1be3122f06a388e4f7",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:e8ff32f0c40c73995f6a523b385f393c07af69a18f4919633efedc23702af64a",
       "source": "docs/ApplicationTree.md",
       "agent_json": "docs/ApplicationTree.agent.json",
-      "source_sha256": "7ae9bdf878a714311943118e82fe962cb60e6db822f5f222e30d411cba928e5f",
+      "source_sha256": "a2f0c4e5f9a8965b160d08f3260f74e19b1c8e10ed37a646d5d531eeba27fa3f",
       "role": "guide"
     },
     {
@@ -63,7 +63,7 @@
       "document_id": "urn:iisacc:document:fdf2cee11ab9f4fbb2f8e4999a83db7777d80f424572c016e2cf547b80a965f1",
       "source": "docs/DynamicAppPackaging.md",
       "agent_json": "docs/DynamicAppPackaging.agent.json",
-      "source_sha256": "c87b64e96ef3d899437299ed23d0054bfc8b24d205dee017da01268e53a9fd8d",
+      "source_sha256": "caa3fc7dc70361856675f3e61318b468f5ff8900b15ffd32cd8d1b361a8bf284",
       "role": "guide"
     },
     {
@@ -91,7 +91,7 @@
       "document_id": "urn:iisacc:document:6e91ccb73d7263be87ba71edb1f0761a8be6e53b6acc754b9013fcb4ff4ce87e",
       "source": "docs/HLS.md",
       "agent_json": "docs/HLS.agent.json",
-      "source_sha256": "7afd8fa0d10c7f10d35c3c82aea9e51e15844b94a6e16cd65cc8b7fdd14c46b6",
+      "source_sha256": "636c6b1826805c5666c5e1d001e68dccb99ca80f92f8e741d675b4d83115a894",
       "role": "guide"
     },
     {
@@ -112,7 +112,7 @@
       "document_id": "urn:iisacc:document:5477b7ffd4d56d4e35b3a3b54d06502b8fe93ea28ce5d565ef06db994a66702a",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "ae6fc5f2044ae84699013040d3a5ec88f2ec2d8da478cb920512814657e966dc",
+      "source_sha256": "10df5d718ea064737db78992528ea751e4ad10ea1d054ac70305be53442d4355",
       "role": "overview"
     },
     {
@@ -188,44 +188,51 @@
     {
       "document_id": "urn:iisacc:document:057685080c1bc364c2de6285bb310b68c7d28b30ff7e24aea17b41d1fba65546",
       "source": "example/README.md",
-      "agent_json": "docs/Mirrors/Example/README.agent.json",
+      "agent_json": "docs/mirrors/example/README.agent.json",
       "source_sha256": "9760fbf7d78b0959abb7babc996d7593d81559660d8ac06a7f8202c087203d12",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:59855307d4304a551230e84016f5530582e97acd96dcd828e25c210ad91f071a",
       "source": "examples/EmbeddedHello/README.md",
-      "agent_json": "docs/Mirrors/Examples/EmbeddedHello/README.agent.json",
+      "agent_json": "docs/mirrors/examples/EmbeddedHello/README.agent.json",
       "source_sha256": "50f7318dbd45456b08a0f480f6c24df3d42a2badb63b34f8523e835cc1dd5d31",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:7c80e44db3b41c6123a8fff6f288f748a1bb89a89602156cb311731da55928f6",
       "source": "examples/FPGAHello/README.md",
-      "agent_json": "docs/Mirrors/Examples/FPGAHello/README.agent.json",
+      "agent_json": "docs/mirrors/examples/FPGAHello/README.agent.json",
       "source_sha256": "5332f7f813ac95532b3e6ed04da7d86b8edfc5c4c448e3d18d1ef8e28ad33798",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:7257b191a4c4a3faaba9e487436e11c572ab0149a0f2abe2267c11ac25527a77",
       "source": "examples/HLSHello/README.md",
-      "agent_json": "docs/Mirrors/Examples/HLSHello/README.agent.json",
+      "agent_json": "docs/mirrors/examples/HLSHello/README.agent.json",
       "source_sha256": "029a01adbed4b94e2af11d897038de55f0d8461d7ee899da18a4592c6b29bc9f",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:bf60cc23aaf39a58f869f21836cefee453747c21c4603efae604fdb6c412edb7",
       "source": "examples/Hello/README.md",
-      "agent_json": "docs/Mirrors/Examples/Hello/README.agent.json",
+      "agent_json": "docs/mirrors/examples/Hello/README.agent.json",
       "source_sha256": "4049555b4663c27abc639528de28fbee728358d6b5fd9d01ea68c71f19557beb",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:8db3d1fdcaec22d35f46bd9015faaaecffb2f44f0644b7bf07f8cf7fa055599e",
       "source": "examples/HelloResources/README.md",
-      "agent_json": "docs/Mirrors/Examples/HelloResources/README.agent.json",
+      "agent_json": "docs/mirrors/examples/HelloResources/README.agent.json",
       "source_sha256": "b2e2dc82adcc106fafd46fc5abf405bd772fe28883348855285778a41c91d59a",
       "role": "overview"
+    },
+    {
+      "document_id": "urn:iisacc:document:318c77efdea699d86bb824e8e382af934e490ff327ad8d7a0ee73d36b132c515",
+      "source": "docs/HostedBuild.md",
+      "agent_json": "docs/HostedBuild.agent.json",
+      "source_sha256": "0174efd62d77e6e1f51b66a26ce4237bb93d2e18a6f7451c3c2b5334a7300c0e",
+      "role": "guide"
     }
   ],
   "layout": {
@@ -236,7 +243,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs+manual-update",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

@@ -67,6 +67,11 @@ int main(int argc,char** argv) try {
     require(bool(windows) && windows->output.filename()=="Society.msi","Windows MSI plan");
     require(windows->configuration_text.find("CPACK_WIX_UPGRADE_GUID")!=std::string::npos,
             "Windows upgrade identity is derived consistently from the supplied identifier");
+    request.display_name="iisacc Society";
+    const auto branded=detail::plan_installer(request);
+    require(bool(branded) && branded->configuration_text.find("CPACK_PACKAGE_NAME [[iisacc Society]]")!=std::string::npos &&
+            branded->configuration_text.find("CPACK_PACKAGE_INSTALL_DIRECTORY [[iisacc Society]]")!=std::string::npos &&
+            branded->output.filename()=="Society.msi", "display and installation names do not alter the stable artifact identity");
     request.version="1.2";
     const auto padded=detail::plan_installer(request);
     require(bool(padded) && padded->version=="1.2.0","MSI receives three explicit version components");

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/documentation-structure.md",
-    "sha256": "f720d4d5f17b6677b5eef727cc777ff91161c68ed87a09a2e7fc99d3dce55c14",
-    "bytes": 2021,
-    "line_count": 26,
+    "sha256": "a0ac3be2b5761e3def840223587e55f95abff4ecbb913875f1518dfc57c3a7f1",
+    "bytes": 2455,
+    "line_count": 35,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -53,21 +53,28 @@
       "raw": "\n"
     },
     {
-      "id": "b000005",
       "kind": "html",
       "start_line": 5,
-      "end_line": 6,
-      "raw": "<!-- workspace-docs:blueprint:start -->\n이 프로젝트는 사람과 에이전트가 같은 계약을 서로 다른 형식으로 읽도록 문서를 구성한다.\n"
+      "end_line": 5,
+      "raw": "<!-- workspace-docs:blueprint:start -->\n",
+      "id": "b000005"
     },
     {
-      "id": "b000006",
+      "kind": "paragraph",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "이 프로젝트는 사람과 에이전트가 같은 계약을 서로 다른 형식으로 읽도록 문서를 구성한다.\n",
+      "id": "b000006"
+    },
+    {
+      "id": "b000007",
       "kind": "blank",
       "start_line": 7,
       "end_line": 7,
       "raw": "\n"
     },
     {
-      "id": "b000007",
+      "id": "b000008",
       "kind": "list",
       "start_line": 8,
       "end_line": 14,
@@ -111,60 +118,125 @@
       ]
     },
     {
-      "id": "b000008",
+      "id": "b000009",
       "kind": "blank",
       "start_line": 15,
       "end_line": 15,
       "raw": "\n"
     },
     {
-      "id": "b000009",
+      "id": "b000010",
       "kind": "paragraph",
       "start_line": 16,
       "end_line": 16,
       "raw": "JSON은 절, 줄 범위, 원문 블록, 명령·링크·표·규칙 후보를 구조화한다. 원문 블록을 결합하면 Markdown 바이트를 복원할 수 있어야 한다. JSON의 SHA-256과 현재 Markdown이 일치해야 한다.\n"
     },
     {
-      "id": "b000010",
+      "id": "b000011",
       "kind": "blank",
       "start_line": 17,
       "end_line": 17,
       "raw": "\n"
     },
     {
-      "id": "b000011",
+      "id": "b000012",
       "kind": "paragraph",
       "start_line": 18,
       "end_line": 18,
       "raw": "규칙 후보와 언어 판정은 원문 기반 검색 보조 정보이다. 과거 검증 기록·예제·미완료 설명을 현재의 실행 지시 또는 완료 증거로 승격하지 않는다. 코드 블록은 변환 중 실행하지 않는다.\n"
     },
     {
-      "id": "b000012",
+      "id": "b000013",
       "kind": "blank",
       "start_line": 19,
       "end_line": 19,
       "raw": "\n"
     },
     {
-      "id": "b000013",
       "kind": "paragraph",
       "start_line": 20,
-      "end_line": 21,
-      "raw": "원본 Markdown을 수정한 뒤 agent JSON과 색인을 함께 재생성하고 검증한다. 외부 원본과 라이선스는 보존한다. 기존 경로가 필요한 이동 문서는 안내 파일로 연결하며 실제 내용은 하위 문서에 둔다.\n<!-- workspace-docs:blueprint:end -->\n"
+      "end_line": 20,
+      "raw": "원본 Markdown을 수정한 뒤 agent JSON과 색인을 함께 재생성하고 검증한다. 외부 원본과 라이선스는 보존한다. 기존 경로가 필요한 이동 문서는 안내 파일로 연결하며 실제 내용은 하위 문서에 둔다.\n",
+      "id": "b000014"
     },
     {
-      "id": "b000014",
+      "kind": "html",
+      "start_line": 21,
+      "end_line": 21,
+      "raw": "<!-- workspace-docs:blueprint:end -->\n",
+      "id": "b000015"
+    },
+    {
+      "id": "b000016",
       "kind": "blank",
       "start_line": 22,
       "end_line": 22,
       "raw": "\n"
     },
     {
-      "id": "b000015",
       "kind": "paragraph",
       "start_line": 23,
-      "end_line": 26,
-      "raw": "Workspace의 문서 동기화 도구를 사용할 수 없는 경우에는 원문 블록과 줄 범위,\n해시와 색인을 검증한 수동 투영을 허용한다. 이 경우 출처의 `generator`를\n`manual-lossless-projection`으로 표시하고, 기존 투영 또는 색인을 수동으로\n갱신했을 때는 `workspace-docs+manual-update`로 표시한다.\n"
+      "end_line": 28,
+      "raw": "Workspace의 문서 동기화 도구를 사용할 수 없는 경우에는 원문 블록과 줄 범위,\n해시와 색인을 검증한 수동 투영을 허용한다. 이 경우 출처의 `generator`를\n`manual-lossless-projection`으로 표시하고, 기존 투영 또는 색인을 수동으로\n갱신했을 때는 `workspace-docs+manual-update`로 표시한다.\nWorkspace의 `Docs/SyncAgentDocuments.py`로 생성한 투영과 색인은\n`codex-document-projection`으로 표시하며 같은 스키마에서 검증한다.\n",
+      "id": "b000017"
+    },
+    {
+      "id": "b000018",
+      "kind": "blank",
+      "start_line": 29,
+      "end_line": 29,
+      "raw": "\n"
+    },
+    {
+      "kind": "thematic_break",
+      "start_line": 30,
+      "end_line": 30,
+      "raw": "---\n",
+      "id": "b000019"
+    },
+    {
+      "kind": "paragraph",
+      "start_line": 31,
+      "end_line": 31,
+      "raw": "수정: Codex (OpenAI Codex) · 2026-12-12 07:58 KST · Workspace 동기화 투영 출처를 허용한다.\n",
+      "id": "b000020"
+    },
+    {
+      "id": "b000021",
+      "kind": "blank",
+      "start_line": 32,
+      "end_line": 32,
+      "raw": "\n"
+    },
+    {
+      "kind": "heading",
+      "start_line": 33,
+      "end_line": 33,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "id": "b000022"
+    },
+    {
+      "id": "b000023",
+      "kind": "blank",
+      "start_line": 34,
+      "end_line": 34,
+      "raw": "\n"
+    },
+    {
+      "kind": "list",
+      "start_line": 35,
+      "end_line": 35,
+      "raw": "- 변경: Codex | 2026-12-12T07:58:45+09:00 | Workspace 동기화 도구와 프로젝트 스키마의 투영 출처를 일치시킨다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-12T07:58:45+09:00 | Workspace 동기화 도구와 프로젝트 스키마의 투영 출처를 일치시킨다.",
+          "checked": null
+        }
+      ],
+      "id": "b000024"
     }
   ],
   "outline": [
@@ -175,21 +247,43 @@
       "title": "iiSDKBuilder 문서 구조",
       "anchor": "iisdkbuilder-문서-구조",
       "start_line": 1
+    },
+    {
+      "block_id": "b000022",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록",
+      "start_line": 33
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000009",
+        "block_id": "b000010",
         "line": 16,
         "text": "JSON은 절, 줄 범위, 원문 블록, 명령·링크·표·규칙 후보를 구조화한다. 원문 블록을 결합하면 Markdown 바이트를 복원할 수 있어야 한다. JSON의 SHA-256과 현재 Markdown이 일치해야 한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000011",
+        "block_id": "b000012",
         "line": 18,
         "text": "규칙 후보와 언어 판정은 원문 기반 검색 보조 정보이다. 과거 검증 기록·예제·미완료 설명을 현재의 실행 지시 또는 완료 증거로 승격하지 않는다. 코드 블록은 변환 중 실행하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000014",
+        "line": 20,
+        "text": "원본 Markdown을 수정한 뒤 agent JSON과 색인을 함께 재생성하고 검증한다. 외부 원본과 라이선스는 보존한다. 기존 경로가 필요한 이동 문서는 안내 파일로 연결하며 실제 내용은 하위 문서에 둔다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000017",
+        "line": 28,
+        "text": "`codex-document-projection`으로 표시하며 같은 스키마에서 검증한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       }
@@ -199,7 +293,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs+manual-update",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

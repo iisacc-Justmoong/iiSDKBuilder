@@ -702,6 +702,26 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                 std::set<fs::path> destinations;
                 std::set<std::string> members;
                 std::vector<std::string> bundle_names;
+                // Keep the product/receipt identity stable while allowing the
+                // publisher to choose the installed primary app's visible name.
+                std::string installed_name;
+                if(const auto found=request.app.cache.find("IISDKBUILDER_INSTALL_NAME");found!=request.app.cache.end())
+                    installed_name=found->second;
+                if(const auto found=kit.kit.cache.find("IISDKBUILDER_INSTALL_NAME");found!=kit.kit.cache.end())
+                    installed_name=found->second;
+                // A product may declare its standard name in its own CMake
+                // cache so every kit, including Windows, uses the same policy.
+                // Explicit manifest values above take precedence.
+                if(installed_name.empty()) for(const auto& output:applications)
+                    if(output.project->project.name==request.app.name) {
+                        installed_name=detail::cmake_cache_entry(output.project->binary_dir,"IISDKBUILDER_INSTALL_NAME").value_or("");
+                        break;
+                    }
+                if(!installed_name.empty() && (installed_name=="." || installed_name==".." ||
+                    installed_name.front()==' ' || installed_name.back()==' ' ||
+                    installed_name.find_first_of("/\\:;")!=std::string::npos ||
+                    std::ranges::any_of(installed_name,[](unsigned char c){ return c<0x20 || c==0x7f; })))
+                    throw std::runtime_error("Invalid installed application name");
                 std::size_t member_index=0;
                 for(const auto& output:applications) {
                 const auto& app=*output.project;
@@ -765,7 +785,11 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                         throw std::runtime_error("Android packaging requires an NDK, SDK and application AndroidManifest.xml");
                 }
                 for(const auto& input:output.executables) {
-                    const auto member=product_member_name(input,kit.kit.platform);
+                    const auto source_member=product_member_name(input,kit.kit.platform);
+                    auto member=source_member;
+                    if(kit.kit.platform==Platform::macos && !installed_name.empty() &&
+                       source_member==fs::path(request.app.name+".app"))
+                        member=detail::utf8_path(installed_name+".app");
                     auto member_key=path_string(member);
                     std::ranges::transform(member_key,member_key.begin(),[](unsigned char c){return static_cast<char>(std::tolower(c));});
                     if(desktop && (member.empty() || member.has_parent_path() || member_key=="." || member_key==".." ||
@@ -865,7 +889,7 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                     if(desktop) {
                         const auto published=product->staging/member;
                         if(kit.kit.platform==Platform::macos && member.extension()==".app") {
-                            const auto bundle=destination/member;
+                            const auto bundle=destination/source_member;
                             if(!fs::is_directory(product_files({ProductFileAction::status,bundle}).status))
                                 throw std::runtime_error("Packaged app bundle is missing: "+path_string(bundle));
                             product_files({ProductFileAction::rename,bundle,published});
@@ -894,7 +918,7 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                     product_files({ProductFileAction::remove,product->staging/".iisacc-temporary.lock"});
                     bool folder_icon=false;
                     if(kit.kit.platform==Platform::macos) {
-                        const auto primary_bundle=product->staging/(request.app.name+".app");
+                        const auto primary_bundle=product->staging/((installed_name.empty()?request.app.name:installed_name)+".app");
                         folder_icon=product_files({ProductFileAction::set_macos_folder_icon,
                                                    product->staging,primary_bundle}).created;
                     }
@@ -914,7 +938,7 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                     }
                     auto planned=detail::plan_installer({kit.kit.platform,product->staging,installer->staging,
                         request.cmake,request.installer_tool,request.app.name,report.installer_identifier,version,bundle_names,
-                        request.installer_vendor,license,folder_icon});
+                        request.installer_vendor,license,folder_icon,installed_name});
                     if(!planned) throw std::runtime_error(planned.error().message);
                     report.installer_version=planned->version;
                     const auto saved=detail::write_text(planned->configuration,planned->configuration_text);

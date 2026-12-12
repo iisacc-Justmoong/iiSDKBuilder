@@ -578,7 +578,8 @@
                   "values": [
                     "workspace-docs",
                     "manual-lossless-projection",
-                    "workspace-docs+manual-update"
+                    "workspace-docs+manual-update",
+                    "codex-document-projection"
                   ]
                 }
               },
@@ -900,7 +901,8 @@
                   "values": [
                     "workspace-docs",
                     "manual-lossless-projection",
-                    "workspace-docs+manual-update"
+                    "workspace-docs+manual-update",
+                    "codex-document-projection"
                   ]
                 }
               },

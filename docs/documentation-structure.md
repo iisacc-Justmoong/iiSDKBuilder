@@ -24,3 +24,12 @@ Workspace의 문서 동기화 도구를 사용할 수 없는 경우에는 원문
 해시와 색인을 검증한 수동 투영을 허용한다. 이 경우 출처의 `generator`를
 `manual-lossless-projection`으로 표시하고, 기존 투영 또는 색인을 수동으로
 갱신했을 때는 `workspace-docs+manual-update`로 표시한다.
+Workspace의 `Docs/SyncAgentDocuments.py`로 생성한 투영과 색인은
+`codex-document-projection`으로 표시하며 같은 스키마에서 검증한다.
+
+---
+수정: Codex (OpenAI Codex) · 2026-12-12 07:58 KST · Workspace 동기화 투영 출처를 허용한다.
+
+## 작성·변경 기록
+
+- 변경: Codex | 2026-12-12T07:58:45+09:00 | Workspace 동기화 도구와 프로젝트 스키마의 투영 출처를 일치시킨다.

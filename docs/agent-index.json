@@ -14,7 +14,7 @@
       "document_id": "urn:iisacc:document:12b76a258a138bed3d9a68dea402f6c1e082bff5b59e1eee5e7620a6cb83d4af",
       "source": "AGENT.md",
       "agent_json": "docs/Entrypoints/AGENT.agent.json",
-      "source_sha256": "6015900636dd9404093961c025fba590924e74e29c0ae39e043060d818dcf5d6",
+      "source_sha256": "44048bfae311e98750ecc3b48a64376e15e5b2125b876feae95bf34fdba02d03",
       "role": "instructions"
     },
     {
@@ -63,7 +63,7 @@
       "document_id": "urn:iisacc:document:fdf2cee11ab9f4fbb2f8e4999a83db7777d80f424572c016e2cf547b80a965f1",
       "source": "docs/DynamicAppPackaging.md",
       "agent_json": "docs/DynamicAppPackaging.agent.json",
-      "source_sha256": "c87b64e96ef3d899437299ed23d0054bfc8b24d205dee017da01268e53a9fd8d",
+      "source_sha256": "d9eaaeaf620d9411e8a715a1c610b90ebdeb62968711955c1d47949cc224a2fe",
       "role": "guide"
     },
     {
@@ -168,7 +168,7 @@
       "document_id": "urn:iisacc:document:627a85ddaf9259aded268071ce74d0d7d8304a6a1710616e2e2bb5fa8f013a09",
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
-      "source_sha256": "f720d4d5f17b6677b5eef727cc777ff91161c68ed87a09a2e7fc99d3dce55c14",
+      "source_sha256": "a0ac3be2b5761e3def840223587e55f95abff4ecbb913875f1518dfc57c3a7f1",
       "role": "guide"
     },
     {
@@ -236,7 +236,7 @@
     "source_authority": "markdown"
   },
   "provenance": {
-    "generator": "workspace-docs+manual-update",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

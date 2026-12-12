@@ -17,6 +17,8 @@ struct InstallerRequest final {
     // The payload root contains the product directory when its Finder metadata
     // must survive macOS installation; the final destination is unchanged.
     bool product_directory_payload = false;
+    // Optional user-facing installer name; product and receipt identities stay stable.
+    std::string display_name;
 };
 
 // Contains only the generated metadata and literal argv. The caller owns file

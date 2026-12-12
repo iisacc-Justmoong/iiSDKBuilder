@@ -64,6 +64,7 @@ core::Result<InstallerPlan> plan_installer(const InstallerRequest& request) {
         if(windows && request.license.empty())
             throw std::invalid_argument("Windows MSI generation requires the product LICENSE file");
         InstallerPlan plan;
+        const auto& display_name=request.display_name.empty()?request.product_name:request.display_name;
         plan.version=windows?windows_version(request.version):request.version;
         plan.output=request.staging_directory/(request.product_name+(mac?".pkg":(windows?".msi":".sh")));
         auto tool=request.tool;
@@ -86,13 +87,13 @@ core::Result<InstallerPlan> plan_installer(const InstallerRequest& request) {
         } else {
             if(tool.empty()) tool=request.cmake.has_parent_path()?request.cmake.parent_path()/(windows?"cpack.exe":"cpack"):fs::path{"cpack"};
             plan.configuration=request.staging_directory/"CPackConfig.cmake";
-            plan.configuration_text="set(CPACK_PACKAGE_NAME "+cmake_literal(request.product_name)+")\n"+
-                "set(CPACK_PACKAGE_DESCRIPTION "+cmake_literal(request.product_name+" application package")+")\n"+
-                "set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "+cmake_literal(request.product_name+" application package")+")\n"+
+            plan.configuration_text="set(CPACK_PACKAGE_NAME "+cmake_literal(display_name)+")\n"+
+                "set(CPACK_PACKAGE_DESCRIPTION "+cmake_literal(display_name+" application package")+")\n"+
+                "set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "+cmake_literal(display_name+" application package")+")\n"+
                 "set(CPACK_PACKAGE_VERSION "+cmake_literal(plan.version)+")\n"+
                 "set(CPACK_PACKAGE_FILE_NAME "+cmake_literal(request.product_name)+")\n"+
                 "set(CPACK_PACKAGE_DIRECTORY "+cmake_literal(path_text(request.staging_directory))+")\n"+
-                "set(CPACK_PACKAGE_INSTALL_DIRECTORY "+cmake_literal(request.product_name)+")\n"+
+                "set(CPACK_PACKAGE_INSTALL_DIRECTORY "+cmake_literal(display_name)+")\n"+
                 "set(CPACK_INSTALLED_DIRECTORIES "+cmake_literal(path_text(request.product_directory))+" "+
                     cmake_literal(windows?"/":"/"+request.product_name)+")\n"+
                 "set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)\n";

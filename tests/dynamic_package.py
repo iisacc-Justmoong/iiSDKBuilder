@@ -91,6 +91,38 @@ assert any('used' in n and 'unused' not in n for n in names), names
 assert any('transitive' in n for n in names), names
 assert not any('unused' in n or 'optionalplugin' in n for n in names), names
 assert kit['linkage'] == 'shared_requested' and not kit['staticSdkLinks'], kit
+# Windows-only layout metadata must reach the packager on Windows and must not
+# silently affect another platform's completed product.
+if sys.platform == 'win32':
+    selected_plugin = root / 'build/kits/host/Release/prefix/Addon/bin/OptionalPlugin.dll'
+    selected_runtime = root / 'build/kits/host/Release/prefix/Addon/bin/Transitive.dll'
+    assert selected_plugin.is_file(), selected_plugin
+    assert selected_runtime.is_file(), selected_runtime
+    data['app']['cache'] = {'IISDKBUILDER_WINDOWS_PLUGINS': 'sqldrivers|Z:/missing.dll',
+                            'IISDKBUILDER_WINDOWS_RUNTIME_DLLS': 'Z:/missing.dll'}
+    data['kits'][0]['cache'] = {'IISDKBUILDER_WINDOWS_PLUGINS': f'sqldrivers|{selected_plugin}',
+                                 'IISDKBUILDER_WINDOWS_RUNTIME_DLLS': str(selected_runtime)}
+    manifest.write_text(json.dumps(data))
+    assert build()[0] == package
+    categorized = list(package.rglob('sqldrivers/OptionalPlugin.dll'))
+    assert len(categorized) == 1, categorized
+    assert categorized[0].read_bytes() == selected_plugin.read_bytes()
+else:
+    marker = package / 'preserve-windows-plugin-rejection'
+    marker.write_text('previous complete package')
+    data['app']['cache'] = {'IISDKBUILDER_WINDOWS_PLUGINS': 'sqldrivers|/fixture/qsqlite.dll',
+                            'IISDKBUILDER_WINDOWS_RUNTIME_DLLS': '/fixture/sqlite.dll'}
+    manifest.write_text(json.dumps(data))
+    rejected = subprocess.run([tool, 'build', '--manifest', str(manifest)], capture_output=True, text=True, timeout=180)
+    assert rejected.returncode != 0 and not json.loads(rejected.stdout)['succeeded'], rejected.stdout
+    assert marker.read_text() == 'previous complete package'
+    marker.unlink()
+    data['kits'][0]['cache'] = {'IISDKBUILDER_WINDOWS_PLUGINS': '', 'IISDKBUILDER_WINDOWS_RUNTIME_DLLS': ''}
+    manifest.write_text(json.dumps(data))
+    assert build()[0] == package, 'an explicit empty kit value did not override the app value'
+data['kits'][0].pop('cache', None)
+data['app']['cache'] = {}
+manifest.write_text(json.dumps(data))
 # A previous interrupted transaction may contain data; never remove it implicitly.
 interrupted = Path(str(package) + '.staging')
 interrupted.mkdir()

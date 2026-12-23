@@ -147,6 +147,8 @@ void kits_test(Request r) {
     require(!make_plan(r), "Windows reserved kit name rejected on every host");
 }
 void commands_test(Request r) {
+    r.app.cache["IISDKBUILDER_WINDOWS_PLUGINS"] = "sqldrivers|C:/fixture/qsqlite.dll";
+    r.app.cache["IISDKBUILDER_WINDOWS_RUNTIME_DLLS"] = "C:/fixture/sqlite.dll";
     r.app.cache["GREETING"] = "space ; ' $(echo bad) \" \\";
     r.kits.front().environment["BUILD_COLOR"] = "two words";
     auto plan = make_plan(r);
@@ -155,6 +157,10 @@ void commands_test(Request r) {
     require(k.projects[0].commands.size() == 3, "SDK configure, build, install");
     require(k.projects.back().commands.size() == 2, "app configure, build");
     const auto& configure = k.projects.back().commands.front();
+    require(std::ranges::none_of(configure.arguments, [](const auto& arg) {
+        return arg.starts_with("-DIISDKBUILDER_WINDOWS_PLUGINS=") ||
+               arg.starts_with("-DIISDKBUILDER_WINDOWS_RUNTIME_DLLS=");
+    }), "Windows packaging metadata is not passed into project CMake");
     require(contains(configure, "-DGREETING=" + r.app.cache["GREETING"]), "literal cache argument");
     require(contains(configure, "BUILD_COLOR=two words"), "per-child environment");
     require(contains(configure, "-DCMAKE_PREFIX_PATH=" + path_string(k.prefix/"iiSDKCore") + ";" +

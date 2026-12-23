@@ -217,6 +217,8 @@ ProjectPlan project_plan(const Request& r,const KitPlan& kp,const CMakeProject& 
         vars.try_emplace("IISDKBUILDER_PRUNE_UNUSED_SHARED","ON");
     }
     vars.erase("IISDKBUILDER_RUNTIME_MODULES");
+    vars.erase("IISDKBUILDER_WINDOWS_PLUGINS");
+    vars.erase("IISDKBUILDER_WINDOWS_RUNTIME_DLLS");
     vars.erase("IISDKBUILDER_ALLOW_STATIC_MODULES");
     vars.erase("IISDKBUILDER_PACKAGE");
     for(const auto* key:{"IISDKBUILDER_ANDROID_SDK","IISDKBUILDER_ANDROID_NDK","IISDKBUILDER_ANDROID_MANIFEST",
@@ -517,7 +519,11 @@ core::Result<Plan> make_plan(const Request& input,const ProductFileExecutor& pro
         }
         if(integrated && !within(normalized_path(app_tree),r.app.source)) invalid("App directory must stay within the product source");
         if (r.project_build_directory) {
-            if (!children.empty() || integrated || !r.sdks.empty() || !r.app.depends.empty())
+            // Source-only App/ entrypoints can be targets of this existing
+            // CMake project. Direct mode builds and inspects only the selected
+            // targets below; independently configured children and SDKs still
+            // require their own isolated build trees.
+            if (!children.empty() || !r.sdks.empty() || !r.app.depends.empty())
                 invalid("Direct application builds cannot compose SDK sources or child applications");
             if (boolean_option(r.app.cache,"IISDKBUILDER_STATIC_NATIVE_AOT"))
                 invalid("Static native AOT requires the isolated Core composition build");

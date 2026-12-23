@@ -698,6 +698,27 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                 throw std::runtime_error("Native runtime dependency inspection requires a matching desktop host");
             } else {
                 report.packaging="failed";
+                // Windows plugin and runtime selections are explicit
+                // application/kit packaging inputs. A kit value, including
+                // an empty value, overrides the corresponding app value.
+                const auto windows_option_for=[&](const ProjectPlan& project,const char* name) {
+                    std::string selected;
+                    if(const auto found=project.project.cache.find(name);
+                       found!=project.project.cache.end()) selected=found->second;
+                    if(const auto found=kit.kit.cache.find(name);
+                       found!=kit.kit.cache.end()) selected=found->second;
+                    return selected;
+                };
+                for(const auto& output:applications) {
+                    for(const auto* name:{"IISDKBUILDER_WINDOWS_PLUGINS","IISDKBUILDER_WINDOWS_RUNTIME_DLLS"}) {
+                        const auto selected=windows_option_for(*output.project,name);
+                        if(selected.empty()) continue;
+                        if(kit.kit.platform!=Platform::windows)
+                            throw std::runtime_error("Windows plugin and runtime paths are supported only for Windows packages");
+                        if(selected.find_first_of("\n\r")!=std::string::npos)
+                            throw std::runtime_error("Windows plugin and runtime selections cannot contain newlines");
+                    }
+                }
                 if(desktop) product=begin_product(product_files,kit.prefix.parent_path()/"packages"/request.app.name);
                 std::set<fs::path> destinations;
                 std::set<std::string> members;
@@ -812,6 +833,10 @@ KitReport build_kit(const KitPlan &kit, const Request &request, const Executor &
                          "--unset=LD_LIBRARY_PATH","--",path_string(request.cmake),"-DINPUT="+path_string(input),
                          "-DDESTINATION="+path_string(destination),"-DPLATFORM="+std::string(platform_name(kit.kit.platform)),
                          "-DSEARCH_DIRS="+dirs,"-DMODULE_NAMES="+module_names};
+                    if(const auto selected=windows_option_for(app,"IISDKBUILDER_WINDOWS_PLUGINS");!selected.empty())
+                        args.push_back("-DPLUGIN_SPECS="+selected);
+                    if(const auto selected=windows_option_for(app,"IISDKBUILDER_WINDOWS_RUNTIME_DLLS");!selected.empty())
+                        args.push_back("-DRUNTIME_DLLS="+selected);
                     if(wasm) {
                         auto main=input;main.replace_extension(".wasm");
                         if(!fs::is_regular_file(main))throw std::runtime_error("WebAssembly main module is missing: "+path_string(main));

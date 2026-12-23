@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/DynamicAppPackaging.md",
-    "sha256": "d9eaaeaf620d9411e8a715a1c610b90ebdeb62968711955c1d47949cc224a2fe",
-    "bytes": 5830,
-    "line_count": 65,
+    "sha256": "e1a94c2eeb2586c0f0c860a249359aa5810d210f0783238421b5e37af164e551",
+    "bytes": 14899,
+    "line_count": 191,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -39,13 +39,13 @@
       "raw": "\n"
     },
     {
+      "id": "b000003",
       "kind": "heading",
       "start_line": 3,
       "end_line": 3,
       "raw": "## 설치 이름\n",
       "level": 2,
-      "title": "설치 이름",
-      "id": "b000003"
+      "title": "설치 이름"
     },
     {
       "id": "b000004",
@@ -55,11 +55,11 @@
       "raw": "\n"
     },
     {
+      "id": "b000005",
       "kind": "paragraph",
       "start_line": 5,
       "end_line": 5,
-      "raw": "앱의 CMake cache 또는 빌드 manifest의 앱·키트 cache에 `IISDKBUILDER_INSTALL_NAME`을 지정하면 제품과 영수증의 안정적인 식별자를 유지하면서 설치 표시 이름을 지정한다. 키트의 명시값이 앱의 명시값보다 우선하며, manifest 값이 없으면 제품 CMake cache의 값을 사용한다. 경로 구분자와 제어 문자 등 안전하지 않은 이름은 거부한다.\n",
-      "id": "b000005"
+      "raw": "앱의 CMake cache 또는 빌드 manifest의 앱·키트 cache에 `IISDKBUILDER_INSTALL_NAME`을 지정하면 제품과 영수증의 안정적인 식별자를 유지하면서 설치 표시 이름을 지정한다. 키트의 명시값이 앱의 명시값보다 우선하며, manifest 값이 없으면 제품 CMake cache의 값을 사용한다. 경로 구분자와 제어 문자 등 안전하지 않은 이름은 거부한다.\n"
     },
     {
       "id": "b000006",
@@ -69,11 +69,11 @@
       "raw": "\n"
     },
     {
+      "id": "b000007",
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 7,
-      "raw": "macOS에서는 제품의 주 앱 번들 이름을 패키징 단계에서 지정한 이름으로 바꾸고 보조 앱과 번들 내부 실행 파일명은 유지한다. Windows CPack 설치기는 패키지 표시 이름과 설치 디렉터리 이름에 이 값을 사용한다. 제품 디렉터리와 설치기 파일명 및 업그레이드 식별자는 기존 이름을 유지한다. macOS 테스트는 실제 설치 없이 패키지 페이로드를 검사했으며 Windows 설치기 실행은 검증하지 않았다.\n",
-      "id": "b000007"
+      "raw": "macOS에서는 제품의 주 앱 번들 이름을 패키징 단계에서 지정한 이름으로 바꾸고 보조 앱과 번들 내부 실행 파일명은 유지한다. Windows CPack 설치기는 패키지 표시 이름과 설치 디렉터리 이름에 이 값을 사용한다. 제품 디렉터리와 설치기 파일명 및 업그레이드 식별자는 기존 이름을 유지한다. macOS 테스트는 실제 설치 없이 패키지 페이로드를 검사했으며 Windows 설치기 실행은 검증하지 않았다.\n"
     },
     {
       "id": "b000008",
@@ -86,127 +86,128 @@
       "id": "b000009",
       "kind": "paragraph",
       "start_line": 9,
-      "end_line": 20,
-      "raw": "기본 데스크톱 앱 빌드는 SDK에 `BUILD_SHARED_LIBS=ON`을 요청하고,\n실제 실행 파일에 연결된 공유 라이브러리와 그 연쇄 의존성만 앱 전용 패키지에\n넣는다. macOS·iOS의 링커에는 `-dead_strip_dylibs`, Linux·Android 링커에는\n`--as-needed`를 기본 적용해 링크 목록에 있지만 심볼을 사용하지 않은 공유\n라이브러리도 제외한다. 생성자 실행 같은 부작용만을 위해 링크해야 하는 경우에는\n앱·SDK 또는 키트 cache에 `IISDKBUILDER_PRUNE_UNUSED_SHARED=OFF`를 명시한다.\nWindows에서는 연결 도구의 기본 참조 제거 동작을 사용하며 이 동작을 아직 실제\nWindows에서 검증하지 않았다. SDK 전체 설치 디렉터리를 복사하지 않는다.\n운영체제 제공 라이브러리는 포함하지 않는다. 동일 파일명 충돌, 해석되지 않은 의존성 또는 필요한 도구의\n부재는 오류로 보고한다. 기존 패키지는 새 패키지가 완성될 때까지 보존하며,\n중단된 이전 패키징 작업이 남았다면 이를 임의로 지우지 않고 오류로 알린다.\n결과와 패키지 상태는 빌드 보고서에 기록한다.\n"
+      "end_line": 22,
+      "raw": "기본 데스크톱 앱 빌드는 SDK에 `BUILD_SHARED_LIBS=ON`을 요청하고,\n실제 실행 파일에 연결된 공유 라이브러리와 그 연쇄 의존성만 앱 전용 패키지에\n넣는다. macOS·iOS의 링커에는 `-dead_strip_dylibs`, Linux·Android 링커에는\n`--as-needed`를 기본 적용해 링크 목록에 있지만 심볼을 사용하지 않은 공유\n라이브러리도 제외한다. 생성자 실행 같은 부작용만을 위해 링크해야 하는 경우에는\n앱·SDK 또는 키트 cache에 `IISDKBUILDER_PRUNE_UNUSED_SHARED=OFF`를 명시한다.\nWindows에서는 연결 도구의 기본 참조 제거 동작을 사용하며 이 동작을 아직 실제\nWindows에서 검증하지 않았다. SDK 전체 설치 디렉터리를 복사하지 않는다.\n운영체제 제공 라이브러리는 포함하지 않는다. 단, Windows 시스템 디렉터리에서\n해석된 `VCOMP140.DLL`은 운영체제 구성 요소가 아닌 Visual C++ OpenMP 재배포\n런타임이므로 실제로 링크된 경우 실행 파일 옆에 포함한다. 동일 파일명 충돌, 해석되지 않은 의존성 또는 필요한 도구의\n부재는 오류로 보고한다. 기존 패키지는 새 패키지가 완성될 때까지 보존하며,\n중단된 이전 패키징 작업이 남았다면 이를 임의로 지우지 않고 오류로 알린다.\n결과와 패키지 상태는 빌드 보고서에 기록한다.\n"
     },
     {
       "id": "b000010",
       "kind": "blank",
-      "start_line": 21,
-      "end_line": 21,
+      "start_line": 23,
+      "end_line": 23,
       "raw": "\n"
     },
     {
       "id": "b000011",
       "kind": "paragraph",
-      "start_line": 22,
-      "end_line": 32,
+      "start_line": 24,
+      "end_line": 34,
       "raw": "macOS의 일반 앱 번들은 `Contents/Frameworks`를 필요한 런타임 라이브러리로\n다시 구성하고, 그 밖의 앱 번들 리소스는 보존한다. 이미 프레임워크가 배치된 앱은 서명과 모든 Mach-O 의존성이 번들 또는 운영체제 안에 있는지 확인한 뒤 내용물을 보존하고 애드혹 재서명한다. 이 검사는 개별 심벌의 ABI 호환성을 보증하지 않는다. 일반 실행 파일은 패키지의 `lib`,\nWindows 실행 파일은 실행 파일 옆에 의존성을 둔다. Linux는 `lib`을 사용한다.\nmacOS는 패키지 안의 경로를 가리키도록 Mach-O 연결 정보를 바꾸고 재서명한다.\nLinux의 경로 수정에는 `patchelf`가 필요하다. 런타임에 이름으로 불러오는\n플러그인은 링크 정보만으로 추론할 수 없다. 앱 manifest의 `cache`에\n`IISDKBUILDER_RUNTIME_MODULES`를 지정하면 선택된 SDK prefix의 `lib`·`bin`과\n기존 macOS 앱의 `Contents/Frameworks`에서 세미콜론으로 구분된 정확한\n파일명만 찾아 함께 패키징한다. 키트별\ncache로 플랫폼에 맞는 이름을 덮어쓸 수 있다. 중복되거나 누락된 이름은\n오류이며 앱은 자신의 패키지 내부 경로로 플러그인을 열어야 한다.\n"
     },
     {
       "id": "b000012",
       "kind": "blank",
-      "start_line": 33,
-      "end_line": 33,
+      "start_line": 35,
+      "end_line": 35,
       "raw": "\n"
     },
     {
       "id": "b000013",
       "kind": "paragraph",
-      "start_line": 34,
-      "end_line": 43,
+      "start_line": 36,
+      "end_line": 45,
       "raw": "CMake에서 명시적으로 `STATIC`으로 선언된 SDK는 이 요청만으로 공유 라이브러리가\n되지 않는다. 보고서의 `linkage`는 기본값이 공유 연결을 **요청**했다는 뜻이며,\nmacOS·Linux의 링크 명령에서 SDK prefix 내부 `.a`가 발견되면\n`contains_static_sdk`와 `staticSdkLinks`로 알리고 기본 패키징을 실패시킨다.\n정적 AOT를 선택하거나 앱 또는 키트 cache에 `IISDKBUILDER_ALLOW_STATIC_MODULES=ON`을\n명시한 경우에는 정적 링크를 허용한다. 이 검사는 이름 기반이며\n모든 우회 연결을 증명하지 않는다. Windows의 `.lib`는 확장자가 아니라 COFF\n아카이브 멤버를 검사해 정적 코드, DLL 가져오기 또는 혼합을 구분하며,\n판별하지 못하는 입력은 추측하지 않고 실패한다. 함수 단위로 공유 라이브러리\n내용을 축소한다는 의미도 아니다.\n"
     },
     {
       "id": "b000014",
       "kind": "blank",
-      "start_line": 44,
-      "end_line": 44,
+      "start_line": 46,
+      "end_line": 46,
       "raw": "\n"
     },
     {
       "id": "b000015",
       "kind": "paragraph",
-      "start_line": 45,
-      "end_line": 52,
+      "start_line": 47,
+      "end_line": 54,
       "raw": "명시적으로 `IISDKBUILDER_STATIC_NATIVE_AOT=ON`을 앱의 cache에 지정하면 기존\n정적 Core 카탈로그와 Python 부분집합 AOT 경로를 선택할 수 있다. Android·iOS·\nWebAssembly의 패키징 계약은 [모바일·웹 패키징](MobileWebPackaging.md)에\n설명하며 모바일 결과는 미서명이다. 임베디드 타깃은 자동 앱 패키징을 지원하지\n않는다. 컴파일 산출물만 필요한 앱 또는 키트는 cache에\n`IISDKBUILDER_PACKAGE=OFF`를 명시할 수 있으며 보고서에는 `not_requested`가\n남는다. 하드웨어 어댑터에는 별도의 보드 산출물 계약이 적용된다. 크로스 컴파일\n중 다른 운영체제 대상의 의존성은 호스트용 검사 도구로 대신 해석하지 않는다.\n"
     },
     {
       "id": "b000016",
       "kind": "blank",
-      "start_line": 53,
-      "end_line": 53,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000017",
       "kind": "paragraph",
-      "start_line": 54,
-      "end_line": 55,
+      "start_line": 56,
+      "end_line": 57,
       "raw": "패키징 검사는 실행 파일을 실행하지 않는다. 배포용 인증서, 권한 및 공증은\n빌드 결과의 애드혹 서명과 별도의 앱 배포 절차이다.\n"
     },
     {
       "id": "b000018",
       "kind": "blank",
-      "start_line": 56,
-      "end_line": 56,
+      "start_line": 58,
+      "end_line": 58,
       "raw": "\n"
     },
     {
       "id": "b000019",
       "kind": "paragraph",
-      "start_line": 57,
-      "end_line": 58,
+      "start_line": 59,
+      "end_line": 60,
       "raw": "데스크톱에서는 독립 앱의 패키지를 하나의 제품 디렉터리로 함께 공개한다.\n앱 자동 발견과 제품 트리의 경계는 [제품 디렉터리와 하위 앱 빌드 계약](ApplicationTree.md)을 따른다.\n"
     },
     {
       "id": "b000020",
       "kind": "blank",
-      "start_line": 59,
-      "end_line": 59,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
+      "id": "b000021",
       "kind": "thematic_break",
-      "start_line": 60,
-      "end_line": 60,
-      "raw": "---\n",
-      "id": "b000021"
+      "start_line": 62,
+      "end_line": 62,
+      "raw": "---\n"
     },
     {
+      "id": "b000022",
       "kind": "paragraph",
-      "start_line": 61,
-      "end_line": 61,
-      "raw": "수정: Codex (OpenAI Codex) · 2026-12-12 07:55 KST · 플랫폼별 설치 이름 설정과 검증 범위를 기록한다.\n",
-      "id": "b000022"
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "수정: Codex (OpenAI Codex) · 2026-12-12 07:55 KST · 플랫폼별 설치 이름 설정과 검증 범위를 기록한다.\n"
     },
     {
       "id": "b000023",
-      "kind": "blank",
-      "start_line": 62,
-      "end_line": 62,
-      "raw": "\n"
-    },
-    {
-      "kind": "heading",
-      "start_line": 63,
-      "end_line": 63,
-      "raw": "## 작성·변경 기록\n",
-      "level": 2,
-      "title": "작성·변경 기록",
-      "id": "b000024"
-    },
-    {
-      "id": "b000025",
       "kind": "blank",
       "start_line": 64,
       "end_line": 64,
       "raw": "\n"
     },
     {
-      "kind": "list",
+      "id": "b000024",
+      "kind": "heading",
       "start_line": 65,
       "end_line": 65,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000025",
+      "kind": "blank",
+      "start_line": 66,
+      "end_line": 66,
+      "raw": "\n"
+    },
+    {
+      "id": "b000026",
+      "kind": "list",
+      "start_line": 67,
+      "end_line": 67,
       "raw": "- 변경: Codex | 2026-12-12T07:55:52+09:00 | 플랫폼별 설치 이름 설정과 검증 범위를 기록한다.\n",
       "items": [
         {
@@ -214,8 +215,529 @@
           "text": "변경: Codex | 2026-12-12T07:55:52+09:00 | 플랫폼별 설치 이름 설정과 검증 범위를 기록한다.",
           "checked": null
         }
-      ],
-      "id": "b000026"
+      ]
+    },
+    {
+      "id": "b000027",
+      "kind": "blank",
+      "start_line": 68,
+      "end_line": 68,
+      "raw": "\n"
+    },
+    {
+      "id": "b000028",
+      "kind": "heading",
+      "start_line": 69,
+      "end_line": 69,
+      "raw": "## 2026-12-14 Windows OpenMP 런타임 패키징\n",
+      "level": 2,
+      "title": "2026-12-14 Windows OpenMP 런타임 패키징"
+    },
+    {
+      "id": "b000029",
+      "kind": "blank",
+      "start_line": 70,
+      "end_line": 70,
+      "raw": "\n"
+    },
+    {
+      "id": "b000030",
+      "kind": "paragraph",
+      "start_line": 71,
+      "end_line": 73,
+      "raw": "Windows 의존성 검사가 `SystemRoot`에서 발견한 파일을 모두 운영체제 DLL로\n제외하면 개발 기기에 설치된 `VCOMP140.DLL`이 제품에서 빠질 수 있다. 이 DLL은\n[Microsoft OpenMP 런타임](https://learn.microsoft.com/en-us/cpp/parallel/openmp/reference/openmp-library-reference?view=msvc-170)이며 사용 앱과 함께 배포해야 한다. 빌더는 이 이름의 실제로 해석된 의존성만 예외로 포함하고, 링크되지 않은 파일이나 다른 운영체제 DLL은 복사하지 않는다. 버전과 내용은 의존성 검사기가 선택한 파일 그대로이다.\n"
+    },
+    {
+      "id": "b000031",
+      "kind": "blank",
+      "start_line": 74,
+      "end_line": 74,
+      "raw": "\n"
+    },
+    {
+      "id": "b000032",
+      "kind": "paragraph",
+      "start_line": 75,
+      "end_line": 81,
+      "raw": "`iiSDKBuilder.windows_openmp_runtime`은 MinGW로 만든 Windows PE 실행 파일과 두\n시험 DLL을 실행하지 않고 CMake PE 검사기로 패키징한다. 가상의 시스템 경로에서\nOpenMP DLL은 포함되고 일반 시스템 DLL은 제외되는지, 링크되지 않은 OpenMP DLL은\n포함되지 않는지 확인한다. 격리 설치한 빌더의 패키징 스크립트도 같은 방식으로\n검사한다. 도구가 없으면 CTest에 건너뜀으로 표시한다. macOS arm64에서 이 검사와\n기존 동적 패키징·설치본 검사가 통과했다. 실제 Windows 빌드, 설치 및 실행을\n검증한 결과는 아니다.\n"
+    },
+    {
+      "id": "b000033",
+      "kind": "blank",
+      "start_line": 82,
+      "end_line": 82,
+      "raw": "\n"
+    },
+    {
+      "id": "b000034",
+      "kind": "thematic_break",
+      "start_line": 83,
+      "end_line": 83,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000035",
+      "kind": "paragraph",
+      "start_line": 84,
+      "end_line": 84,
+      "raw": "수정: Codex (GPT-6) · 2026-12-14 10:48 KST · Windows OpenMP 재배포 DLL 패키징과 PE 검증 경계 기록\n"
+    },
+    {
+      "id": "b000036",
+      "kind": "blank",
+      "start_line": 85,
+      "end_line": 85,
+      "raw": "\n"
+    },
+    {
+      "id": "b000037",
+      "kind": "heading",
+      "start_line": 86,
+      "end_line": 86,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000038",
+      "kind": "blank",
+      "start_line": 87,
+      "end_line": 87,
+      "raw": "\n"
+    },
+    {
+      "id": "b000039",
+      "kind": "list",
+      "start_line": 88,
+      "end_line": 88,
+      "raw": "- 변경: Codex | 2026-12-14T10:48:00+09:00 | 링크된 OpenMP 런타임 보존과 격리 PE 패키징 시험을 기록.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-14T10:48:00+09:00 | 링크된 OpenMP 런타임 보존과 격리 PE 패키징 시험을 기록.",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000040",
+      "kind": "blank",
+      "start_line": 89,
+      "end_line": 89,
+      "raw": "\n"
+    },
+    {
+      "id": "b000041",
+      "kind": "heading",
+      "start_line": 90,
+      "end_line": 90,
+      "raw": "## Windows 런타임 플러그인 경로 계약\n",
+      "level": 2,
+      "title": "Windows 런타임 플러그인 경로 계약"
+    },
+    {
+      "id": "b000042",
+      "kind": "blank",
+      "start_line": 91,
+      "end_line": 91,
+      "raw": "\n"
+    },
+    {
+      "id": "b000043",
+      "kind": "paragraph",
+      "start_line": 92,
+      "end_line": 98,
+      "raw": "Windows 앱이 실행 중에 불러오는 DLL은 `IISDKBUILDER_WINDOWS_PLUGINS`에 명시할\n수 있다. 각 항목은 `분류|절대 DLL 경로`이며 여러 항목은 세미콜론으로 구분한다.\n앱 cache 값은 키트 cache의 명시값으로 덮어쓸 수 있다. 빌더는 선택한 DLL을 해당\n앱 패키지의 `bin/<분류>/<DLL 파일명>`에 두고, 실행 파일과 플러그인의 연쇄\n의존성은 함께 검사하여 필요한 DLL을 `bin/`에 둔다. 예를 들어 Qt SQLite\n드라이버를 `sqldrivers` 분류로 선택하면 Qt가 찾는 위치에 들어간다. 다른\n플랫폼에서 비어 있지 않은 Windows 플러그인 설정은 거부한다.\n"
+    },
+    {
+      "id": "b000044",
+      "kind": "blank",
+      "start_line": 99,
+      "end_line": 99,
+      "raw": "\n"
+    },
+    {
+      "id": "b000045",
+      "kind": "paragraph",
+      "start_line": 100,
+      "end_line": 106,
+      "raw": "분류와 DLL 이름은 ASCII 영문자·숫자 및 안전한 구분자로 한정하며, 상대 경로·\n누락된 파일·Windows 예약 이름·대소문자만 다른 중복 이름·일반 런타임 DLL과의\n이름 충돌을 거부한다. 소스와 복사본의 해시를 대조하고 선택한 파일이 처리 중에\n바뀌면 게시하지 않는다. 잘못된 플러그인이나 해석할 수 없는 의존성으로 실패해도\n기존 제품 패키지는 보존한다. 이 설정은 플러그인을 자동 발견하지 않으며,\n필요한 DLL과 그 버전 선택 및 앱별 의미 검증은 호출자의 책임이다. 패키징하지 않는\n컴파일 전용 빌드는 이 설정을 실행하거나 플러그인을 포함하지 않는다.\n"
+    },
+    {
+      "id": "b000046",
+      "kind": "blank",
+      "start_line": 107,
+      "end_line": 107,
+      "raw": "\n"
+    },
+    {
+      "id": "b000047",
+      "kind": "thematic_break",
+      "start_line": 108,
+      "end_line": 108,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000048",
+      "kind": "paragraph",
+      "start_line": 109,
+      "end_line": 109,
+      "raw": "수정: Codex (GPT-6) · 2026-12-17 04:25 KST · Windows 플러그인의 명시 경로와 패키지 보존 계약을 정의한다.\n"
+    },
+    {
+      "id": "b000049",
+      "kind": "blank",
+      "start_line": 110,
+      "end_line": 110,
+      "raw": "\n"
+    },
+    {
+      "id": "b000050",
+      "kind": "heading",
+      "start_line": 111,
+      "end_line": 111,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000051",
+      "kind": "blank",
+      "start_line": 112,
+      "end_line": 112,
+      "raw": "\n"
+    },
+    {
+      "id": "b000052",
+      "kind": "list",
+      "start_line": 113,
+      "end_line": 113,
+      "raw": "- 변경: Codex | 2026-12-17T04:25:11+09:00 | Windows 런타임 플러그인의 경로·의존성·실패 계약을 정의한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-17T04:25:11+09:00 | Windows 런타임 플러그인의 경로·의존성·실패 계약을 정의한다.",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000053",
+      "kind": "blank",
+      "start_line": 114,
+      "end_line": 114,
+      "raw": "\n"
+    },
+    {
+      "id": "b000054",
+      "kind": "heading",
+      "start_line": 115,
+      "end_line": 115,
+      "raw": "## Windows 플러그인 패키징 검증 범위\n",
+      "level": 2,
+      "title": "Windows 플러그인 패키징 검증 범위"
+    },
+    {
+      "id": "b000055",
+      "kind": "blank",
+      "start_line": 116,
+      "end_line": 116,
+      "raw": "\n"
+    },
+    {
+      "id": "b000056",
+      "kind": "paragraph",
+      "start_line": 117,
+      "end_line": 120,
+      "raw": "빌더의 Windows 패키징은 위 명시 목록을 받아 PE 의존성을 검사한 다음 분류별\n디렉터리에 선택한 DLL을 복사한다. 범주별 플러그인 파일명은 패키지 전체에서\n대소문자 구분 없이 유일해야 하며, 같은 분류를 대소문자만 다르게 지정하는 것도\n거부한다. 기존 파일명만 지정하는 `IISDKBUILDER_RUNTIME_MODULES`의 동작은 유지한다.\n"
+    },
+    {
+      "id": "b000057",
+      "kind": "blank",
+      "start_line": 121,
+      "end_line": 121,
+      "raw": "\n"
+    },
+    {
+      "id": "b000058",
+      "kind": "paragraph",
+      "start_line": 122,
+      "end_line": 126,
+      "raw": "MinGW로 만든 PE 시험의 플러그인·의존성 배치, 잘못된 선택과 패키지 보존,\n검사 중 소스 변경, 설치한 빌더 스크립트의 동작이 통과했다. 기존 동적 패키징,\n설치본, Windows OpenMP와 명령 계획 회귀를 포함한 선택 CTest 5건도 통과했다.\n[빌더 시험](../build/windows-runtime-plugins-ctest-20261217.log)과\n[초기 실패](../build/windows-runtime-plugins-red-20261217.log)를 보존한다.\n"
+    },
+    {
+      "id": "b000059",
+      "kind": "blank",
+      "start_line": 127,
+      "end_line": 127,
+      "raw": "\n"
+    },
+    {
+      "id": "b000060",
+      "kind": "paragraph",
+      "start_line": 128,
+      "end_line": 131,
+      "raw": "별도로 Society가 선택한 실제 Windows용 Qt SQLite·화면·TLS 플러그인과 공유\nSQLite DLL을 위 디렉터리 구조로 복사하고 해시와 보이는 PE 가져오기를 대조했다.\n이 시험의 호스트 실행 파일과 Windows 시스템 DLL은 합성 입력이며, 제품 전체의\n의존성·Windows DLL 검색 순서·실행 결과를 증명하지 않는다. [정적 대조](../../../Product/Society/build/windows-real-plugin-layout-20261217/evidence.json)를 보존한다.\n"
+    },
+    {
+      "id": "b000061",
+      "kind": "blank",
+      "start_line": 132,
+      "end_line": 132,
+      "raw": "\n"
+    },
+    {
+      "id": "b000062",
+      "kind": "thematic_break",
+      "start_line": 133,
+      "end_line": 133,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000063",
+      "kind": "paragraph",
+      "start_line": 134,
+      "end_line": 134,
+      "raw": "수정: Codex (GPT-6) · 2026-12-17 04:38 KST · Windows 플러그인 경로와 PE 의존성 검증 범위를 기록한다.\n"
+    },
+    {
+      "id": "b000064",
+      "kind": "blank",
+      "start_line": 135,
+      "end_line": 135,
+      "raw": "\n"
+    },
+    {
+      "id": "b000065",
+      "kind": "heading",
+      "start_line": 136,
+      "end_line": 136,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000066",
+      "kind": "blank",
+      "start_line": 137,
+      "end_line": 137,
+      "raw": "\n"
+    },
+    {
+      "id": "b000067",
+      "kind": "list",
+      "start_line": 138,
+      "end_line": 138,
+      "raw": "- 변경: Codex | 2026-12-17T04:38:11+09:00 | 플러그인 패키징의 자동 검사와 실제 Windows 실행 미검증 범위를 기록한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-17T04:38:11+09:00 | 플러그인 패키징의 자동 검사와 실제 Windows 실행 미검증 범위를 기록한다.",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000068",
+      "kind": "blank",
+      "start_line": 139,
+      "end_line": 139,
+      "raw": "\n"
+    },
+    {
+      "id": "b000069",
+      "kind": "heading",
+      "start_line": 140,
+      "end_line": 140,
+      "raw": "## Windows 런타임의 명시적 선택 계약\n",
+      "level": 2,
+      "title": "Windows 런타임의 명시적 선택 계약"
+    },
+    {
+      "id": "b000070",
+      "kind": "blank",
+      "start_line": 141,
+      "end_line": 141,
+      "raw": "\n"
+    },
+    {
+      "id": "b000071",
+      "kind": "paragraph",
+      "start_line": 142,
+      "end_line": 148,
+      "raw": "같은 DLL 파일명의 서로 다른 SDK 버전이 검색 경로에 함께 존재할 수 있다.\n`IISDKBUILDER_WINDOWS_RUNTIME_DLLS`에는 포함할 DLL의 절대 경로를 세미콜론으로\n구분해 명시한다. 키트 cache의 명시값이 앱 cache보다 우선한다. 빌더는 이 파일들을\n의존성 검사 루트로 포함하고 해당 디렉터리를 먼저 검색하며, 실제 복사본의 해시가\n선택한 입력과 같아야만 제품을 게시한다. 앱이 직접 가져오지 않는 명시 DLL도\n`bin/`에 포함된다. 이를 통해 SQLite 드라이버와 SDK가 사용할 선택된 공유 DLL을\n같은 제품에 넣을 수 있다.\n"
+    },
+    {
+      "id": "b000072",
+      "kind": "blank",
+      "start_line": 149,
+      "end_line": 149,
+      "raw": "\n"
+    },
+    {
+      "id": "b000073",
+      "kind": "paragraph",
+      "start_line": 150,
+      "end_line": 152,
+      "raw": "여러 명시 DLL의 디렉터리에 같은 이름의 다른 파일이 섞여 있어도 각 파일명에는\n명시한 DLL을 사용한다. 의존성 검사기가 다른 후보도 분석할 수 있으므로 그 후보의\n누락된 의존성이나 명시하지 않은 이름의 모호성은 계속 오류가 될 수 있다.\n"
+    },
+    {
+      "id": "b000074",
+      "kind": "blank",
+      "start_line": 153,
+      "end_line": 153,
+      "raw": "\n"
+    },
+    {
+      "id": "b000075",
+      "kind": "paragraph",
+      "start_line": 154,
+      "end_line": 160,
+      "raw": "절대 경로가 아니거나 누락된 파일, Windows 예약 이름, 대소문자 구분 없는 중복,\n플러그인과 런타임의 파일명 충돌, 선택 이후 원본이 바뀐 경우는 실패한다.\n선택한 플러그인과 런타임, 패키지에 포함할 비시스템 DLL의 PE 아키텍처는 대상\n실행 파일과 같아야 한다.\n명시적으로 선택한 시스템 DLL은 기존 운영체제 DLL 제외 규칙을 우회할 수 없다.\n이 계약은 DLL 이름과 바이트의 일치를 확인하며 ABI 또는 실행 시 동작을 증명하지\n않는다. 비어 있지 않은 설정은 Windows 제품 패키징에서만 허용한다.\n"
+    },
+    {
+      "id": "b000076",
+      "kind": "blank",
+      "start_line": 161,
+      "end_line": 161,
+      "raw": "\n"
+    },
+    {
+      "id": "b000077",
+      "kind": "thematic_break",
+      "start_line": 162,
+      "end_line": 162,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000078",
+      "kind": "paragraph",
+      "start_line": 163,
+      "end_line": 163,
+      "raw": "수정: Codex (GPT-6) · 2026-12-17 04:42 KST · 동일 이름 DLL의 명시 선택과 해시 검증 계약을 정의한다.\n"
+    },
+    {
+      "id": "b000079",
+      "kind": "blank",
+      "start_line": 164,
+      "end_line": 164,
+      "raw": "\n"
+    },
+    {
+      "id": "b000080",
+      "kind": "heading",
+      "start_line": 165,
+      "end_line": 165,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000081",
+      "kind": "blank",
+      "start_line": 166,
+      "end_line": 166,
+      "raw": "\n"
+    },
+    {
+      "id": "b000082",
+      "kind": "list",
+      "start_line": 167,
+      "end_line": 167,
+      "raw": "- 변경: Codex | 2026-12-17T04:42:12+09:00 | Windows 런타임 DLL 선택의 의존성·실패 계약을 정의한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-17T04:42:12+09:00 | Windows 런타임 DLL 선택의 의존성·실패 계약을 정의한다.",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "id": "b000083",
+      "kind": "blank",
+      "start_line": 168,
+      "end_line": 168,
+      "raw": "\n"
+    },
+    {
+      "id": "b000084",
+      "kind": "paragraph",
+      "start_line": 169,
+      "end_line": 177,
+      "raw": "명시한 DLL들의 서로 다른 디렉터리에 다른 내용의 같은 이름이 섞인 경우에도\n선택한 각 DLL의 해시가 패키지와 일치하는지 검사했다. 플러그인과 직접 선택한\n런타임뿐 아니라 연쇄 비시스템 의존성의 PE 머신 값도 실행 파일과 비교하며,\n32비트 DLL을 64비트 제품에 섞는 사례와 검사 중 원본 변경을 거부했다.\n해당 PE 시험과 기존 패키징·설치본·명령 계획 회귀를 포함한 CTest 5건이 통과했다.\n[최종 CTest](../build/windows-runtime-final-ctest-20261217.log),\n[검색 순서 초기 실패](../build/windows-runtime-selection-red-20261217.log),\n[교차 디렉터리 초기 실패](../build/windows-runtime-cross-selection-red-20261217.log),\n[아키텍처 초기 실패](../build/windows-runtime-architecture-red-20261217.log)를 보존한다.\n"
+    },
+    {
+      "id": "b000085",
+      "kind": "blank",
+      "start_line": 178,
+      "end_line": 178,
+      "raw": "\n"
+    },
+    {
+      "id": "b000086",
+      "kind": "paragraph",
+      "start_line": 179,
+      "end_line": 184,
+      "raw": "실제 Qt 플러그인과 파일 제공 DLL을 사용한 별도 정적 시험은 첫 번째 명시 런타임\n디렉터리에 이전 SQLite가 함께 있어도 뒤에서 명시한 최신 SQLite가 복사되는지\n확인했다. 실행 파일과 Windows 시스템 DLL은 합성 입력이다. 최초 증거 기록 코드는\n패키징 후 변수 사용 오류로 실패했고, 생성된 패키지를 별도로 다시 읽어\n[해시와 PE 연결](../../../Product/Society/build/windows-runtime-cross-real-20261217/evidence.json)을 확인했다.\n이는 전체 Society 제품 패키지나 Windows 실행 검증이 아니다.\n"
+    },
+    {
+      "id": "b000087",
+      "kind": "blank",
+      "start_line": 185,
+      "end_line": 185,
+      "raw": "\n"
+    },
+    {
+      "id": "b000088",
+      "kind": "thematic_break",
+      "start_line": 186,
+      "end_line": 186,
+      "raw": "---\n"
+    },
+    {
+      "id": "b000089",
+      "kind": "paragraph",
+      "start_line": 187,
+      "end_line": 187,
+      "raw": "수정: Codex (GPT-6) · 2026-12-17 04:55 KST · 명시 런타임의 충돌·아키텍처 검사와 정적 시험 결과를 기록한다.\n"
+    },
+    {
+      "id": "b000090",
+      "kind": "blank",
+      "start_line": 188,
+      "end_line": 188,
+      "raw": "\n"
+    },
+    {
+      "id": "b000091",
+      "kind": "heading",
+      "start_line": 189,
+      "end_line": 189,
+      "raw": "## 작성·변경 기록\n",
+      "level": 2,
+      "title": "작성·변경 기록"
+    },
+    {
+      "id": "b000092",
+      "kind": "blank",
+      "start_line": 190,
+      "end_line": 190,
+      "raw": "\n"
+    },
+    {
+      "id": "b000093",
+      "kind": "list",
+      "start_line": 191,
+      "end_line": 191,
+      "raw": "- 변경: Codex | 2026-12-17T04:55:12+09:00 | DLL 선택, 아키텍처 및 실제 Qt 파일의 격리 정적 검증 범위를 기록한다.\n",
+      "items": [
+        {
+          "marker": "-",
+          "text": "변경: Codex | 2026-12-17T04:55:12+09:00 | DLL 선택, 아키텍처 및 실제 Qt 파일의 격리 정적 검증 범위를 기록한다.",
+          "checked": null
+        }
+      ]
     }
   ],
   "outline": [
@@ -241,18 +763,83 @@
       "level": 2,
       "title": "작성·변경 기록",
       "anchor": "작성변경-기록",
-      "start_line": 63
+      "start_line": 65
+    },
+    {
+      "block_id": "b000028",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "2026-12-14 Windows OpenMP 런타임 패키징",
+      "anchor": "2026-12-14-windows-openmp-런타임-패키징",
+      "start_line": 69
+    },
+    {
+      "block_id": "b000037",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록-1",
+      "start_line": 86
+    },
+    {
+      "block_id": "b000041",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Windows 런타임 플러그인 경로 계약",
+      "anchor": "windows-런타임-플러그인-경로-계약",
+      "start_line": 90
+    },
+    {
+      "block_id": "b000050",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록-2",
+      "start_line": 111
+    },
+    {
+      "block_id": "b000054",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Windows 플러그인 패키징 검증 범위",
+      "anchor": "windows-플러그인-패키징-검증-범위",
+      "start_line": 115
+    },
+    {
+      "block_id": "b000065",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록-3",
+      "start_line": 136
+    },
+    {
+      "block_id": "b000069",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "Windows 런타임의 명시적 선택 계약",
+      "anchor": "windows-런타임의-명시적-선택-계약",
+      "start_line": 140
+    },
+    {
+      "block_id": "b000080",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록-4",
+      "start_line": 165
+    },
+    {
+      "block_id": "b000091",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "작성·변경 기록",
+      "anchor": "작성변경-기록-5",
+      "start_line": 189
     }
   ],
   "indexes": {
     "directive_candidates": [
-      {
-        "block_id": "b000009",
-        "line": 13,
-        "text": "라이브러리도 제외한다. 생성자 실행 같은 부작용만을 위해 링크해야 하는 경우에는",
-        "basis": "lexical_match",
-        "context": "paragraph"
-      },
       {
         "block_id": "b000009",
         "line": 16,
@@ -263,35 +850,63 @@
       {
         "block_id": "b000009",
         "line": 17,
-        "text": "운영체제 제공 라이브러리는 포함하지 않는다. 동일 파일명 충돌, 해석되지 않은 의존성 또는 필요한 도구의",
+        "text": "운영체제 제공 라이브러리는 포함하지 않는다. 단, Windows 시스템 디렉터리에서",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000011",
-        "line": 23,
+        "line": 25,
         "text": "다시 구성하고, 그 밖의 앱 번들 리소스는 보존한다. 이미 프레임워크가 배치된 앱은 서명과 모든 Mach-O 의존성이 번들 또는 운영체제 안에 있는지 확인한 뒤 내용물을 보존하고 애드혹 재서명한다. 이 검사는 개별 심벌의 ABI 호환성을 보증하지 않는다. 일반 실행 파일은 패키지의 `lib`,",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000013",
-        "line": 40,
+        "line": 42,
         "text": "모든 우회 연결을 증명하지 않는다. Windows의 `.lib`는 확장자가 아니라 COFF",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000015",
-        "line": 52,
+        "line": 54,
         "text": "중 다른 운영체제 대상의 의존성은 호스트용 검사 도구로 대신 해석하지 않는다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
         "block_id": "b000017",
-        "line": 54,
+        "line": 56,
         "text": "패키징 검사는 실행 파일을 실행하지 않는다. 배포용 인증서, 권한 및 공증은",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000030",
+        "line": 73,
+        "text": "[Microsoft OpenMP 런타임](https://learn.microsoft.com/en-us/cpp/parallel/openmp/reference/openmp-library-reference?view=msvc-170)이며 사용 앱과 함께 배포해야 한다. 빌더는 이 이름의 실제로 해석된 의존성만 예외로 포함하고, 링크되지 않은 파일이나 다른 운영체제 DLL은 복사하지 않는다. 버전과 내용은 의존성 검사기가 선택한 파일 그대로이다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000045",
+        "line": 103,
+        "text": "바뀌면 게시하지 않는다. 잘못된 플러그인이나 해석할 수 없는 의존성으로 실패해도",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000045",
+        "line": 106,
+        "text": "컴파일 전용 빌드는 이 설정을 실행하거나 플러그인을 포함하지 않는다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000060",
+        "line": 131,
+        "text": "의존성·Windows DLL 검색 순서·실행 결과를 증명하지 않는다. [정적 대조](../../../Product/Society/build/windows-real-plugin-layout-20261217/evidence.json)를 보존한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       }
@@ -303,20 +918,83 @@
         "label": "모바일·웹 패키징",
         "target": "MobileWebPackaging.md",
         "kind": "relative",
-        "line": 47
+        "line": 49
       },
       {
         "block_id": "b000019",
         "label": "제품 디렉터리와 하위 앱 빌드 계약",
         "target": "ApplicationTree.md",
         "kind": "relative",
-        "line": 58
+        "line": 60
+      },
+      {
+        "block_id": "b000030",
+        "label": "Microsoft OpenMP 런타임",
+        "target": "https://learn.microsoft.com/en-us/cpp/parallel/openmp/reference/openmp-library-reference?view=msvc-170",
+        "kind": "external",
+        "line": 73
+      },
+      {
+        "block_id": "b000058",
+        "label": "빌더 시험",
+        "target": "../build/windows-runtime-plugins-ctest-20261217.log",
+        "kind": "relative",
+        "line": 125
+      },
+      {
+        "block_id": "b000058",
+        "label": "초기 실패",
+        "target": "../build/windows-runtime-plugins-red-20261217.log",
+        "kind": "relative",
+        "line": 126
+      },
+      {
+        "block_id": "b000060",
+        "label": "정적 대조",
+        "target": "../../../Product/Society/build/windows-real-plugin-layout-20261217/evidence.json",
+        "kind": "relative",
+        "line": 131
+      },
+      {
+        "block_id": "b000084",
+        "label": "최종 CTest",
+        "target": "../build/windows-runtime-final-ctest-20261217.log",
+        "kind": "relative",
+        "line": 174
+      },
+      {
+        "block_id": "b000084",
+        "label": "검색 순서 초기 실패",
+        "target": "../build/windows-runtime-selection-red-20261217.log",
+        "kind": "relative",
+        "line": 175
+      },
+      {
+        "block_id": "b000084",
+        "label": "교차 디렉터리 초기 실패",
+        "target": "../build/windows-runtime-cross-selection-red-20261217.log",
+        "kind": "relative",
+        "line": 176
+      },
+      {
+        "block_id": "b000084",
+        "label": "아키텍처 초기 실패",
+        "target": "../build/windows-runtime-architecture-red-20261217.log",
+        "kind": "relative",
+        "line": 177
+      },
+      {
+        "block_id": "b000086",
+        "label": "해시와 PE 연결",
+        "target": "../../../Product/Society/build/windows-runtime-cross-real-20261217/evidence.json",
+        "kind": "relative",
+        "line": 183
       }
     ],
     "tables": []
   },
   "provenance": {
-    "generator": "manual-lossless-projection",
+    "generator": "workspace-docs",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

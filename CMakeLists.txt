@@ -281,6 +281,16 @@ if(BUILD_TESTING)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/dynamic_package.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
         "@WORK@/dynamic-package" "${CMAKE_COMMAND}")
     set_tests_properties(iiSDKBuilder.dynamic_package PROPERTIES TIMEOUT 240)
+    add_test(NAME iiSDKBuilder.windows_openmp_runtime COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/windows_openmp_runtime.py" "@WORK@/windows-openmp"
+        "${CMAKE_COMMAND}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}")
+    set_tests_properties(iiSDKBuilder.windows_openmp_runtime PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
+    add_test(NAME iiSDKBuilder.windows_runtime_plugins COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/windows_runtime_plugins.py" "@WORK@/windows-plugins"
+        "${CMAKE_COMMAND}" "${CMAKE_CURRENT_SOURCE_DIR}/cmake/iiSDKBuilderPackageRuntime.cmake"
+        "${CMAKE_CURRENT_BINARY_DIR}")
+    set_tests_properties(iiSDKBuilder.windows_runtime_plugins PROPERTIES TIMEOUT 180 SKIP_RETURN_CODE 77)
     add_test(NAME iiSDKBuilder.application_tree COMMAND ${_test_workspace} "${Python3_EXECUTABLE}" -B
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/application_tree.py" "$<TARGET_FILE:iiSDKBuilderCLI>"
         "@WORK@/application-tree" "${CMAKE_COMMAND}")
